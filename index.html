@@ -551,25 +551,21 @@
   }
 
 
-  /* ================= SECTION 1: FULL-BLEED AUTOPLAY VIDEO HERO ================= */
+  /* ================= SECTION 1: FULL-BLEED AUTOPLAY VIDEO HERO (FULL-WIDTH 100%) ================= */
   .hero-video-section {
     position: relative;
     width: 100%;
-    height: 100vh;
-    min-height: 520px;
+    max-width: 100%;
     background: #0d0c0b;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    line-height: 0;
   }
   .hero-video-bg {
-    position: absolute;
-    inset: 0;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
-    object-position: center;
+    display: block;
     z-index: 1;
     filter: brightness(0.96) contrast(1.06);
   }
@@ -732,38 +728,6 @@
 
   <!-- ================= SECTION 2: EMBER & GRILL STYLE MENU & STORES SHOWCASE ================= -->
   <div class="eg-wrap" id="menuSection" style="padding-top:40px;">
-
-    <!-- Category Round Icon Filter -->
-    <div class="eg-cat-section">
-      <div class="eg-cat-scroll" id="egCatScroll">
-        <button type="button" class="eg-cat-item active" data-cat="all" onclick="selectCategory('all', this)">
-          <div class="eg-cat-circle"><span>🍽️</span></div>
-          <span class="eg-cat-name" data-ko="전체 메뉴">All Menu</span>
-        </button>
-        <button type="button" class="eg-cat-item" data-cat="chicken" onclick="selectCategory('chicken', this)">
-          <div class="eg-cat-circle"><span>🍗</span></div>
-          <span class="eg-cat-name" data-ko="크리스피 치킨">Crispy Chicken</span>
-        </button>
-        <button type="button" class="eg-cat-item" data-cat="gangjeong" onclick="selectCategory('gangjeong', this)">
-          <div class="eg-cat-circle"><span>🍯</span></div>
-          <span class="eg-cat-name" data-ko="시그니처 강정">K-Gangjeong</span>
-        </button>
-        <button type="button" class="eg-cat-item" data-cat="combo" onclick="selectCategory('combo', this)">
-          <div class="eg-cat-circle"><span>🍢</span></div>
-          <span class="eg-cat-name" data-ko="스트리트 콤보">Street Combos</span>
-        </button>
-        <button type="button" class="eg-cat-item" data-cat="rice" onclick="selectCategory('rice', this)">
-          <div class="eg-cat-circle"><span>🍚</span></div>
-          <span class="eg-cat-name" data-ko="라이스 & 컵밥">Rice Bowls</span>
-        </button>
-        <button type="button" class="eg-cat-item" data-cat="drinks" onclick="selectCategory('drinks', this)">
-          <div class="eg-cat-circle"><span>🥤</span></div>
-          <span class="eg-cat-name" data-ko="음료 & 소스">Drinks & Sides</span>
-        </button>
-      </div>
-    </div>
-
-
 
     <!-- Popular Picks Section Header -->
     <div class="eg-sec-hdr">
