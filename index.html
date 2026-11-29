@@ -879,22 +879,24 @@
 
     </div>
 
-    <!-- Meal of the Day Promo Banner (Ember & Grill Style) -->
-    <div class="eg-deal-banner">
-      <div class="eg-deal-left">
-        <div class="eg-deal-sub" data-ko="오늘의 특가 세트">Meal of the Day</div>
-        <div class="eg-deal-title" data-ko="K-치킨 + 떡볶이 + 탄산음료 콤보">Chicken + Tteokbokki + Drink</div>
-        <div class="eg-deal-desc" data-ko="치토피아 베스트셀러를 한 번에 즐기는 시그니처 콤보. BGC 오픈 기념 한정 특가.">Signature crispy chicken, spicy rice cakes, and refreshing drink. Limited BGC launch special.</div>
-        <a href="#menu" class="eg-btn-orange" style="background:#ffa94d;color:#1a1917;font-weight:800;" data-ko="₱329에 주문하기 →">₱329 Only →</a>
-      </div>
-      <div class="eg-deal-center">
-        <div class="eg-save-badge">
-          <span>SAVE</span>
-          <b>20%</b>
+    <!-- Meal of the Day Promo Banner (Dynamic from Admin via LocalStorage) -->
+    <div id="promoBannerWrapper">
+      <div class="eg-deal-banner">
+        <div class="eg-deal-left">
+          <div class="eg-deal-sub" data-ko="오늘의 특가 세트">Meal of the Day</div>
+          <div class="eg-deal-title" data-ko="K-치킨 + 떡볶이 + 탄산음료 콤보">Chicken + Tteokbokki + Drink</div>
+          <div class="eg-deal-desc" data-ko="치토피아 베스트셀러를 한 번에 즐기는 시그니처 콤보. BGC 오픈 기념 한정 특가.">Signature crispy chicken, spicy rice cakes, and refreshing drink. Limited BGC launch special.</div>
+          <a href="#menu" class="eg-btn-orange" style="background:#ffa94d;color:#1a1917;font-weight:800;" data-ko="₱329에 주문하기 →">₱329 Only →</a>
         </div>
-      </div>
-      <div class="eg-deal-media">
-        <img src="img/chicken_plated.jpg" alt="Meal of the Day Deal">
+        <div class="eg-deal-center">
+          <div class="eg-save-badge">
+            <span>SAVE</span>
+            <b>20%</b>
+          </div>
+        </div>
+        <div class="eg-deal-media">
+          <img src="img/chicken_plated.jpg" alt="Meal of the Day Deal">
+        </div>
       </div>
     </div>
 
@@ -1804,6 +1806,86 @@ document.addEventListener('DOMContentLoaded', () => {
         vid.currentTime = Math.max(0, vid.duration - 0.05);
       }
     });
+  }
+});
+
+// ================= DYNAMIC PROMO BANNER CONTROLLER (SYNC WITH ADMIN) =================
+function renderMainPromoBanner() {
+  const wrapper = document.getElementById('promoBannerWrapper');
+  if (!wrapper) return;
+
+  const STORAGE_BANNER_KEY = 'chitopia_promo_banners';
+  let banners = null;
+  try {
+    const raw = localStorage.getItem(STORAGE_BANNER_KEY);
+    if (raw) banners = JSON.parse(raw);
+  } catch (e) {}
+
+  if (!banners || !Array.isArray(banners) || banners.length === 0) {
+    return; // Keep default template
+  }
+
+  const activeBanner = banners.find(b => b.active !== false);
+
+  if (!activeBanner) {
+    // Admin set all banners to OFF -> smoothly hide banner section
+    wrapper.style.display = 'none';
+    return;
+  }
+
+  wrapper.style.display = 'block';
+
+  if (activeBanner.type === 'image' && activeBanner.full_image) {
+    wrapper.innerHTML = `
+      <div class="eg-deal-banner" style="padding:0;overflow:hidden;background:none;border:none;box-shadow:none;margin-bottom:52px;">
+        <a href="${activeBanner.btn_link || '#menu'}" style="display:block;width:100%;">
+          <img src="${activeBanner.full_image}" alt="Event Promo Banner" style="width:100%;height:auto;border-radius:var(--radius-xl);display:block;box-shadow:var(--shadow-md);">
+        </a>
+      </div>
+    `;
+    return;
+  }
+
+  wrapper.innerHTML = `
+    <div class="eg-deal-banner">
+      <div class="eg-deal-left">
+        <div class="eg-deal-sub" data-ko="${activeBanner.sub_ko || activeBanner.sub}">${activeBanner.sub || 'MEAL OF THE DAY'}</div>
+        <div class="eg-deal-title" data-ko="${activeBanner.title_ko || activeBanner.title}">${activeBanner.title}</div>
+        <div class="eg-deal-desc" data-ko="${activeBanner.desc_ko || activeBanner.desc}">${activeBanner.desc}</div>
+        <a href="${activeBanner.btn_link || '#menu'}" class="eg-btn-orange" style="background:#ffa94d;color:#1a1917;font-weight:800;" data-ko="${activeBanner.btn_text_ko || activeBanner.btn_text}">${activeBanner.btn_text || 'Order Now →'}</a>
+      </div>
+      <div class="eg-deal-center">
+        <div class="eg-save-badge">
+          <span>${activeBanner.badge_top || 'SAVE'}</span>
+          <b>${activeBanner.badge_val || '20%'}</b>
+        </div>
+      </div>
+      <div class="eg-deal-media">
+        <img src="${activeBanner.img || 'img/chicken_plated.jpg'}" alt="${activeBanner.title}">
+      </div>
+    </div>
+  `;
+
+  // Re-apply language if currently Korean
+  if (typeof updateLang === 'function') {
+    updateLang();
+  } else if (document.documentElement.lang === 'ko') {
+    wrapper.querySelectorAll('[data-ko]').forEach(el => {
+      el.textContent = el.getAttribute('data-ko');
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMainPromoBanner);
+} else {
+  renderMainPromoBanner();
+}
+
+// Live sync across tabs (Admin edits immediately reflect on Home tab)
+window.addEventListener('storage', function(e) {
+  if (e.key === 'chitopia_promo_banners') {
+    renderMainPromoBanner();
   }
 });
 
