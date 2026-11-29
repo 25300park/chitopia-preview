@@ -453,7 +453,7 @@
   .eg-deal-media { width: 200px; height: 130px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
   .eg-deal-media img { max-width: 100%; max-height: 100%; object-fit: cover; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5)); border-radius: 12px; }
 
-  /* Our Stores in BGC (매장 소개 섹션) */
+  /* Our Stores (매장 소개 섹션) */
   .eg-stores-section { margin-bottom: 56px; }
   .eg-stores-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .eg-store-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid rgba(0,0,0,0.06); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
@@ -763,14 +763,7 @@
       </div>
     </div>
 
-    <!-- Search & Filter Bar (Compact & Clean) -->
-    <div class="eg-search-row" style="margin-bottom:28px;">
-      <div class="eg-search-input-wrap">
-        <span>🔍</span>
-        <input type="text" id="egSearchInput" placeholder="Search your favorite Korean meal..." data-ko-ph="좋아하는 치토피아 메뉴를 검색하세요..." onkeyup="filterMenuCards()">
-      </div>
-      <button class="eg-filter-btn" title="Filter" onclick="resetMenuFilter()">⚡</button>
-    </div>
+
 
     <!-- Popular Picks Section Header -->
     <div class="eg-sec-hdr">
@@ -941,12 +934,12 @@
       </div>
     </div>
 
-    <!-- Our Stores in BGC (매장 소개 섹션 - 사진 & 위치 중심) -->
+    <!-- Our Stores (매장 소개 섹션 - 사진 & 위치 중심) -->
     <div class="eg-stores-section">
       <div class="eg-sec-hdr">
         <div>
-          <div class="eyebrow" style="color:var(--primary);margin-bottom:4px" data-ko="필리핀 매장 안내">BGC Locations</div>
-          <h2 data-ko="BGC Market! Market! 2개 매장 동시 출격">Visit Our Stores</h2>
+          <div class="eyebrow" style="color:var(--primary);margin-bottom:4px" data-ko="치토피아 매장 안내">Our Stores</div>
+          <h2 data-ko="치토피아 매장 안내">Our Stores</h2>
         </div>
         <a href="#stores" data-ko="매장 상세 & 지도 →">Store Map & Details →</a>
       </div>
