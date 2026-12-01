@@ -389,6 +389,46 @@
   .eg-sec-hdr h2 { font-size: 25px; font-weight: 800; color: var(--ink); margin: 0; }
   .eg-sec-hdr a { font-size: 13.5px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 4px; }
 
+  /* Popular Picks Center-Focus Carousel (Desktop 5-Card Coverflow) */
+  .eg-car-hdr { text-align: center; margin-bottom: 18px; position: relative; }
+  .eg-car-hdr h2 { font-size: 28px; font-weight: 800; color: var(--ink); margin: 0 0 6px; }
+  .eg-car-sub { font-size: 14px; color: var(--mid); margin: 0 auto; max-width: 480px; }
+  .eg-car-all { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 8px; }
+  .eg-car-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 430px; margin-bottom: 8px; overflow: hidden; }
+  .eg-car-track { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .eg-car-track .eg-card {
+    position: absolute;
+    width: 274px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
+    will-change: transform, opacity;
+  }
+  .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1.28; }
+  .eg-car-track .eg-card[data-pos="0"] { transform: translateX(0) scale(1.06); z-index: 5; opacity: 1; box-shadow: var(--shadow-lg); }
+  .eg-car-track .eg-card[data-pos="0"]:hover { transform: translateX(0) scale(1.08); }
+  .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-242px) scale(0.86); z-index: 3; opacity: 0.94; }
+  .eg-car-track .eg-card[data-pos="1"] { transform: translateX(242px) scale(0.86); z-index: 3; opacity: 0.94; }
+  .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-446px) scale(0.73); z-index: 2; opacity: 0.78; }
+  .eg-car-track .eg-card[data-pos="2"] { transform: translateX(446px) scale(0.73); z-index: 2; opacity: 0.78; }
+  .eg-car-track .eg-card[data-pos="-1"]:hover,
+  .eg-car-track .eg-card[data-pos="1"]:hover,
+  .eg-car-track .eg-card[data-pos="-2"]:hover,
+  .eg-car-track .eg-card[data-pos="2"]:hover { opacity: 1; }
+  .eg-car-track .eg-card[data-pos="hidden-l"] { transform: translateX(-560px) scale(0.62); z-index: 1; opacity: 0; pointer-events: none; }
+  .eg-car-track .eg-card[data-pos="hidden-r"] { transform: translateX(560px) scale(0.62); z-index: 1; opacity: 0; pointer-events: none; }
+  .eg-car-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 8;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--white); border: 1px solid var(--line); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: var(--shadow-sm); transition: 0.2s;
+  }
+  .eg-car-arrow:hover { border-color: var(--primary); color: var(--primary); box-shadow: var(--shadow-md); }
+  .eg-car-arrow.prev { left: 8px; }
+  .eg-car-arrow.next { right: 8px; }
+  .eg-car-dots { display: flex; justify-content: center; align-items: center; gap: 7px; margin-bottom: 44px; }
+  .eg-car-dot { width: 7px; height: 7px; border-radius: 99px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: all 0.25s ease; }
+  .eg-car-dot.active { width: 20px; background: var(--primary); }
+
   /* Menu Grid & Card (1:1 Ember & Grill Inspired) */
   .eg-menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 44px; }
   .eg-card {
@@ -540,6 +580,13 @@
   .eg-modal-close { position: absolute; top: 12px; right: 12px; z-index: 5; background: rgba(0,0,0,0.65); color: #fff; border: 0; border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
   /* Responsive Rules */
+  @media (max-width: 1080px) {
+    .eg-car-track .eg-card { width: 248px; }
+    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-210px) scale(0.85); }
+    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(210px) scale(0.85); }
+    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-382px) scale(0.72); }
+    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(382px) scale(0.72); }
+  }
   @media (max-width: 1024px) {
     .eg-menu-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .eg-hero-card { flex-direction: column; text-align: center; padding: 32px 24px; }
@@ -555,6 +602,15 @@
     .eg-mobile-nav { display: block; }
     .mbar { display: none !important; }
     /* Mobile Horizontal Menu Card Layout (Left Image, Right Content) */
+    .eg-car-hdr { text-align: left; display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; }
+    .eg-car-hdr h2 { font-size: 22px; margin-bottom: 0; }
+    .eg-car-sub { display: none; }
+    .eg-car-all { margin-top: 0; }
+    .eg-car-stage { height: auto; overflow: visible; margin-bottom: 36px; }
+    .eg-car-arrow, .eg-car-dots { display: none; }
+    .eg-car-track { display: grid; grid-template-columns: 1fr; gap: 12px; height: auto; }
+    .eg-car-track .eg-card { position: static; width: 100%; transform: none !important; opacity: 1 !important; pointer-events: auto !important; box-shadow: 0 3px 14px rgba(0,0,0,0.05) !important; }
+    .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1; }
     .eg-menu-grid { grid-template-columns: 1fr; gap: 12px; }
     .eg-card {
       flex-direction: row;
@@ -801,17 +857,26 @@
   <!-- ================= SECTION 2: EMBER & GRILL STYLE MENU & STORES SHOWCASE ================= -->
   <div class="eg-wrap" id="menuSection" style="padding-top:40px;">
 
-    <!-- Popular Picks Section Header -->
-    <div class="eg-sec-hdr">
+    <!-- Popular Picks Section (Center-Focus 5-Card Carousel on Desktop, Horizontal List on Mobile) -->
+    <div class="eg-car-hdr">
       <div>
         <div class="eyebrow" style="color:var(--primary);margin-bottom:4px" data-ko="인기 메뉴">Most Loved</div>
         <h2 data-ko="치토피아 인기 시그니처">Popular Picks</h2>
+        <p class="eg-car-sub" data-ko="바삭한 코리안 치킨부터 오타코볼 타코야키, 정통 분식까지 치토피아 대표 메뉴">From crispy Korean chicken to savory takoyaki and street bunsik.</p>
       </div>
-      <a href="#menu" data-ko="전체 메뉴 보기 →">View All →</a>
+      <a href="#menu" class="eg-car-all" data-ko="전체 메뉴 보기 →">View All →</a>
     </div>
 
-    <!-- Menu Grid (Ember & Grill Style Cards) -->
-    <div class="eg-menu-grid" id="egHomeMenuGrid"><!-- Dynamically populated from data/menus.js --></div>
+    <div class="eg-car-stage" id="homeCarStage">
+      <button type="button" class="eg-car-arrow prev" aria-label="Previous menu" onclick="stepHomeCarousel(-1)">
+        <svg class="ic ic-md" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="eg-car-track" id="egHomeMenuGrid"><!-- Dynamically populated from data/menus.js --></div>
+      <button type="button" class="eg-car-arrow next" aria-label="Next menu" onclick="stepHomeCarousel(1)">
+        <svg class="ic ic-md" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="eg-car-dots" id="homeCarDots"></div>
 
     <!-- Meal of the Day Promo Banner (Dynamic from Admin via LocalStorage) -->
     <div id="promoBannerWrapper">
@@ -1433,16 +1498,19 @@ function badgeClassFor(badge) {
   return 'eg-badge-combo';
 }
 
-function buildMenuCardHTML(m) {
+function buildMenuCardHTML(m, homeIdx) {
   const badgeHtml = m.badge ? `<span class="eg-card-badge ${badgeClassFor(m.badge)}">${m.badge}</span>` : '';
   const codeHtml = `<span class="eg-card-code">${m.codeRange || m.code}</span>`;
   const fitClass = m.imgFit === 'contain' ? ' contain' : '';
   const spiceText = m.spice > 0 ? ' · Spicy ' + m.spice + '/3' : '';
   const metaLabelEn = `${m.categoryLabelEn}${spiceText}`;
   const metaLabelKo = `${m.categoryLabelKo}${m.spice > 0 ? ' · 매운맛 ' + m.spice + '/3' : ''}`;
+  const clickAttr = (typeof homeIdx === 'number')
+    ? `handleHomeCardClick(${homeIdx}, '${m.code}')`
+    : `openMenuQuickView('${m.code}')`;
 
   return `
-    <div class="eg-card" data-cat="${m.category}" onclick="openMenuQuickView('${m.code}')">
+    <div class="eg-card" data-cat="${m.category}" onclick="${clickAttr}">
       ${badgeHtml}
       ${codeHtml}
       <div class="eg-card-img-wrap${fitClass}">
@@ -1461,6 +1529,62 @@ function buildMenuCardHTML(m) {
   `;
 }
 
+let homeCarIdx = 0;
+let homeCarTotal = 0;
+let homeCarTimer = null;
+
+function updateHomeCarouselUI() {
+  const track = document.getElementById('egHomeMenuGrid');
+  if (!track) return;
+  const cards = track.querySelectorAll('.eg-card');
+  const n = cards.length;
+  if (!n) return;
+
+  cards.forEach((card, i) => {
+    let diff = (i - homeCarIdx + n) % n;
+    if (diff > n / 2) diff -= n;
+    if (diff >= -2 && diff <= 2) {
+      card.setAttribute('data-pos', String(diff));
+    } else if (diff < -2) {
+      card.setAttribute('data-pos', 'hidden-l');
+    } else {
+      card.setAttribute('data-pos', 'hidden-r');
+    }
+  });
+
+  const dots = document.querySelectorAll('#homeCarDots .eg-car-dot');
+  dots.forEach((d, i) => d.classList.toggle('active', i === homeCarIdx));
+}
+
+window.setHomeCarousel = function(idx) {
+  if (!homeCarTotal) return;
+  homeCarIdx = ((idx % homeCarTotal) + homeCarTotal) % homeCarTotal;
+  updateHomeCarouselUI();
+};
+
+window.stepHomeCarousel = function(delta) {
+  setHomeCarousel(homeCarIdx + delta);
+};
+
+window.handleHomeCardClick = function(idx, code) {
+  if (window.innerWidth > 768 && idx !== homeCarIdx) {
+    setHomeCarousel(idx);
+  } else {
+    openMenuQuickView(code);
+  }
+};
+
+function startHomeCarAuto() {
+  if (homeCarTimer) clearInterval(homeCarTimer);
+  homeCarTimer = setInterval(() => {
+    const modalOpen = document.getElementById('egQuickModal')?.classList.contains('open');
+    const homeVisible = !document.getElementById('page-home')?.hidden;
+    if (window.innerWidth > 768 && homeVisible && !modalOpen) {
+      stepHomeCarousel(1);
+    }
+  }, 5000);
+}
+
 function renderMenuPageGrid(catKey) {
   const data = window.CHITOPIA_MENU_DATA;
   const grid = document.getElementById('menuGrid');
@@ -1468,7 +1592,7 @@ function renderMenuPageGrid(catKey) {
   currentMenuCat = catKey || 'all';
   const activeItems = data.items.filter(m => m.active);
   const filtered = currentMenuCat === 'all' ? activeItems : activeItems.filter(m => m.category === currentMenuCat);
-  grid.innerHTML = filtered.map(buildMenuCardHTML).join('');
+  grid.innerHTML = filtered.map(m => buildMenuCardHTML(m)).join('');
   if (typeof setLang === 'function') setLang(document.documentElement.lang || 'en');
 }
 
@@ -1477,11 +1601,28 @@ function initDynamicMenus() {
   if (!data) return;
   const activeItems = data.items.filter(m => m.active);
 
-  // 1. Home Popular Picks
+  // 1. Home Popular Picks (Center-Focus 5-Card Carousel on Desktop, Horizontal List on Mobile)
   const homeGrid = document.getElementById('egHomeMenuGrid');
   if (homeGrid) {
     const homeItems = activeItems.filter(m => m.homePick);
-    homeGrid.innerHTML = homeItems.map(buildMenuCardHTML).join('');
+    homeCarTotal = homeItems.length;
+    homeCarIdx = 0;
+    homeGrid.innerHTML = homeItems.map((m, i) => buildMenuCardHTML(m, i)).join('');
+
+    const dotsWrap = document.getElementById('homeCarDots');
+    if (dotsWrap) {
+      dotsWrap.innerHTML = homeItems.map((m, i) =>
+        `<button type="button" class="eg-car-dot${i === 0 ? ' active' : ''}" aria-label="${m.nameEn}" onclick="setHomeCarousel(${i})"></button>`
+      ).join('');
+    }
+    updateHomeCarouselUI();
+
+    const stage = document.getElementById('homeCarStage');
+    if (stage) {
+      stage.addEventListener('mouseenter', () => { if (homeCarTimer) clearInterval(homeCarTimer); });
+      stage.addEventListener('mouseleave', startHomeCarAuto);
+    }
+    startHomeCarAuto();
   }
 
   // 2. Menu Page Category Tabs (only show categories with active items)
