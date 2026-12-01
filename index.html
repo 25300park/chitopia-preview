@@ -403,27 +403,28 @@
   .eg-car-hdr h2 { font-size: 28px; font-weight: 800; color: var(--ink); margin: 0 0 6px; }
   .eg-car-sub { font-size: 14px; color: var(--mid); margin: 0 auto; max-width: 480px; }
   .eg-car-all { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 8px; }
-  .eg-car-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 430px; margin-bottom: 8px; overflow: hidden; }
+  .eg-car-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 540px; margin-bottom: 10px; overflow: hidden; }
   .eg-car-track { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
   .eg-car-track .eg-card {
     position: absolute;
-    width: 274px;
+    width: 372px;
+    padding: 14px;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
     will-change: transform, opacity;
   }
-  .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1.28; }
+  .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1.24; }
   .eg-car-track .eg-card[data-pos="0"] { transform: translateX(0) scale(1.06); z-index: 5; opacity: 1; box-shadow: var(--shadow-lg); }
   .eg-car-track .eg-card[data-pos="0"]:hover { transform: translateX(0) scale(1.08); }
-  .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-242px) scale(0.86); z-index: 3; opacity: 0.94; }
-  .eg-car-track .eg-card[data-pos="1"] { transform: translateX(242px) scale(0.86); z-index: 3; opacity: 0.94; }
-  .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-446px) scale(0.73); z-index: 2; opacity: 0.78; }
-  .eg-car-track .eg-card[data-pos="2"] { transform: translateX(446px) scale(0.73); z-index: 2; opacity: 0.78; }
+  .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-316px) scale(0.82); z-index: 3; opacity: 0.92; }
+  .eg-car-track .eg-card[data-pos="1"] { transform: translateX(316px) scale(0.82); z-index: 3; opacity: 0.92; }
+  .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-555px) scale(0.66); z-index: 2; opacity: 0.72; }
+  .eg-car-track .eg-card[data-pos="2"] { transform: translateX(555px) scale(0.66); z-index: 2; opacity: 0.72; }
   .eg-car-track .eg-card[data-pos="-1"]:hover,
   .eg-car-track .eg-card[data-pos="1"]:hover,
   .eg-car-track .eg-card[data-pos="-2"]:hover,
   .eg-car-track .eg-card[data-pos="2"]:hover { opacity: 1; }
-  .eg-car-track .eg-card[data-pos="hidden-l"] { transform: translateX(-560px) scale(0.62); z-index: 1; opacity: 0; pointer-events: none; }
-  .eg-car-track .eg-card[data-pos="hidden-r"] { transform: translateX(560px) scale(0.62); z-index: 1; opacity: 0; pointer-events: none; }
+  .eg-car-track .eg-card[data-pos="hidden-l"] { transform: translateX(-680px) scale(0.56); z-index: 1; opacity: 0; pointer-events: none; }
+  .eg-car-track .eg-card[data-pos="hidden-r"] { transform: translateX(680px) scale(0.56); z-index: 1; opacity: 0; pointer-events: none; }
   .eg-car-arrow {
     position: absolute; top: 50%; transform: translateY(-50%); z-index: 8;
     width: 40px; height: 40px; border-radius: 50%;
@@ -732,11 +733,12 @@
 
   /* Responsive Rules */
   @media (max-width: 1080px) {
-    .eg-car-track .eg-card { width: 248px; }
-    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-210px) scale(0.85); }
-    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(210px) scale(0.85); }
-    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-382px) scale(0.72); }
-    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(382px) scale(0.72); }
+    .eg-car-stage { height: 500px; }
+    .eg-car-track .eg-card { width: 332px; }
+    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-274px) scale(0.82); }
+    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(274px) scale(0.82); }
+    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-480px) scale(0.66); }
+    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(480px) scale(0.66); }
   }
   @media (max-width: 1024px) {
     .eg-menu-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -757,19 +759,19 @@
     .eg-car-hdr { text-align: center; margin-bottom: 12px; }
     .eg-car-hdr h2 { font-size: 23px; margin-bottom: 4px; }
     .eg-car-sub { font-size: 12.5px; }
-    .eg-car-stage { height: 392px; margin-bottom: 6px; overflow: hidden; }
-    .eg-car-track .eg-card { width: 236px; padding: 13px; border-radius: 18px; }
-    .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1.28; margin-bottom: 10px; }
-    .eg-car-track .eg-card .eg-card-title { font-size: 15px; }
-    .eg-car-track .eg-card .eg-card-desc { font-size: 12px; margin-bottom: 8px; }
-    .eg-car-track .eg-card .eg-card-price { font-size: 17px; }
-    .eg-car-track .eg-card .eg-add-btn { width: 32px; height: 32px; font-size: 16px; }
+    .eg-car-stage { height: 472px; margin-bottom: 8px; overflow: hidden; }
+    .eg-car-track .eg-card { width: 306px; padding: 12px; border-radius: 18px; }
+    .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1.24; margin-bottom: 10px; }
+    .eg-car-track .eg-card .eg-card-title { font-size: 16px; }
+    .eg-car-track .eg-card .eg-card-desc { font-size: 12.5px; margin-bottom: 8px; }
+    .eg-car-track .eg-card .eg-card-price { font-size: 17.5px; }
+    .eg-car-track .eg-card .eg-add-btn { width: 34px; height: 34px; font-size: 17px; }
     .eg-car-track .eg-card[data-pos="0"] { transform: translateX(0) scale(1); z-index: 5; opacity: 1; box-shadow: var(--shadow-lg); }
     .eg-car-track .eg-card[data-pos="0"]:hover { transform: translateX(0) scale(1.02); }
-    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-196px) scale(0.84); z-index: 3; opacity: 0.86; }
-    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(196px) scale(0.84); z-index: 3; opacity: 0.86; }
-    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-340px) scale(0.70); z-index: 2; opacity: 0.55; }
-    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(340px) scale(0.70); z-index: 2; opacity: 0.55; }
+    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-256px) scale(0.82); z-index: 3; opacity: 0.85; }
+    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(256px) scale(0.82); z-index: 3; opacity: 0.85; }
+    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-430px) scale(0.68); z-index: 2; opacity: 0.5; }
+    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(430px) scale(0.68); z-index: 2; opacity: 0.5; }
     .eg-car-arrow { width: 34px; height: 34px; }
     .eg-car-arrow.prev { left: 2px; }
     .eg-car-arrow.next { right: 2px; }
@@ -820,9 +822,10 @@
     .eg-franchise-box { padding: 24px 18px; }
   }
   @media (max-width: 400px) {
-    .eg-car-track .eg-card { width: 218px; }
-    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-182px) scale(0.84); }
-    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(182px) scale(0.84); }
+    .eg-car-stage { height: 446px; }
+    .eg-car-track .eg-card { width: 282px; }
+    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-234px) scale(0.82); }
+    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(234px) scale(0.82); }
     #menuGrid .eg-card-img-wrap { width: 96px; min-width: 96px; height: 96px; }
     #menuGrid .eg-card-title { font-size: 14.5px; }
   }
