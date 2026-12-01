@@ -547,28 +547,110 @@
   .eg-sub-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 8px 16px; font-size: 12.5px; font-weight: 700; color: var(--ink); text-decoration: none; transition: 0.2s; }
   .eg-sub-chip:hover { background: var(--white); border-color: var(--primary); color: var(--primary); }
 
-  /* Mobile Bottom App Navigation Bar (Ember & Grill Style 5 Tabs) */
+  /* Mobile Bottom App Navigation Bar (Animated Curved-Notch Floating Circle) */
   .eg-mobile-nav {
+    --nav-idx: 0;
     display: none;
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    height: 64px;
-    background: var(--white);
-    border-top: 1px solid var(--line);
+    height: calc(76px + env(safe-area-inset-bottom));
+    background: transparent;
     z-index: 99;
-    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
-    padding: 0 10px;
     padding-bottom: env(safe-area-inset-bottom);
+    pointer-events: none;
   }
-  .eg-nav-tabs { display: flex; height: 100%; align-items: center; justify-content: space-around; }
-  .eg-nav-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--soft); font-size: 10px; font-weight: 700; text-decoration: none; cursor: pointer; flex: 1; height: 100%; }
-  .eg-nav-tab svg, .eg-nav-tab span.icon { font-size: 20px; }
-  .eg-nav-tab.active { color: var(--primary); font-weight: 800; }
-  .eg-nav-tab-highlight { position: relative; top: -14px; }
-  .eg-nav-tab-highlight .eg-nav-circle { width: 52px; height: 52px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 6px 16px rgba(232,89,12,0.4); border: 3px solid var(--white); }
-  .eg-nav-tab-highlight span.label { font-size: 10px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+  .eg-mobile-nav::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: env(safe-area-inset-bottom);
+    background: var(--white);
+  }
+  .eg-nav-shell {
+    position: relative;
+    width: 100%;
+    height: 76px;
+    pointer-events: auto;
+  }
+  .eg-nav-bg-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    filter: drop-shadow(0 -3px 10px rgba(26,25,23,0.09));
+    pointer-events: none;
+  }
+  .eg-nav-bg-svg {
+    position: absolute;
+    top: 0;
+    left: calc(10% + var(--nav-idx) * 20%);
+    width: 2400px;
+    height: 76px;
+    transform: translateX(-50%);
+    transition: left 0.42s cubic-bezier(0.32, 1.12, 0.52, 1);
+    display: block;
+  }
+  .eg-nav-fab {
+    position: absolute;
+    top: -12px;
+    left: calc(10% + var(--nav-idx) * 20%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--primary);
+    transform: translateX(-50%);
+    box-shadow: 0 6px 16px rgba(232,89,12,0.38);
+    transition: left 0.42s cubic-bezier(0.32, 1.12, 0.52, 1);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .eg-nav-tabs {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    height: 60px;
+    margin-top: 16px;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .eg-nav-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 7px;
+    gap: 3px;
+    color: var(--soft);
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    flex: 1;
+    height: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .eg-nav-ic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--soft);
+    transition: transform 0.38s cubic-bezier(0.34, 1.38, 0.64, 1), color 0.22s ease;
+  }
+  .eg-nav-tab.active .eg-nav-ic {
+    transform: translateY(-27px);
+    color: #ffffff;
+  }
+  .eg-nav-tab .label {
+    line-height: 1.1;
+    transition: color 0.22s ease;
+  }
+  .eg-nav-tab.active .label {
+    color: var(--primary);
+    font-weight: 800;
+  }
 
   /* Quick View Modal */
   .eg-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; }
@@ -597,22 +679,36 @@
     .eg-franchise-inner { grid-template-columns: 1fr; gap: 24px; }
   }
   @media (max-width: 768px) {
-    body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
     .eg-top-bar { display: flex; }
     .eg-mobile-nav { display: block; }
     .mbar { display: none !important; }
-    /* Mobile Horizontal Menu Card Layout (Left Image, Right Content) */
-    .eg-car-hdr { text-align: left; display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; }
-    .eg-car-hdr h2 { font-size: 22px; margin-bottom: 0; }
-    .eg-car-sub { display: none; }
-    .eg-car-all { margin-top: 0; }
-    .eg-car-stage { height: auto; overflow: visible; margin-bottom: 36px; }
-    .eg-car-arrow, .eg-car-dots { display: none; }
-    .eg-car-track { display: grid; grid-template-columns: 1fr; gap: 12px; height: auto; }
-    .eg-car-track .eg-card { position: static; width: 100%; transform: none !important; opacity: 1 !important; pointer-events: auto !important; box-shadow: 0 3px 14px rgba(0,0,0,0.05) !important; }
-    .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1; }
+
+    /* Home Popular Picks on Mobile: Follow PC Vertical Card + Center-Focus Carousel Effect */
+    .eg-car-hdr { text-align: center; margin-bottom: 12px; }
+    .eg-car-hdr h2 { font-size: 23px; margin-bottom: 4px; }
+    .eg-car-sub { font-size: 12.5px; }
+    .eg-car-stage { height: 392px; margin-bottom: 6px; overflow: hidden; }
+    .eg-car-track .eg-card { width: 236px; padding: 13px; border-radius: 18px; }
+    .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1.28; margin-bottom: 10px; }
+    .eg-car-track .eg-card .eg-card-title { font-size: 15px; }
+    .eg-car-track .eg-card .eg-card-desc { font-size: 12px; margin-bottom: 8px; }
+    .eg-car-track .eg-card .eg-card-price { font-size: 17px; }
+    .eg-car-track .eg-card .eg-add-btn { width: 32px; height: 32px; font-size: 16px; }
+    .eg-car-track .eg-card[data-pos="0"] { transform: translateX(0) scale(1); z-index: 5; opacity: 1; box-shadow: var(--shadow-lg); }
+    .eg-car-track .eg-card[data-pos="0"]:hover { transform: translateX(0) scale(1.02); }
+    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-196px) scale(0.84); z-index: 3; opacity: 0.86; }
+    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(196px) scale(0.84); z-index: 3; opacity: 0.86; }
+    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-340px) scale(0.70); z-index: 2; opacity: 0.55; }
+    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(340px) scale(0.70); z-index: 2; opacity: 0.55; }
+    .eg-car-arrow { width: 34px; height: 34px; }
+    .eg-car-arrow.prev { left: 2px; }
+    .eg-car-arrow.next { right: 2px; }
+    .eg-car-dots { margin-bottom: 36px; }
+
+    /* Full Menu Page (#menu) Mobile Horizontal Card Layout */
     .eg-menu-grid { grid-template-columns: 1fr; gap: 12px; }
-    .eg-card {
+    #menuGrid .eg-card {
       flex-direction: row;
       align-items: stretch;
       gap: 14px;
@@ -620,7 +716,7 @@
       border-radius: 18px;
       box-shadow: 0 3px 14px rgba(0,0,0,0.05);
     }
-    .eg-card-img-wrap {
+    #menuGrid .eg-card-img-wrap {
       width: 108px;
       min-width: 108px;
       height: 108px;
@@ -629,17 +725,17 @@
       border-radius: 13px;
       align-self: center;
     }
-    .eg-card-img-wrap.contain { padding: 6px; }
-    .eg-card-badge { display: none; }
-    .eg-card-code { top: 12px; right: 12px; background: #f3f1ed; color: var(--mid); font-size: 10px; padding: 2px 7px; border-radius: 6px; }
-    .eg-card-info { min-width: 0; justify-content: space-between; padding-right: 2px; }
-    .eg-card-rating { font-size: 11px !important; margin-bottom: 2px !important; padding-right: 48px; }
-    .eg-card-title { font-size: 15.5px; margin-bottom: 4px; padding-right: 44px; }
-    .eg-card-desc { display: -webkit-box; -webkit-line-clamp: 2; font-size: 12px; margin-bottom: 8px; line-height: 1.4; }
-    .eg-card-bottom { padding-top: 2px; justify-content: flex-end; gap: 10px; }
-    .eg-card-price { font-size: 16.5px; color: var(--primary); }
-    .eg-card-price small { color: var(--primary); }
-    .eg-add-btn { width: 28px; height: 28px; font-size: 15px; box-shadow: none; }
+    #menuGrid .eg-card-img-wrap.contain { padding: 6px; }
+    #menuGrid .eg-card-badge { display: none; }
+    #menuGrid .eg-card-code { top: 12px; right: 12px; background: #f3f1ed; color: var(--mid); font-size: 10px; padding: 2px 7px; border-radius: 6px; }
+    #menuGrid .eg-card-info { min-width: 0; justify-content: space-between; padding-right: 2px; }
+    #menuGrid .eg-card-rating { font-size: 11px !important; margin-bottom: 2px !important; padding-right: 48px; }
+    #menuGrid .eg-card-title { font-size: 15.5px; margin-bottom: 4px; padding-right: 44px; }
+    #menuGrid .eg-card-desc { display: -webkit-box; -webkit-line-clamp: 2; font-size: 12px; margin-bottom: 8px; line-height: 1.4; }
+    #menuGrid .eg-card-bottom { padding-top: 2px; justify-content: flex-end; gap: 10px; }
+    #menuGrid .eg-card-price { font-size: 16.5px; color: var(--primary); }
+    #menuGrid .eg-card-price small { color: var(--primary); }
+    #menuGrid .eg-add-btn { width: 28px; height: 28px; font-size: 15px; box-shadow: none; }
     .eg-stores-grid { grid-template-columns: 1fr; }
     .eg-secret-grid { grid-template-columns: 1fr; }
     .eg-hero-content h1 { font-size: 26px; }
@@ -647,8 +743,11 @@
     .eg-franchise-box { padding: 24px 18px; }
   }
   @media (max-width: 400px) {
-    .eg-card-img-wrap { width: 96px; min-width: 96px; height: 96px; }
-    .eg-card-title { font-size: 14.5px; }
+    .eg-car-track .eg-card { width: 218px; }
+    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-182px) scale(0.84); }
+    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(182px) scale(0.84); }
+    #menuGrid .eg-card-img-wrap { width: 96px; min-width: 96px; height: 96px; }
+    #menuGrid .eg-card-title { font-size: 14.5px; }
   }
 
 
@@ -1567,7 +1666,7 @@ window.stepHomeCarousel = function(delta) {
 };
 
 window.handleHomeCardClick = function(idx, code) {
-  if (window.innerWidth > 768 && idx !== homeCarIdx) {
+  if (idx !== homeCarIdx) {
     setHomeCarousel(idx);
   } else {
     openMenuQuickView(code);
@@ -1579,7 +1678,7 @@ function startHomeCarAuto() {
   homeCarTimer = setInterval(() => {
     const modalOpen = document.getElementById('egQuickModal')?.classList.contains('open');
     const homeVisible = !document.getElementById('page-home')?.hidden;
-    if (window.innerWidth > 768 && homeVisible && !modalOpen) {
+    if (homeVisible && !modalOpen) {
       stepHomeCarousel(1);
     }
   }, 5000);
@@ -1621,6 +1720,16 @@ function initDynamicMenus() {
     if (stage) {
       stage.addEventListener('mouseenter', () => { if (homeCarTimer) clearInterval(homeCarTimer); });
       stage.addEventListener('mouseleave', startHomeCarAuto);
+      let touchStartX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        if (homeCarTimer) clearInterval(homeCarTimer);
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 36) stepHomeCarousel(dx < 0 ? 1 : -1);
+        startHomeCarAuto();
+      }, { passive: true });
     }
     startHomeCarAuto();
   }
@@ -1932,8 +2041,13 @@ window.closeVideoModal = function(e) {
 };
 
 window.setNavActive = function(tabName) {
+  const map = { home: 0, brand: 0, menu: 1, apply: 2, franchise: 2, stores: 3, proof: 4 };
+  const resolved = (tabName === 'franchise') ? 'apply' : (tabName === 'brand' ? 'home' : tabName);
+  const idx = map[tabName] !== undefined ? map[tabName] : 0;
+  const nav = document.getElementById('egMobileNav');
+  if (nav) nav.style.setProperty('--nav-idx', idx);
   document.querySelectorAll('.eg-nav-tab').forEach(t => {
-    t.classList.toggle('active', t.dataset.tab === tabName);
+    t.classList.toggle('active', t.dataset.tab === resolved);
   });
 };
 
@@ -1946,6 +2060,10 @@ window.submitHomeFranchise = function(e) {
 // Update active state in router
 const origRoute = window.route;
 window.addEventListener('hashchange', () => {
+  const hash = (location.hash || '#home').slice(1).split('/')[0];
+  setNavActive(hash);
+});
+document.addEventListener('DOMContentLoaded', () => {
   const hash = (location.hash || '#home').slice(1).split('/')[0];
   setNavActive(hash);
 });
@@ -2069,29 +2187,37 @@ window.addEventListener('storage', function(e) {
 
 </script>
 
-<!-- ================= EMBER & GRILL STYLE MOBILE BOTTOM NAVIGATION ================= -->
+<!-- ================= ANIMATED CURVED-NOTCH MOBILE BOTTOM NAVIGATION ================= -->
 <div class="eg-mobile-nav" id="egMobileNav">
-  <div class="eg-nav-tabs">
-    <a href="#home" class="eg-nav-tab active" data-tab="home" onclick="setNavActive('home')">
-      <svg class="ic ic-md"><use href="#ic-home"/></svg>
-      <span class="label" data-ko="홈">Home</span>
-    </a>
-    <a href="#menu" class="eg-nav-tab" data-tab="menu" onclick="setNavActive('menu')">
-      <svg class="ic ic-md"><use href="#ic-utensils"/></svg>
-      <span class="label" data-ko="메뉴">Menu</span>
-    </a>
-    <a href="#apply" class="eg-nav-tab eg-nav-tab-highlight" data-tab="apply" onclick="setNavActive('apply')">
-      <div class="eg-nav-circle"><svg class="ic" style="width:22px;height:22px"><use href="#ic-briefcase"/></svg></div>
-      <span class="label" data-ko="가맹신청">Franchise</span>
-    </a>
-    <a href="#stores" class="eg-nav-tab" data-tab="stores" onclick="setNavActive('stores')">
-      <svg class="ic ic-md"><use href="#ic-pin"/></svg>
-      <span class="label" data-ko="매장">Stores</span>
-    </a>
-    <a href="#proof" class="eg-nav-tab" data-tab="proof" onclick="setNavActive('proof')">
-      <svg class="ic ic-md"><use href="#ic-factory"/></svg>
-      <span class="label" data-ko="본사·공장">Proof</span>
-    </a>
+  <div class="eg-nav-shell">
+    <div class="eg-nav-bg-wrap">
+      <svg class="eg-nav-bg-svg" viewBox="0 0 2400 76" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#ffffff" d="M0,16 L1150,16 C1168,16 1166,50 1200,50 C1234,50 1232,16 1250,16 L2400,16 L2400,76 L0,76 Z"/>
+      </svg>
+    </div>
+    <div class="eg-nav-fab" aria-hidden="true"></div>
+    <div class="eg-nav-tabs">
+      <a href="#home" class="eg-nav-tab active" data-tab="home" onclick="setNavActive('home')">
+        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-home"/></svg></span>
+        <span class="label" data-ko="홈">Home</span>
+      </a>
+      <a href="#menu" class="eg-nav-tab" data-tab="menu" onclick="setNavActive('menu')">
+        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-utensils"/></svg></span>
+        <span class="label" data-ko="메뉴">Menu</span>
+      </a>
+      <a href="#apply" class="eg-nav-tab" data-tab="apply" onclick="setNavActive('apply')">
+        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-briefcase"/></svg></span>
+        <span class="label" data-ko="가맹신청">Franchise</span>
+      </a>
+      <a href="#stores" class="eg-nav-tab" data-tab="stores" onclick="setNavActive('stores')">
+        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-pin"/></svg></span>
+        <span class="label" data-ko="매장">Stores</span>
+      </a>
+      <a href="#proof" class="eg-nav-tab" data-tab="proof" onclick="setNavActive('proof')">
+        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-factory"/></svg></span>
+        <span class="label" data-ko="본사·공장">Proof</span>
+      </a>
+    </div>
   </div>
 </div>
 
