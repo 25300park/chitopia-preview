@@ -23,7 +23,8 @@
   /* ---------- Header ---------- */
   header.site{border-bottom:1px solid var(--line);background:var(--white);position:sticky;top:40px;z-index:90}
   header.site .wrap{display:flex;align-items:center;height:72px;gap:32px}
-  .logo{width:140px;height:40px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:2px;font-size:13px}
+  .logo{width:auto;height:auto;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:2px;font-size:13px;flex-shrink:0}
+  header.site .logo img{height:57px;width:auto;object-fit:contain;display:block}
   nav.gnb{display:flex;gap:28px;flex:1}
   nav.gnb a{font-weight:600;color:var(--mid);padding:24px 0;border-bottom:3px solid transparent}
   nav.gnb a.on{color:var(--ink);border-color:var(--ink)}
@@ -176,8 +177,9 @@
     .review select{max-width:150px}
     /* header */
     header.site{top:0}
-    header.site .wrap{height:60px;gap:12px}
-    .logo{width:110px;height:34px;font-size:11px}
+    header.site .wrap{height:64px;gap:12px}
+    .logo{width:auto;height:auto;font-size:11px}
+    header.site .logo img{height:48px}
     .hdr-r .btn{display:none}
 
     /* type & spacing */
@@ -331,7 +333,7 @@
   /* Mobile Top App Header */
   .eg-top-bar { display: none; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 88; }
   .eg-top-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; color: var(--ink); }
-  .eg-top-brand img { height: 28px; object-fit: contain; }
+  .eg-top-brand img { height: 42px; object-fit: contain; }
   .eg-top-actions { display: flex; align-items: center; gap: 10px; }
   .eg-icon-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; font-size: 15px; color: var(--ink); }
   .eg-badge-count { position: absolute; top: -3px; right: -3px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 800; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--white); }
@@ -403,11 +405,11 @@
   .eg-car-hdr h2 { font-size: 28px; font-weight: 800; color: var(--ink); margin: 0 0 6px; }
   .eg-car-sub { font-size: 14px; color: var(--mid); margin: 0 auto; max-width: 480px; }
   .eg-car-all { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 8px; }
-  .eg-car-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 540px; margin-bottom: 10px; overflow: hidden; }
+  .eg-car-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 495px; margin-bottom: 10px; overflow: hidden; }
   .eg-car-track { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
   .eg-car-track .eg-card {
     position: absolute;
-    width: 372px;
+    width: 336px;
     padding: 14px;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
     will-change: transform, opacity;
@@ -415,16 +417,16 @@
   .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1.24; }
   .eg-car-track .eg-card[data-pos="0"] { transform: translateX(0) scale(1.06); z-index: 5; opacity: 1; box-shadow: var(--shadow-lg); }
   .eg-car-track .eg-card[data-pos="0"]:hover { transform: translateX(0) scale(1.08); }
-  .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-316px) scale(0.82); z-index: 3; opacity: 0.92; }
-  .eg-car-track .eg-card[data-pos="1"] { transform: translateX(316px) scale(0.82); z-index: 3; opacity: 0.92; }
-  .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-555px) scale(0.66); z-index: 2; opacity: 0.72; }
-  .eg-car-track .eg-card[data-pos="2"] { transform: translateX(555px) scale(0.66); z-index: 2; opacity: 0.72; }
+  .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-288px) scale(0.83); z-index: 3; opacity: 0.92; }
+  .eg-car-track .eg-card[data-pos="1"] { transform: translateX(288px) scale(0.83); z-index: 3; opacity: 0.92; }
+  .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-508px) scale(0.68); z-index: 2; opacity: 0.74; }
+  .eg-car-track .eg-card[data-pos="2"] { transform: translateX(508px) scale(0.68); z-index: 2; opacity: 0.74; }
   .eg-car-track .eg-card[data-pos="-1"]:hover,
   .eg-car-track .eg-card[data-pos="1"]:hover,
   .eg-car-track .eg-card[data-pos="-2"]:hover,
   .eg-car-track .eg-card[data-pos="2"]:hover { opacity: 1; }
-  .eg-car-track .eg-card[data-pos="hidden-l"] { transform: translateX(-680px) scale(0.56); z-index: 1; opacity: 0; pointer-events: none; }
-  .eg-car-track .eg-card[data-pos="hidden-r"] { transform: translateX(680px) scale(0.56); z-index: 1; opacity: 0; pointer-events: none; }
+  .eg-car-track .eg-card[data-pos="hidden-l"] { transform: translateX(-625px) scale(0.58); z-index: 1; opacity: 0; pointer-events: none; }
+  .eg-car-track .eg-card[data-pos="hidden-r"] { transform: translateX(625px) scale(0.58); z-index: 1; opacity: 0; pointer-events: none; }
   .eg-car-arrow {
     position: absolute; top: 50%; transform: translateY(-50%); z-index: 8;
     width: 40px; height: 40px; border-radius: 50%;
@@ -733,12 +735,12 @@
 
   /* Responsive Rules */
   @media (max-width: 1080px) {
-    .eg-car-stage { height: 500px; }
-    .eg-car-track .eg-card { width: 332px; }
-    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-274px) scale(0.82); }
-    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(274px) scale(0.82); }
-    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-480px) scale(0.66); }
-    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(480px) scale(0.66); }
+    .eg-car-stage { height: 460px; }
+    .eg-car-track .eg-card { width: 298px; }
+    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-248px) scale(0.83); }
+    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(248px) scale(0.83); }
+    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-438px) scale(0.68); }
+    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(438px) scale(0.68); }
   }
   @media (max-width: 1024px) {
     .eg-menu-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -759,19 +761,19 @@
     .eg-car-hdr { text-align: center; margin-bottom: 12px; }
     .eg-car-hdr h2 { font-size: 23px; margin-bottom: 4px; }
     .eg-car-sub { font-size: 12.5px; }
-    .eg-car-stage { height: 472px; margin-bottom: 8px; overflow: hidden; }
-    .eg-car-track .eg-card { width: 306px; padding: 12px; border-radius: 18px; }
+    .eg-car-stage { height: 438px; margin-bottom: 8px; overflow: hidden; }
+    .eg-car-track .eg-card { width: 276px; padding: 12px; border-radius: 18px; }
     .eg-car-track .eg-card .eg-card-img-wrap { aspect-ratio: 1.24; margin-bottom: 10px; }
-    .eg-car-track .eg-card .eg-card-title { font-size: 16px; }
-    .eg-car-track .eg-card .eg-card-desc { font-size: 12.5px; margin-bottom: 8px; }
-    .eg-car-track .eg-card .eg-card-price { font-size: 17.5px; }
-    .eg-car-track .eg-card .eg-add-btn { width: 34px; height: 34px; font-size: 17px; }
+    .eg-car-track .eg-card .eg-card-title { font-size: 15.5px; }
+    .eg-car-track .eg-card .eg-card-desc { font-size: 12px; margin-bottom: 8px; }
+    .eg-car-track .eg-card .eg-card-price { font-size: 17px; }
+    .eg-car-track .eg-card .eg-add-btn { width: 32px; height: 32px; font-size: 16px; }
     .eg-car-track .eg-card[data-pos="0"] { transform: translateX(0) scale(1); z-index: 5; opacity: 1; box-shadow: var(--shadow-lg); }
     .eg-car-track .eg-card[data-pos="0"]:hover { transform: translateX(0) scale(1.02); }
-    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-256px) scale(0.82); z-index: 3; opacity: 0.85; }
-    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(256px) scale(0.82); z-index: 3; opacity: 0.85; }
-    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-430px) scale(0.68); z-index: 2; opacity: 0.5; }
-    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(430px) scale(0.68); z-index: 2; opacity: 0.5; }
+    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-232px) scale(0.83); z-index: 3; opacity: 0.86; }
+    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(232px) scale(0.83); z-index: 3; opacity: 0.86; }
+    .eg-car-track .eg-card[data-pos="-2"] { transform: translateX(-392px) scale(0.68); z-index: 2; opacity: 0.52; }
+    .eg-car-track .eg-card[data-pos="2"] { transform: translateX(392px) scale(0.68); z-index: 2; opacity: 0.52; }
     .eg-car-arrow { width: 34px; height: 34px; }
     .eg-car-arrow.prev { left: 2px; }
     .eg-car-arrow.next { right: 2px; }
@@ -822,10 +824,10 @@
     .eg-franchise-box { padding: 24px 18px; }
   }
   @media (max-width: 400px) {
-    .eg-car-stage { height: 446px; }
-    .eg-car-track .eg-card { width: 282px; }
-    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-234px) scale(0.82); }
-    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(234px) scale(0.82); }
+    .eg-car-stage { height: 416px; }
+    .eg-car-track .eg-card { width: 254px; }
+    .eg-car-track .eg-card[data-pos="-1"] { transform: translateX(-212px) scale(0.83); }
+    .eg-car-track .eg-card[data-pos="1"] { transform: translateX(212px) scale(0.83); }
     #menuGrid .eg-card-img-wrap { width: 96px; min-width: 96px; height: 96px; }
     #menuGrid .eg-card-title { font-size: 14.5px; }
   }
@@ -949,7 +951,7 @@
 <!-- ================= HEADER ================= -->
 <header class="site">
   <div class="wrap">
-    <a href="#home" class="logo" style="border:none;padding:0;"><img src="img/logo.png" alt="CHITOPIA" style="height:38px;object-fit:contain;"></a>
+    <a href="#home" class="logo" style="border:none;padding:0;"><img src="img/logo.png" alt="CHITOPIA"></a>
     <nav class="gnb">
       <a href="#brand" data-nav="brand" data-ko="브랜드">Brand</a>
       <a href="#menu" data-nav="menu" data-ko="메뉴">Menu</a>
