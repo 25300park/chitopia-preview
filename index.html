@@ -427,6 +427,19 @@
   .eg-card-price small { font-size: 13px; font-weight: 600; color: var(--soft); margin-right: 2px; }
   .eg-add-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; border: 0; font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 10px rgba(232,89,12,0.3); }
   .eg-add-btn:hover { background: var(--primary-dark); transform: scale(1.08); }
+  .eg-card-img-wrap.contain { background: #ffffff; padding: 10px; border: 1px solid rgba(0,0,0,0.04); }
+  .eg-card-img-wrap.contain img { object-fit: contain; }
+  .eg-card-code { position: absolute; top: 14px; right: 14px; z-index: 2; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 7px; background: rgba(26,25,23,0.82); color: #fff; letter-spacing: 0.4px; }
+  .eg-card-opts { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .eg-opt-chip { font-size: 10.5px; font-weight: 700; color: var(--ink); background: #f3f1ed; border: 1px solid rgba(0,0,0,0.06); padding: 3px 7px; border-radius: 6px; line-height: 1.25; }
+  .eg-opt-chip b { color: var(--primary); margin-right: 2px; }
+  .eg-modal-img.contain { object-fit: contain; background: #ffffff; padding: 14px; }
+  .eg-modal-opts { margin: 0 0 18px; display: flex; flex-direction: column; gap: 6px; }
+  .eg-modal-opt-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8f6f2; border-radius: 10px; font-size: 13px; border: 1px solid rgba(0,0,0,0.05); }
+  .eg-modal-opt-row .opt-code { display: inline-block; font-size: 11px; font-weight: 800; background: var(--primary); color: #fff; padding: 2px 7px; border-radius: 6px; margin-right: 8px; }
+  .eg-modal-opt-row .opt-price { font-weight: 800; color: var(--ink); white-space: nowrap; margin-left: 8px; }
+  .eg-modal-step { font-size: 12px; color: #5c3b00; background: #fff9db; border: 1px solid #ffe066; padding: 8px 12px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; }
+
 
   /* Meal of the Day Promo Banner */
   .eg-deal-banner {
@@ -739,145 +752,7 @@
     </div>
 
     <!-- Menu Grid (Ember & Grill Style Cards) -->
-    <div class="eg-menu-grid" id="egHomeMenuGrid">
-      
-      <!-- Card 1 -->
-      <div class="eg-card" data-cat="chicken" onclick="openQuickView('Classic Fried Chicken', '₱199', '황금빛 겉바속촉 순살 치킨과 고소한 시그니처 그레이비 소스', 'img/menu_classic_chicken.jpg', '4.9', '12.8k+')">
-        <span class="eg-card-badge eg-badge-best">BESTSELLER</span>
-        <div class="eg-card-img-wrap">
-          <img src="img/menu_classic_chicken.jpg" alt="Classic Fried Chicken">
-        </div>
-        <div class="eg-card-info">
-          <div class="eg-card-title" data-ko="클래식 프라이드 치킨">Classic Fried Chicken</div>
-          <div class="eg-card-desc" data-ko="황금빛 겉바속촉 순살 치킨과 고소한 그레이비 소스">Golden boneless chicken with ultra crisp skin & savory gravy</div>
-          <div class="eg-card-rating">★ 4.9 <span>(12.8k+)</span></div>
-          <div class="eg-card-bottom">
-            <div class="eg-card-price"><small>₱</small>199</div>
-            <button class="eg-add-btn" title="View details" onclick="event.stopPropagation(); openQuickView('Classic Fried Chicken', '₱199', '황금빛 겉바속촉 순살 치킨과 고소한 시그니처 그레이비 소스', 'img/menu_classic_chicken.jpg', '4.9', '12.8k+')">+</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="eg-card" data-cat="chicken" onclick="openQuickView('Creamy Onion Chicken', '₱249', '신선한 양파 슬라이스와 부드러운 화이트 크림 소스의 조화', 'img/menu_creamy_onion.jpg', '4.8', '9.5k+')">
-        <span class="eg-card-badge eg-badge-hot">HOT DEAL</span>
-        <div class="eg-card-img-wrap">
-          <img src="img/menu_creamy_onion.jpg" alt="Creamy Onion Chicken">
-        </div>
-        <div class="eg-card-info">
-          <div class="eg-card-title" data-ko="크리미 어니언 치킨">Creamy Onion Chicken</div>
-          <div class="eg-card-desc" data-ko="신선한 양파 슬라이스와 특제 화이트 크리미 소스">Crispy chicken topped with fresh onion slices & velvety white sauce</div>
-          <div class="eg-card-rating">★ 4.8 <span>(9.5k+)</span></div>
-          <div class="eg-card-bottom">
-            <div class="eg-card-price"><small>₱</small>249</div>
-            <button class="eg-add-btn" title="View details" onclick="event.stopPropagation(); openQuickView('Creamy Onion Chicken', '₱249', '신선한 양파 슬라이스와 부드러운 화이트 크림 소스의 조화', 'img/menu_creamy_onion.jpg', '4.8', '9.5k+')">+</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="eg-card" data-cat="gangjeong" onclick="openQuickView('Soy Garlic Gangjeong', '₱229', '단짠 소이 소스로 코팅된 한국 정통 프리미엄 닭강정', 'img/menu_soy_chicken.jpg', '4.9', '14.2k+')">
-        <span class="eg-card-badge eg-badge-best">BESTSELLER</span>
-        <div class="eg-card-img-wrap">
-          <img src="img/menu_soy_chicken.jpg" alt="Soy Garlic Gangjeong">
-        </div>
-        <div class="eg-card-info">
-          <div class="eg-card-title" data-ko="소이 갈릭 닭강정">Soy Garlic Gangjeong</div>
-          <div class="eg-card-desc" data-ko="단짠 소이 소스로 코팅된 한국 정통 닭강정">Glazed with authentic savory soy garlic sauce and toasted sesame</div>
-          <div class="eg-card-rating">★ 4.9 <span>(14.2k+)</span></div>
-          <div class="eg-card-bottom">
-            <div class="eg-card-price"><small>₱</small>229</div>
-            <button class="eg-add-btn" title="View details" onclick="event.stopPropagation(); openQuickView('Soy Garlic Gangjeong', '₱229', '단짠 소이 소스로 코팅된 한국 정통 프리미엄 닭강정', 'img/menu_soy_chicken.jpg', '4.9', '14.2k+')">+</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="eg-card" data-cat="gangjeong" onclick="openQuickView('Cheese Snowing Gangjeong', '₱239', '눈꽃 치즈 시즈닝이 듬뿍 뿌려진 달콤고소한 치킨', 'img/menu_cheese_chicken.jpg', '4.7', '7.1k+')">
-        <span class="eg-card-badge eg-badge-new">NEW</span>
-        <div class="eg-card-img-wrap">
-          <img src="img/menu_cheese_chicken.jpg" alt="Cheese Snowing Gangjeong">
-        </div>
-        <div class="eg-card-info">
-          <div class="eg-card-title" data-ko="치즈 스노윙 강정">Cheese Snowing Gangjeong</div>
-          <div class="eg-card-desc" data-ko="눈꽃 치즈 시즈닝이 듬뿍 뿌려진 달콤고소한 치킨">Dusted generously with sweet and savory melted snow cheese powder</div>
-          <div class="eg-card-rating">★ 4.7 <span>(7.1k+)</span></div>
-          <div class="eg-card-bottom">
-            <div class="eg-card-price"><small>₱</small>239</div>
-            <button class="eg-add-btn" title="View details" onclick="event.stopPropagation(); openQuickView('Cheese Snowing Gangjeong', '₱239', '눈꽃 치즈 시즈닝이 듬뿍 뿌려진 달콤고소한 치킨', 'img/menu_cheese_chicken.jpg', '4.7', '7.1k+')">+</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 5 -->
-      <div class="eg-card" data-cat="combo" onclick="openQuickView('Chicken & Takoyaki Combo', '₱289', '바삭한 치킨과 고소한 타코야키 4알의 실속 콤보', 'img/menu_takoyaki.jpg', '4.8', '8.3k+')">
-        <span class="eg-card-badge eg-badge-combo">K-COMBO</span>
-        <div class="eg-card-img-wrap">
-          <img src="img/menu_takoyaki.jpg" alt="Chicken & Takoyaki Combo">
-        </div>
-        <div class="eg-card-info">
-          <div class="eg-card-title" data-ko="치킨 & 타코야키 콤보">Chicken & Takoyaki Combo</div>
-          <div class="eg-card-desc" data-ko="바삭한 치킨과 고소한 타코야키의 환상 조합">Crispy chicken bites + savory takoyaki balls + steamed rice</div>
-          <div class="eg-card-rating">★ 4.8 <span>(8.3k+)</span></div>
-          <div class="eg-card-bottom">
-            <div class="eg-card-price"><small>₱</small>289</div>
-            <button class="eg-add-btn" title="View details" onclick="event.stopPropagation(); openQuickView('Chicken & Takoyaki Combo', '₱289', '바삭한 치킨과 고소한 타코야키 4알의 실속 콤보', 'img/menu_takoyaki.jpg', '4.8', '8.3k+')">+</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 6 -->
-      <div class="eg-card" data-cat="combo" onclick="openQuickView('Cup Gangjeong & Tteokbokki', '₱189', '간편하게 즐기는 컵치킨과 컵떡볶이 인기 세트', 'img/menu_cup_combo.jpg', '4.9', '15.6k+')">
-        <span class="eg-card-badge eg-badge-best">SNACK SET</span>
-        <div class="eg-card-img-wrap">
-          <img src="img/menu_cup_combo.jpg" alt="Cup Gangjeong & Tteokbokki">
-        </div>
-        <div class="eg-card-info">
-          <div class="eg-card-title" data-ko="컵강정 & 떡볶이 세트">Cup Gangjeong & Tteok</div>
-          <div class="eg-card-desc" data-ko="간편하게 길거리에서 즐기는 컵 치킨과 컵 떡볶이 세트">On-the-go snack set: crispy cup chicken + chewy spicy tteokbokki</div>
-          <div class="eg-card-rating">★ 4.9 <span>(15.6k+)</span></div>
-          <div class="eg-card-bottom">
-            <div class="eg-card-price"><small>₱</small>189</div>
-            <button class="eg-add-btn" title="View details" onclick="event.stopPropagation(); openQuickView('Cup Gangjeong & Tteokbokki', '₱189', '간편하게 즐기는 컵치킨과 컵떡볶이 인기 세트', 'img/menu_cup_combo.jpg', '4.9', '15.6k+')">+</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 7 -->
-      <div class="eg-card" data-cat="combo" onclick="openQuickView('Classic Rice Tteokbokki', '₱169', '쫀득한 쌀떡과 한국 직송 특제 매콤달콤 소스', 'img/menu_tteokbokki.jpg', '4.9', '11.0k+')">
-        <span class="eg-card-badge eg-badge-hot">K-STREET</span>
-        <div class="eg-card-img-wrap">
-          <img src="img/menu_tteokbokki.jpg" alt="Classic Rice Tteokbokki">
-        </div>
-        <div class="eg-card-info">
-          <div class="eg-card-title" data-ko="빠사시 쌀 떡볶이">Classic Rice Tteokbokki</div>
-          <div class="eg-card-desc" data-ko="쫀득한 쌀떡과 한국 직송 특제 매콤달콤 소스">Chewy Korean rice cakes simmering in sweet and spicy red glaze</div>
-          <div class="eg-card-rating">★ 4.9 <span>(11.0k+)</span></div>
-          <div class="eg-card-bottom">
-            <div class="eg-card-price"><small>₱</small>169</div>
-            <button class="eg-add-btn" title="View details" onclick="event.stopPropagation(); openQuickView('Classic Rice Tteokbokki', '₱169', '쫀득한 쌀떡과 한국 직송 특제 매콤달콤 소스', 'img/menu_tteokbokki.jpg', '4.9', '11.0k+')">+</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 8 -->
-      <div class="eg-card" data-cat="rice" onclick="openQuickView('Kimchi Fried Rice Bowl', '₱179', '새콤한 김치와 고소한 밥의 조화로운 한국식 한 끼', 'img/menu_fried_rice.jpg', '4.6', '6.4k+')">
-        <span class="eg-card-badge eg-badge-new">RICE MEAL</span>
-        <div class="eg-card-img-wrap">
-          <img src="img/menu_fried_rice.jpg" alt="Kimchi Fried Rice Bowl">
-        </div>
-        <div class="eg-card-info">
-          <div class="eg-card-title" data-ko="김치 볶음밥 볼">Kimchi Fried Rice Bowl</div>
-          <div class="eg-card-desc" data-ko="새콤한 김치와 고소한 밥의 조화로운 한국식 한 끼">Wok-fired Korean rice with aged kimchi, sesame, and fried egg</div>
-          <div class="eg-card-rating">★ 4.6 <span>(6.4k+)</span></div>
-          <div class="eg-card-bottom">
-            <div class="eg-card-price"><small>₱</small>179</div>
-            <button class="eg-add-btn" title="View details" onclick="event.stopPropagation(); openQuickView('Kimchi Fried Rice Bowl', '₱179', '새콤한 김치와 고소한 밥의 조화로운 한국식 한 끼', 'img/menu_fried_rice.jpg', '4.6', '6.4k+')">+</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <div class="eg-menu-grid" id="egHomeMenuGrid"><!-- Dynamically populated from data/menus.js --></div>
 
     <!-- Meal of the Day Promo Banner (Dynamic from Admin via LocalStorage) -->
     <div id="promoBannerWrapper">
@@ -1088,30 +963,24 @@
 <section class="page" id="page-menu" hidden>
   <div class="banner"><i class="ann">M0 · Page Banner</i><div class="wrap">
     <div class="crumb">Home › Menu</div>
-    <h1 data-ko="메뉴">Our Menu</h1>
-    <p class="lead" data-ko="[메뉴 소개 한 줄]">[Menu intro one-liner]</p>
+    <h1 data-ko="치토피아 메뉴">Our Menu</h1>
+    <p class="lead" data-ko="정통 코리안 소스·BBQ 치킨, 오타코볼 타코야키, 인기 분식 메뉴를 만나보세요.">Authentic Korean Sauced &amp; BBQ Chicken, Otakoball Takoyaki, and K-Street Bunsik.</p>
   </div></div>
 
   <section class="blk"><i class="ann">M1 · Category Tabs + Menu Grid</i><div class="wrap">
-    <div class="ann-desc">⚠ 메뉴 상세 정보가 아직 없어 플레이스홀더로 표시. 카테고리는 예시이며 확정이 필요함. 가격은 표시하지 않음 (매장마다 다를 수 있음). 각 카드: 사진 / 영문명 + 한글명 / 설명 1~2줄 / 태그(Best Seller, 매운맛 단계).</div>
     <div class="tabs" id="menuTabs">
-      <button class="on" data-ko="전체">All</button>
-      <button data-ko="시그니처 치킨">Signature Chicken</button>
-      <button data-ko="라이스 밀">Rice Meals</button>
-      <button data-ko="사이드·분식">Sides & K-Snacks</button>
-      <button data-ko="소스">Sauces</button>
-      <button data-ko="음료">Drinks</button>
+      <!-- Dynamically populated from data/menus.js -->
     </div>
-    <div class="grid g4 mt24" id="menuGrid"></div>
+    <div class="eg-menu-grid mt24" id="menuGrid"></div>
   </div></section>
 
   <section class="blk gray"><i class="ann">M2 · Signature Sauces</i><div class="wrap">
-    <div class="center"><h2 data-ko="한국 공장에서 만든 시그니처 소스">Signature Sauces, Made in Korea</h2></div>
+    <div class="center"><h2 data-ko="한국 공장에서 만든 4대 시그니처 소스">4 Signature Sauces, Made in Korea</h2></div>
     <div class="grid g4 mt40 center">
-      <div><div class="ph circle" style="width:120px;height:120px;margin:0 auto"><span>SAUCE 1</span></div><h3 class="mt16">[Sauce 1]</h3><span class="tag">🌶 0/3</span></div>
-      <div><div class="ph circle" style="width:120px;height:120px;margin:0 auto"><span>SAUCE 2</span></div><h3 class="mt16">[Sauce 2]</h3><span class="tag">🌶 1/3</span></div>
-      <div><div class="ph circle" style="width:120px;height:120px;margin:0 auto"><span>SAUCE 3</span></div><h3 class="mt16">[Sauce 3]</h3><span class="tag">🌶 2/3</span></div>
-      <div><div class="ph circle" style="width:120px;height:120px;margin:0 auto"><span>SAUCE 4</span></div><h3 class="mt16">[Sauce 4]</h3><span class="tag">🌶 3/3</span></div>
+      <div class="card"><div class="eyebrow" style="color:var(--primary)">C1 · CLASSIC</div><h3 class="mt8" data-ko="닭강정 (불고기)">Bulgogi (Dakgangjeong)</h3><p class="small muted mt8" data-ko="남녀노소 누구나 좋아하는 한국 정통 달콤 짭짤 불고기 글레이즈">Authentic sweet &amp; savory Korean bulgogi glaze</p><span class="tag mt8">Mild · 🌶 0/3</span></div>
+      <div class="card"><div class="eyebrow" style="color:var(--primary)">C2 · VELVETY</div><h3 class="mt8" data-ko="크리미 슈프림">Creamy Supreme</h3><p class="small muted mt8" data-ko="부드럽고 고소한 어니언 화이트 크림 특제 소스">Rich velvety sweet onion cream sauce</p><span class="tag mt8">Mild · 🌶 0/3</span></div>
+      <div class="card"><div class="eyebrow" style="color:var(--primary)">C3 · K-SPICY</div><h3 class="mt8" data-ko="스위트 &amp; 스파이시">Sweet &amp; Spicy</h3><p class="small muted mt8" data-ko="중독성 있는 한국 정통 매콤달콤 양념 치킨 소스">Classic Korean sweet &amp; spicy red glaze</p><span class="tag mt8">🌶 1/3</span></div>
+      <div class="card"><div class="eyebrow" style="color:var(--primary)">C4 · SAVORY</div><h3 class="mt8" data-ko="블랙 알리오">Black Aglio</h3><p class="small muted mt8" data-ko="깊은 간장과 구운 마늘의 진한 풍미가 어우러진 소스">Deep savory soy sauce &amp; roasted garlic</p><span class="tag mt8">Mild · 🌶 0/3</span></div>
     </div>
   </div></section>
 
@@ -1494,39 +1363,153 @@
 <!-- ================= MOBILE STICKY BAR ================= -->
 <div class="mbar"><a>💬 Messenger</a><a data-ko="📞 전화">📞 Call</a><a href="#apply" data-ko="가맹 상담 신청">Apply Now</a></div>
 
+<script src="data/menus.js"></script>
 <script>
 // ---------- CTA band injection ----------
 document.querySelectorAll('[data-cta]').forEach(el => el.replaceWith(document.getElementById('ctaTpl').content.cloneNode(true)));
 
-// ---------- Menu Real Items Grid ----------
-const menuData = [
-  { name: 'Classic Fried Chicken', ko: '클래식 프라이드 치킨', tag: 'Signature', spice: 0, img: 'img/menu_classic_chicken.jpg', desc: '황금빛 겉바속촉 순살 치킨과 라이스 & 그레이비' },
-  { name: 'Creamy Onion Chicken', ko: '크리미 어니언 치킨', tag: 'Best Seller', spice: 0, img: 'img/menu_creamy_onion.jpg', desc: '신선한 양파 슬라이스와 특제 화이트 크리미 소스' },
-  { name: 'Soy Garlic Gangjeong', ko: '소이 갈릭 닭강정', tag: 'Popular', spice: 1, img: 'img/menu_soy_chicken.jpg', desc: '단짠 소이 소스로 코팅된 한국 정통 닭강정' },
-  { name: 'Cheese Rolling Gangjeong', ko: '치즈 굴림 강정', tag: 'Kids Favorite', spice: 0, img: 'img/menu_cheese_chicken.jpg', desc: '눈꽃 치즈 시즈닝이 듬뿍 뿌려진 달콤고소한 치킨' },
-  { name: 'Chicken & Takoyaki Combo', ko: '치킨 & 타코야키 콤보', tag: 'Combo Meal', spice: 0, img: 'img/menu_takoyaki.jpg', desc: '치킨 4조각 + 타코야키 4개 + 밥으로 구성된 실속 콤보' },
-  { name: 'Classic Rice Tteokbokki', ko: '빠사시 쌀 떡볶이', tag: 'K-Street Food', spice: 2, img: 'img/menu_tteokbokki.jpg', desc: '쫀득한 쌀떡과 한국 직송 특제 매콤달콤 소스' },
-  { name: 'Kimchi Fried Rice Bowl', ko: '돌솥 김치 볶음밥', tag: 'Rice Meal', spice: 2, img: 'img/menu_fried_rice.jpg', desc: '새콤한 김치와 고소한 밥의 조화로운 한국식 한 끼' },
-  { name: 'Cup Gangjeong & Tteokbokki', ko: '컵강정 & 컵떡볶이 세트', tag: 'Snack Set', spice: 1, img: 'img/menu_cup_combo.jpg', desc: '간편하게 길거리에서 즐기는 컵 치킨과 컵 떡볶이 세트' }
-];
+// ---------- Dynamic Menu Renderer (Powered by data/menus.js from menu_input.csv) ----------
+let currentMenuCat = 'all';
 
-const grid = document.getElementById('menuGrid');
-menuData.forEach(m => {
-  grid.insertAdjacentHTML('beforeend',
-    `<div class="card">
-       <div class="ph" style="aspect-ratio:1;background:url('${m.img}') center/cover;"></div>
-       <div class="row mt16">
-         <span class="tag">${m.tag}</span>
-         <span class="tag">${'🌶 '.repeat(m.spice) || 'Mild'}</span>
-       </div>
-       <h3 class="mt8" data-ko="${m.ko}">${m.name}</h3>
-       <p class="small muted" data-ko="${m.desc}">${m.desc}</p>
-     </div>`);
-});
-document.querySelectorAll('.tabs').forEach(t => t.addEventListener('click', e => {
-  if (e.target.tagName !== 'BUTTON') return;
-  t.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.target));
-}));
+function badgeClassFor(badge) {
+  const b = (badge || '').toUpperCase();
+  if (b === 'BEST' || b === 'BESTSELLER') return 'eg-badge-best';
+  if (b === 'HOT' || b === 'SPICY') return 'eg-badge-hot';
+  if (b === 'NEW' || b === 'K-STREET') return 'eg-badge-new';
+  return 'eg-badge-combo';
+}
+
+function buildMenuCardHTML(m) {
+  const badgeHtml = m.badge ? `<span class="eg-card-badge ${badgeClassFor(m.badge)}">${m.badge}</span>` : '';
+  const codeHtml = `<span class="eg-card-code">${m.codeRange || m.code}</span>`;
+  const fitClass = m.imgFit === 'contain' ? ' contain' : '';
+  const spiceText = m.spice > 0 ? '🌶'.repeat(m.spice) : '';
+  const optsHtml = (m.options && m.options.length > 0)
+    ? `<div class="eg-card-opts">${m.options.map(o => `<span class="eg-opt-chip" data-ko="<b>${o.code}</b> ${o.nameKo}"><b>${o.code}</b> ${o.nameEn}</span>`).join('')}</div>`
+    : '';
+  const metaLabelEn = `${m.categoryLabelEn}${spiceText ? ' · ' + spiceText : ''}`;
+  const metaLabelKo = `${m.categoryLabelKo}${spiceText ? ' · ' + spiceText : ''}`;
+
+  return `
+    <div class="eg-card" data-cat="${m.category}" onclick="openMenuQuickView('${m.code}')">
+      ${badgeHtml}
+      ${codeHtml}
+      <div class="eg-card-img-wrap${fitClass}">
+        <img src="${m.img}" alt="${m.nameEn}" loading="lazy">
+      </div>
+      <div class="eg-card-info">
+        <div class="eg-card-rating" style="color:var(--primary);font-size:11.5px;margin-bottom:4px" data-ko="${metaLabelKo}">${metaLabelEn}</div>
+        <div class="eg-card-title" data-ko="${m.nameKo}">${m.nameEn}</div>
+        <div class="eg-card-desc" data-ko="${m.descKo}">${m.descEn}</div>
+        ${optsHtml}
+        <div class="eg-card-bottom">
+          <div class="eg-card-price"><small>₱</small>${m.priceLabel}</div>
+          <button type="button" class="eg-add-btn" title="View details" onclick="event.stopPropagation(); openMenuQuickView('${m.code}')">+</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderMenuPageGrid(catKey) {
+  const data = window.CHITOPIA_MENU_DATA;
+  const grid = document.getElementById('menuGrid');
+  if (!data || !grid) return;
+  currentMenuCat = catKey || 'all';
+  const activeItems = data.items.filter(m => m.active);
+  const filtered = currentMenuCat === 'all' ? activeItems : activeItems.filter(m => m.category === currentMenuCat);
+  grid.innerHTML = filtered.map(buildMenuCardHTML).join('');
+  if (typeof setLang === 'function') setLang(document.documentElement.lang || 'en');
+}
+
+function initDynamicMenus() {
+  const data = window.CHITOPIA_MENU_DATA;
+  if (!data) return;
+  const activeItems = data.items.filter(m => m.active);
+
+  // 1. Home Popular Picks
+  const homeGrid = document.getElementById('egHomeMenuGrid');
+  if (homeGrid) {
+    const homeItems = activeItems.filter(m => m.homePick);
+    homeGrid.innerHTML = homeItems.map(buildMenuCardHTML).join('');
+  }
+
+  // 2. Menu Page Category Tabs (only show categories with active items)
+  const tabsEl = document.getElementById('menuTabs');
+  if (tabsEl) {
+    const activeCatKeys = new Set(activeItems.map(m => m.category));
+    const tabBtns = [
+      `<button type="button" class="on" data-cat="all" data-ko="전체 (${activeItems.length})">All (${activeItems.length})</button>`
+    ];
+    data.categories.forEach(cat => {
+      if (activeCatKeys.has(cat.key)) {
+        const cnt = activeItems.filter(m => m.category === cat.key).length;
+        tabBtns.push(`<button type="button" data-cat="${cat.key}" data-ko="${cat.label_ko} (${cnt})">${cat.label_en} (${cnt})</button>`);
+      }
+    });
+    tabsEl.innerHTML = tabBtns.join('');
+    tabsEl.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+      renderMenuPageGrid(btn.dataset.cat);
+    });
+  }
+
+  // 3. Menu Page Grid
+  renderMenuPageGrid('all');
+}
+
+window.openMenuQuickView = function(code) {
+  const data = window.CHITOPIA_MENU_DATA;
+  if (!data) return;
+  const m = data.items.find(x => x.code === code);
+  if (!m) return;
+  const isKo = document.documentElement.lang === 'ko';
+
+  const imgEl = document.getElementById('egModalImg');
+  imgEl.src = m.img;
+  imgEl.className = 'eg-modal-img' + (m.imgFit === 'contain' ? ' contain' : '');
+
+  document.getElementById('egModalTitle').textContent = isKo ? m.nameKo : m.nameEn;
+  document.getElementById('egModalPrice').textContent = '₱' + m.priceLabel;
+
+  const spiceText = m.spice > 0 ? ' · ' + '🌶'.repeat(m.spice) : '';
+  document.getElementById('egModalRating').textContent = `${m.codeRange || m.code} · ${isKo ? m.categoryLabelKo : m.categoryLabelEn}${spiceText}`;
+
+  const stepEl = document.getElementById('egModalStep');
+  if (stepEl) {
+    const stepTxt = isKo ? m.stepKo : m.stepEn;
+    if (stepTxt) {
+      stepEl.textContent = '🍽️ ' + stepTxt;
+      stepEl.style.display = 'block';
+    } else {
+      stepEl.style.display = 'none';
+    }
+  }
+
+  document.getElementById('egModalDesc').textContent = isKo ? m.descKo : m.descEn;
+
+  const optsEl = document.getElementById('egModalOptions');
+  if (optsEl) {
+    if (m.options && m.options.length > 0) {
+      optsEl.innerHTML = m.options.map(o => `
+        <div class="eg-modal-opt-row">
+          <div><span class="opt-code">${o.code}</span><b>${isKo ? o.nameKo : o.nameEn}</b></div>
+          <span class="opt-price">₱${o.price}</span>
+        </div>
+      `).join('');
+      optsEl.style.display = 'flex';
+    } else {
+      optsEl.innerHTML = '';
+      optsEl.style.display = 'none';
+    }
+  }
+
+  document.getElementById('egQuickModal').classList.add('open');
+};
+
+initDynamicMenus();
 
 // ---------- Router ----------
 const pages = [...document.querySelectorAll('.page')];
@@ -1927,10 +1910,12 @@ window.addEventListener('storage', function(e) {
         <h3 id="egModalTitle" style="font-size:20px;font-weight:800;margin:0"></h3>
         <div id="egModalPrice" style="font-size:22px;font-weight:800;color:var(--primary)"></div>
       </div>
-      <div id="egModalRating" style="color:#f59f00;font-size:13px;font-weight:700;margin-bottom:14px"></div>
-      <p id="egModalDesc" style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:20px"></p>
+      <div id="egModalRating" style="color:#f59f00;font-size:13px;font-weight:700;margin-bottom:10px"></div>
+      <div id="egModalStep" class="eg-modal-step" style="display:none"></div>
+      <p id="egModalDesc" style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px"></p>
+      <div id="egModalOptions" class="eg-modal-opts"></div>
       <div style="display:flex;gap:10px">
-        <a href="#stores" class="eg-btn-orange" style="flex:1;justify-content:center;border-radius:12px;" onclick="closeQuickView(event)" data-ko="매장에서 주문하기">Available at BGC Stores</a>
+        <a href="#stores" class="eg-btn-orange" style="flex:1;justify-content:center;border-radius:12px;" onclick="closeQuickView(event)" data-ko="매장에서 주문하기">Available at Our Stores</a>
         <a href="#apply" class="btn" style="border-radius:12px;font-size:13px;" onclick="closeQuickView(event)" data-ko="가맹 문의">Franchise</a>
       </div>
     </div>
