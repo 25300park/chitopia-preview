@@ -431,12 +431,12 @@
   .eg-card-opts { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
   .eg-opt-chip { font-size: 10.5px; font-weight: 700; color: var(--ink); background: #f3f1ed; border: 1px solid rgba(0,0,0,0.06); padding: 3px 7px; border-radius: 6px; line-height: 1.25; }
   .eg-opt-chip b { color: var(--primary); margin-right: 2px; }
-  .eg-modal-img.contain { object-fit: contain; background: #ffffff; padding: 14px; }
+  .eg-modal-img.contain { object-fit: contain; background: #ffffff; padding: 12px; }
   .eg-modal-opts { margin: 0 0 18px; display: flex; flex-direction: column; gap: 6px; }
-  .eg-modal-opt-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8f6f2; border-radius: 10px; font-size: 13px; border: 1px solid rgba(0,0,0,0.05); }
-  .eg-modal-opt-row .opt-code { display: inline-block; font-size: 11px; font-weight: 800; background: var(--primary); color: #fff; padding: 2px 7px; border-radius: 6px; margin-right: 8px; }
+  .eg-modal-opt-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8f6f2; border-radius: 5px; font-size: 13px; border: 1px solid rgba(0,0,0,0.05); }
+  .eg-modal-opt-row .opt-code { display: inline-block; font-size: 11px; font-weight: 800; background: var(--primary); color: #fff; padding: 2px 7px; border-radius: 3px; margin-right: 8px; }
   .eg-modal-opt-row .opt-price { font-weight: 800; color: var(--ink); white-space: nowrap; margin-left: 8px; }
-  .eg-modal-step { font-size: 12px; color: #5c3b00; background: #fff9db; border: 1px solid #ffe066; padding: 8px 12px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; }
+  .eg-modal-step { font-size: 12px; color: #5c3b00; background: #fff9db; border: 1px solid #ffe066; padding: 8px 12px; border-radius: 5px; margin-bottom: 14px; font-weight: 600; }
 
 
   /* Meal of the Day Promo Banner */
@@ -531,13 +531,13 @@
   .eg-nav-tab-highlight span.label { font-size: 10px; font-weight: 800; color: var(--primary); margin-top: 2px; }
 
   /* Quick View Modal */
-  .eg-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; }
+  .eg-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; }
   .eg-modal-overlay.open { display: flex; }
-  .eg-modal { background: var(--white); border-radius: var(--radius-xl); max-width: 480px; width: 100%; overflow: hidden; box-shadow: var(--shadow-lg); animation: popIn 0.25s cubic-bezier(0.16,1,0.3,1); }
+  .eg-modal { position: relative; background: var(--white); border-radius: 13px; max-width: 540px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: popIn 0.25s cubic-bezier(0.16,1,0.3,1); }
   @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .eg-modal-img { width: 100%; height: 220px; object-fit: cover; }
-  .eg-modal-body { padding: 24px; }
-  .eg-modal-close { position: absolute; top: 14px; right: 14px; background: rgba(0,0,0,0.6); color: #fff; border: 0; border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .eg-modal-img { width: 100%; height: auto; max-height: 52vh; display: block; object-fit: contain; background: #ffffff; }
+  .eg-modal-body { padding: 20px 22px 22px; }
+  .eg-modal-close { position: absolute; top: 12px; right: 12px; z-index: 5; background: rgba(0,0,0,0.65); color: #fff; border: 0; border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
   /* Responsive Rules */
   @media (max-width: 1024px) {
@@ -1969,8 +1969,8 @@ window.addEventListener('storage', function(e) {
       <p id="egModalDesc" style="color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:14px"></p>
       <div id="egModalOptions" class="eg-modal-opts"></div>
       <div style="display:flex;gap:10px">
-        <a href="#stores" class="eg-btn-orange" style="flex:1;justify-content:center;border-radius:12px;" onclick="closeQuickView(event)" data-ko="매장에서 주문하기">Available at Our Stores</a>
-        <a href="#apply" class="btn" style="border-radius:12px;font-size:13px;" onclick="closeQuickView(event)" data-ko="가맹 문의">Franchise</a>
+        <a href="#stores" class="eg-btn-orange" style="flex:1;justify-content:center;border-radius:6px;" onclick="closeQuickView(event)" data-ko="매장에서 주문하기">Available at Our Stores</a>
+        <a href="#apply" class="btn" style="border-radius:6px;font-size:13px;" onclick="closeQuickView(event)" data-ko="가맹 문의">Franchise</a>
       </div>
     </div>
   </div>
