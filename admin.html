@@ -791,7 +791,7 @@
             <div class="form-group">
               <label>음식 사진 프리셋 선택</label>
               <select id="bmImgPreset" onchange="handlePresetImgChange()">
-                <option value="img/chicken_plated.jpg">치킨 + 떡볶이 콤보 세트 (chicken_plated.jpg)</option>
+                <option value="img/menu/chicken/C7.jpg">치킨 + 떡볶이 콤보 세트 (chicken_plated.jpg)</option>
                 <option value="img/menu_classic_chicken.jpg">황금 크리스피 치킨 (menu_classic_chicken.jpg)</option>
                 <option value="img/menu_gangjeong_yangnyeom.jpg">시그니처 양념 강정 (menu_gangjeong_yangnyeom.jpg)</option>
                 <option value="img/menu_cup_combo.jpg">컵강정 익스프레스 (menu_cup_combo.jpg)</option>
@@ -1173,7 +1173,7 @@
       btn_text: '₱329 Only →',
       btn_text_ko: '₱329에 주문하기 →',
       btn_link: '#menu',
-      img: 'img/chicken_plated.jpg',
+      img: 'img/menu/chicken/C7.jpg',
       full_image: ''
     }
   ];
@@ -1213,7 +1213,7 @@
       
       const thumb = b.type === 'image' && b.full_image 
         ? `<img src="${b.full_image}" style="width:100px;height:50px;object-fit:cover;border-radius:4px;border:1px solid #ddd;">`
-        : `<img src="${b.img || 'img/chicken_plated.jpg'}" style="width:70px;height:50px;object-fit:cover;border-radius:4px;border:1px solid #ddd;">`;
+        : `<img src="${b.img || 'img/menu/chicken/C7.jpg'}" style="width:70px;height:50px;object-fit:cover;border-radius:4px;border:1px solid #ddd;">`;
 
       const typeBadge = b.type === 'image'
         ? '<span style="font-size:11.5px;color:#7048e8;background:#f3f0ff;padding:3px 8px;border-radius:4px;font-weight:700;">통이미지</span>'
@@ -1294,7 +1294,7 @@
           </div>
         </div>
         <div style="width:190px;height:120px;display:flex;align-items:center;justify-content:center;z-index:2;">
-          <img src="${activeBanner.img || 'img/chicken_plated.jpg'}" style="max-width:100%;max-height:100%;object-fit:cover;border-radius:8px;">
+          <img src="${activeBanner.img || 'img/menu/chicken/C7.jpg'}" style="max-width:100%;max-height:100%;object-fit:cover;border-radius:8px;">
         </div>
       </div>
     `;
@@ -1359,7 +1359,7 @@
       document.getElementById('bmBtnLink').value = b.btn_link || '#menu';
       
       const presetSelect = document.getElementById('bmImgPreset');
-      if (['img/chicken_plated.jpg', 'img/menu_classic_chicken.jpg', 'img/menu_gangjeong_yangnyeom.jpg', 'img/menu_cup_combo.jpg'].includes(b.img)) {
+      if (['img/menu/chicken/C7.jpg', 'img/menu_classic_chicken.jpg', 'img/menu_gangjeong_yangnyeom.jpg', 'img/menu_cup_combo.jpg'].includes(b.img)) {
         presetSelect.value = b.img;
         document.getElementById('customImgUrlGroup').style.display = 'none';
       } else {
@@ -1402,10 +1402,10 @@
     const banners = getBannersData();
     const isImage = document.querySelector('input[name="bannerDesignType"]:checked').value === 'image';
 
-    let itemImg = 'img/chicken_plated.jpg';
+    let itemImg = 'img/menu/chicken/C7.jpg';
     if (!isImage) {
       const preset = document.getElementById('bmImgPreset').value;
-      itemImg = preset === 'custom' ? (document.getElementById('bmImgCustom').value || 'img/chicken_plated.jpg') : preset;
+      itemImg = preset === 'custom' ? (document.getElementById('bmImgCustom').value || 'img/menu/chicken/C7.jpg') : preset;
     }
 
     const bannerObj = {

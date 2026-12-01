@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chitopia Franchise – Wireframe v0.3</title>
+<link rel="preload" as="image" href="img/frames/ezgif-frame-001.jpg" fetchpriority="high">
 <style>
 
   *{box-sizing:border-box;margin:0;padding:0}
@@ -274,9 +275,6 @@
   .parallax-sticky { position: sticky; top: 112px; height: calc(100vh - 112px); overflow: hidden; display: flex; align-items: center; justify-content: center; }
   
   .px-bg-layer { position: absolute; inset: 0; background-size: cover; background-position: center; transition: opacity 0.4s ease, transform 0.1s linear; will-change: transform, opacity; }
-  .px-bg-1 { background-image: url('img/chicken_fry_float.jpg'); opacity: 1; filter: brightness(0.85); }
-  .px-bg-2 { background-image: url('img/chicken_crispy_open.jpg'); opacity: 0; filter: brightness(0.9); }
-  .px-bg-3 { background-image: url('img/chicken_plated.jpg'); opacity: 0; filter: brightness(0.85); }
   .px-overlay-dim { position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.85) 100%); z-index: 1; }
 
   .px-content-stage { position: relative; z-index: 3; width: 100%; max-width: 1200px; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
@@ -726,8 +724,8 @@
   <!-- ================= SECTION 1: CLEAN 101-FRAME CANVAS PARALLAX HERO ================= -->
     <!-- ================= SECTION 1: FULL-BLEED AUTOPLAY VIDEO HERO ================= -->
   <section class="hero-video-section" id="heroVideoSection">
-    <!-- Autoplay Muted Loop Playsinline Video with Poster -->
-    <video id="heroVideo" class="hero-video-bg" src="video/video.mp4" poster="img/frames/ezgif-frame-001.jpg" autoplay muted playsinline preload="auto"></video>
+    <!-- Autoplay Muted Playsinline Optimized Video (faststart) with Preloaded Poster -->
+    <video id="heroVideo" class="hero-video-bg" src="video/video.mp4" poster="img/frames/ezgif-frame-001.jpg" autoplay muted playsinline preload="metadata"></video>
     
     <!-- Subtle Depth Vignette & Cinema Gradient -->
     <div class="hero-video-overlay"></div>
@@ -770,7 +768,7 @@
           </div>
         </div>
         <div class="eg-deal-media">
-          <img src="img/chicken_plated.jpg" alt="Meal of the Day Deal">
+          <img src="img/menu/chicken/C7.jpg" alt="Meal of the Day Deal" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -1387,7 +1385,7 @@ function buildMenuCardHTML(m) {
       ${badgeHtml}
       ${codeHtml}
       <div class="eg-card-img-wrap${fitClass}">
-        <img src="${m.img}" alt="${m.nameEn}" loading="lazy">
+        <img src="${m.img}" alt="${m.nameEn}" loading="lazy" decoding="async">
       </div>
       <div class="eg-card-info">
         <div class="eg-card-rating" style="color:var(--primary);font-size:11.5px;margin-bottom:4px" data-ko="${metaLabelKo}">${metaLabelEn}</div>
@@ -1447,8 +1445,8 @@ function initDynamicMenus() {
     });
   }
 
-  // 3. Menu Page Grid
-  renderMenuPageGrid('all');
+  // 3. Menu Page Grid (Lazy-rendered on first visit to #menu to keep Home load instant)
+  window._menuPageRendered = false;
 }
 
 window.openMenuQuickView = function(code) {
@@ -1509,6 +1507,10 @@ function route() {
   const [id, sub] = (location.hash || '#home').slice(1).split('/');
   const page = pages.find(p => p.id === 'page-' + id) || pages.find(p => p.id === 'page-home');
   pages.forEach(p => p.hidden = p !== page);
+  if (page.id === 'page-menu' && !window._menuPageRendered) {
+    window._menuPageRendered = true;
+    renderMenuPageGrid(currentMenuCat || 'all');
+  }
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', 'page-' + a.dataset.nav === page.id));
   sel.value = page.id.slice(5);
   const target = sub && document.getElementById(page.id.slice(5) + '-' + sub);
@@ -1835,7 +1837,7 @@ function renderMainPromoBanner() {
         </div>
       </div>
       <div class="eg-deal-media">
-        <img src="${activeBanner.img || 'img/chicken_plated.jpg'}" alt="${activeBanner.title}">
+        <img src="${activeBanner.img || 'img/menu/chicken/C7.jpg'}" alt="${activeBanner.title}" loading="lazy" decoding="async">
       </div>
     </div>
   `;
@@ -1919,7 +1921,7 @@ window.addEventListener('storage', function(e) {
     <button class="eg-modal-close" onclick="closeVideoModal(event)">✕</button>
     <div style="padding:16px;text-align:center;">
       <h4 style="color:#ffa94d;margin-bottom:8px;">175℃ Sizzle & Crunch Process</h4>
-      <video id="egModalVideo" src="img/chicken_process.mp4" controls playsinline style="width:100%;border-radius:12px;max-height:60vh;"></video>
+      <video id="egModalVideo" src="img/chicken_process.mp4" controls playsinline preload="none" style="width:100%;border-radius:12px;max-height:60vh;"></video>
     </div>
   </div>
 </div>
