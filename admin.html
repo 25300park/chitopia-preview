@@ -216,7 +216,7 @@
 
       <div class="nav-group-title">매장 & 가맹 관리</div>
       <a href="#stores" class="nav-item" onclick="switchTab('stores', this)">
-        <span>🏬</span> BGC 직영 매장 (Stores)
+        <span>🏬</span> 매장 관리 (Our Stores)
       </a>
       <a href="#leads" class="nav-item" onclick="switchTab('leads', this)">
         <span>📝</span> 가맹 문의 리드 (Leads)
@@ -459,12 +459,60 @@
         </div>
       </section>
 
-      <!-- ================= TAB 4: 매장 관리 ================= -->
+      <!-- ================= TAB 4: 매장 관리 (OUR STORES + 설비 점검) ================= -->
       <section id="tab-stores" class="view-tab">
         <div class="page-title-wrap">
           <div>
-            <h1>BGC 직영 매장 설비 점검</h1>
-            <p>Market! Market! 4층 푸드코트점과 1층 로드점의 시설 및 오픈 준비 현황입니다.</p>
+            <h1>매장 관리 (Our Stores · 홈페이지 실시간 연동)</h1>
+            <p>홈페이지 메인 <b>Our Stores</b> 지도 카드에 노출되는 매장 주소·전화번호·운영시간·지도를 등록하고 관리합니다.</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn-sec" onclick="resetDefaultStores()">🔄 기본값 복원</button>
+            <button class="btn-act" onclick="openStoreModal(-1)"><span>+</span> 신규 매장 등록</button>
+          </div>
+        </div>
+
+        <!-- 안내 콜아웃 -->
+        <div style="background:#fff4e6;border:1px solid #ffd8a8;border-radius:8px;padding:14px 18px;margin-bottom:22px;font-size:13px;color:#5c2d00;line-height:1.6;">
+          <strong>🗺️ 하이브리드 지도 & 슬라이더 안내:</strong><br>
+          • <b>구글 지도 임베드:</b> 주소나 지명(예: <code>Market! Market!, BGC, Taguig</code>)만 입력하면 Google Maps가 자동 표시됩니다.<br>
+          • <b>약도/실내도 이미지:</b> 쇼핑몰 내부 4층 푸드코트처럼 실내 약도가 필요할 때 이미지 파일 업로드 또는 URL로 표시할 수 있습니다.<br>
+          • <b>프로그레스바 모션:</b> 노출(ON)된 매장이 2개 이상이면 홈페이지에서 100% 폭 슬라이드 + 하단 프로그레스바 UI가 자동 작동합니다.
+        </div>
+
+        <!-- 실시간 매장 지도 카드 프리뷰 -->
+        <div class="card-box" style="margin-bottom:24px;">
+          <div class="card-box-header">
+            <h3>👁️ 홈페이지 Our Stores 카드 미리보기 (<span id="storePreviewCounter">01 / 02</span>)</h3>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-sec" style="padding:5px 10px;font-size:12px;" onclick="stepAdminStorePreview(-1)">← 이전 매장</button>
+              <button class="btn-sec" style="padding:5px 10px;font-size:12px;" onclick="stepAdminStorePreview(1)">다음 매장 →</button>
+            </div>
+          </div>
+          <div style="padding:20px;background:#fbf8f5;" id="adminStoreLivePreview">
+            <!-- Dynamic Preview -->
+          </div>
+        </div>
+
+        <!-- 등록된 매장 목록 테이블 -->
+        <div class="card-box" style="margin-bottom:28px;">
+          <div class="card-box-header">
+            <h3>등록된 매장 목록 (<span id="storeCount">2</span>개)</h3>
+            <span style="font-size:12px;color:var(--text-muted);">* 저장 및 상태 변경 시 홈페이지에 즉시 반영됩니다.</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-tbl">
+              <thead>
+                <tr>
+                  <th style="width:90px;text-align:center;">노출</th>
+                  <th>매장명 / 유형</th>
+                  <th>주소 · 전화 · 운영시간</th>
+                  <th style="width:120px;">지도 유형</th>
+                  <th style="width:200px;text-align:right;">관리</th>
+                </tr>
+              </thead>
+              <tbody id="storesTableBody"></tbody>
+            </table>
           </div>
         </div>
 
@@ -704,6 +752,108 @@
 </div>
 
 <!-- ================= 3. 인터랙티브 다이얼로그 모달들 ================= -->
+
+<!-- ================= 매장 등록/수정 모달 ================= -->
+<div class="modal-dialog" id="storeModal">
+  <div class="modal-box" style="max-width:620px;max-height:90vh;overflow-y:auto;">
+    <div class="modal-header">
+      <h3 id="storeModalTitle">매장 등록 / 수정</h3>
+      <button class="modal-close" onclick="closeModal('storeModal')">×</button>
+    </div>
+    <form onsubmit="handleStoreSubmit(event)">
+      <div class="modal-content">
+        <input type="hidden" id="editStoreIdx" value="-1">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label>매장명 (영문 필수)</label>
+            <input type="text" id="stNameEn" required placeholder="예: Market! Market! 4F Food Court">
+          </div>
+          <div class="form-group">
+            <label>매장명 (한글)</label>
+            <input type="text" id="stNameKo" placeholder="예: 마켓! 마켓! 4층 푸드코트점">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label>매장 유형 태그</label>
+            <input type="text" id="stTag" placeholder="예: Express K-Food / Casual Dining">
+          </div>
+          <div class="form-group">
+            <label>영업 상태</label>
+            <select id="stStatus">
+              <option value="Opening Soon">Opening Soon (오픈 준비 중)</option>
+              <option value="Open">Open (정상 영업 중)</option>
+              <option value="Coming Soon">Coming Soon (오픈 예정)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>매장 주소 (Address) *</label>
+          <input type="text" id="stAddress" required placeholder="예: 4th Level Food Court, Market! Market!, BGC, Taguig">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label>전화번호 (Telephone) *</label>
+            <input type="text" id="stPhone" required placeholder="예: +63 2 8XXX XXXX">
+          </div>
+          <div class="form-group">
+            <label>운영시간 (Opening Hours) *</label>
+            <input type="text" id="stHours" required placeholder="예: Mon–Sun 10:00 AM – 9:00 PM">
+          </div>
+        </div>
+
+        <!-- 지도 표시 유형 (하이브리드) -->
+        <div class="form-group">
+          <label style="font-weight:700;">지도 표시 유형 선택</label>
+          <div style="display:flex;gap:16px;margin-top:6px;background:#f8f9fa;padding:12px 16px;border-radius:6px;border:1px solid var(--border);">
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;font-weight:600;margin-bottom:0;">
+              <input type="radio" name="storeMapType" value="google" checked onchange="toggleStoreMapFields()">
+              <span>🗺️ 구글 지도 임베드 (Google Maps)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;font-weight:600;margin-bottom:0;">
+              <input type="radio" name="storeMapType" value="image" onchange="toggleStoreMapFields()">
+              <span>🖼️ 약도 / 실내도 이미지</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="storeGoogleFields">
+          <div class="form-group">
+            <label>구글 지도 검색어 또는 좌표 (위도,경도)</label>
+            <input type="text" id="stMapQuery" placeholder="예: Market! Market!, Bonifacio Global City, Taguig, Philippines">
+            <small style="color:var(--text-muted);font-size:11.5px;">* 비워두면 위 매장 주소로 자동 검색됩니다.</small>
+          </div>
+        </div>
+
+        <div id="storeImageFields" style="display:none;">
+          <div class="form-group">
+            <label>약도 이미지 파일 업로드 (자동 변환 저장)</label>
+            <input type="file" id="stMapFile" accept="image/*" onchange="handleStoreMapFileUpload(event)">
+          </div>
+          <div class="form-group">
+            <label>또는 이미지 경로 / URL 직접 입력</label>
+            <input type="text" id="stMapImage" placeholder="예: img/store_map_4f.jpg 또는 https://...">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:12px;background:#e7f5ff;padding:12px 14px;border-radius:6px;border:1px solid #74c0fc;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:#1864ab;font-weight:700;cursor:pointer;margin-bottom:0;">
+            <input type="checkbox" id="stActive" checked style="width:18px;height:18px;">
+            <span>홈페이지 Our Stores에 노출하기 (ON)</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-sec" onclick="closeModal('storeModal')">취소</button>
+        <button type="submit" class="btn-act">매장 저장하기</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <!-- ================= 프로모션 배너 등록/수정 모달 ================= -->
 <div class="modal-dialog" id="bannerModal">
@@ -1438,11 +1588,257 @@
     alert('[배너 저장 완료] 변경 사항이 저장되었으며 홈페이지 메인에 실시간 반영되었습니다.');
   }
 
+  // ======================================================================
+  // 우리 매장 (OUR STORES) 관리 & 하이브리드 지도 (LOCALSTORAGE 연동)
+  // ======================================================================
+  const STORAGE_STORES_KEY = 'chitopia_stores';
+  let adminStorePreviewIdx = 0;
+
+  const defaultStoresData = [
+    {
+      id: 'store-1',
+      active: true,
+      name_en: 'Market! Market! 4F Food Court',
+      name_ko: '마켓! 마켓! 4층 푸드코트점',
+      tag: 'Express K-Food',
+      status: 'Opening Soon',
+      address: '4th Level Food Court, Market! Market!, BGC, Taguig City',
+      phone: '+63 2 8XXX XXXX',
+      hours: 'Mon–Sun 10:00 AM – 9:00 PM',
+      mapType: 'google',
+      mapQuery: 'Market! Market!, Bonifacio Global City, Taguig, Metro Manila, Philippines',
+      mapImage: ''
+    },
+    {
+      id: 'store-2',
+      active: true,
+      name_en: 'Market! Market! G/F Outside Mall',
+      name_ko: '마켓! 마켓! 1층 로드샵 (몰 외부)',
+      tag: 'Casual Dining & Chimaek',
+      status: 'Opening Soon',
+      address: 'Ground Floor (Facing Fiesta Market), Market! Market!, BGC, Taguig City',
+      phone: '+63 2 8XXX XXXX',
+      hours: 'Mon–Sun 11:00 AM – 11:00 PM',
+      mapType: 'google',
+      mapQuery: 'Fiesta Market, Market! Market!, Bonifacio Global City, Taguig, Philippines',
+      mapImage: ''
+    }
+  ];
+
+  function getStoresData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_STORES_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_STORES_KEY, JSON.stringify(defaultStoresData));
+        return JSON.parse(JSON.stringify(defaultStoresData));
+      }
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : JSON.parse(JSON.stringify(defaultStoresData));
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultStoresData));
+    }
+  }
+
+  function saveStoresData(stores) {
+    localStorage.setItem(STORAGE_STORES_KEY, JSON.stringify(stores));
+    renderStoresTable();
+    renderAdminStorePreview();
+  }
+
+  function renderStoresTable() {
+    const stores = getStoresData();
+    const tbody = document.getElementById('storesTableBody');
+    if (!tbody) return;
+    document.getElementById('storeCount').textContent = stores.length;
+
+    tbody.innerHTML = stores.map((s, idx) => {
+      const statusBadge = s.active !== false
+        ? '<span class="status-badge active">🟢 노출중</span>'
+        : '<span class="status-badge off">⚪ 숨김</span>';
+      const mapBadge = s.mapType === 'image'
+        ? '<span style="font-size:11.5px;color:#7048e8;background:#f3f0ff;padding:3px 8px;border-radius:4px;font-weight:700;">약도 이미지</span>'
+        : '<span style="font-size:11.5px;color:#1c7ed6;background:#e7f5ff;padding:3px 8px;border-radius:4px;font-weight:700;">Google Maps</span>';
+
+      return `
+        <tr>
+          <td style="text-align:center;">${statusBadge}</td>
+          <td>
+            <div style="font-weight:700;font-size:14px;color:#111;">${s.name_en}</div>
+            <div style="font-size:12px;color:var(--text-muted);">${s.name_ko || ''} · <b style="color:#e8590c;">${s.status || 'Open'}</b></div>
+          </td>
+          <td style="font-size:12.5px;line-height:1.5;">
+            <div><b>주소:</b> ${s.address}</div>
+            <div><b>전화:</b> ${s.phone} · <b>운영:</b> ${s.hours}</div>
+          </td>
+          <td>${mapBadge}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button class="btn-sec" style="padding:5px 8px;font-size:12px;margin-right:3px;" onclick="toggleStoreActive(${idx})">${s.active !== false ? '끄기' : '켜기'}</button>
+            <button class="btn-sec" style="padding:5px 8px;font-size:12px;margin-right:3px;" onclick="openStoreModal(${idx})">수정</button>
+            <button class="btn-sec" style="padding:5px 8px;font-size:12px;color:#c92a2a;" onclick="deleteStore(${idx})">삭제</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderAdminStorePreview() {
+    const wrap = document.getElementById('adminStoreLivePreview');
+    const counter = document.getElementById('storePreviewCounter');
+    if (!wrap) return;
+    const activeStores = getStoresData().filter(s => s.active !== false);
+    if (activeStores.length === 0) {
+      if (counter) counter.textContent = '00 / 00';
+      wrap.innerHTML = '<div style="text-align:center;padding:32px;color:#868e96;border:1px dashed #ced4da;border-radius:12px;">현재 노출 중인 매장이 없습니다.</div>';
+      return;
+    }
+    adminStorePreviewIdx = ((adminStorePreviewIdx % activeStores.length) + activeStores.length) % activeStores.length;
+    const s = activeStores[adminStorePreviewIdx];
+    const pad = n => String(n).padStart(2, '0');
+    if (counter) counter.textContent = `${pad(adminStorePreviewIdx + 1)} / ${pad(activeStores.length)}`;
+
+    const q = encodeURIComponent(s.mapQuery || s.address);
+    const mapVisual = (s.mapType === 'image' && s.mapImage)
+      ? `<img src="${s.mapImage}" alt="${s.name_en}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+      : `<iframe src="https://maps.google.com/maps?q=${q}&t=&z=16&ie=UTF8&iwloc=&output=embed" style="width:100%;height:100%;border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+
+    wrap.innerHTML = `
+      <div style="display:grid;grid-template-columns:34% 66%;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.08);min-height:290px;background:#fff;">
+        <div style="background:linear-gradient(160deg,#ffd8be 0%,#f7be99 100%);color:#1a1917;padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span style="display:inline-block;font-size:10.5px;font-weight:800;background:rgba(26,25,23,0.1);padding:3px 9px;border-radius:99px;margin-bottom:10px;">${s.status || 'Open'} · ${s.tag || 'CHITOPIA'}</span>
+            <h3 style="font-size:18px;font-weight:800;line-height:1.25;margin-bottom:4px;">${s.name_en}</h3>
+            <div style="font-size:12px;opacity:0.75;">${s.name_ko || ''}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;margin-top:16px;">
+            <div><strong style="display:block;font-size:11px;text-transform:uppercase;opacity:0.7;">Address</strong>${s.address}</div>
+            <div><strong style="display:block;font-size:11px;text-transform:uppercase;opacity:0.7;">Telephone</strong>${s.phone}</div>
+            <div><strong style="display:block;font-size:11px;text-transform:uppercase;opacity:0.7;">Opening Hours</strong>${s.hours}</div>
+          </div>
+        </div>
+        <div style="min-height:290px;background:#eceae5;">${mapVisual}</div>
+      </div>
+    `;
+  }
+
+  function stepAdminStorePreview(delta) {
+    adminStorePreviewIdx += delta;
+    renderAdminStorePreview();
+  }
+
+  function toggleStoreActive(idx) {
+    const stores = getStoresData();
+    if (!stores[idx]) return;
+    stores[idx].active = stores[idx].active === false ? true : false;
+    saveStoresData(stores);
+  }
+
+  function deleteStore(idx) {
+    if (!confirm('정말 이 매장을 삭제하시겠습니까?')) return;
+    const stores = getStoresData();
+    stores.splice(idx, 1);
+    saveStoresData(stores);
+  }
+
+  function resetDefaultStores() {
+    if (!confirm('매장 목록을 초기 기본값(2개 매장)으로 복원하시겠습니까?')) return;
+    saveStoresData(defaultStoresData);
+  }
+
+  function toggleStoreMapFields() {
+    const isImg = document.querySelector('input[name="storeMapType"]:checked').value === 'image';
+    document.getElementById('storeGoogleFields').style.display = isImg ? 'none' : 'block';
+    document.getElementById('storeImageFields').style.display = isImg ? 'block' : 'none';
+  }
+
+  function handleStoreMapFileUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      document.getElementById('stMapImage').value = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function openStoreModal(idx) {
+    document.getElementById('editStoreIdx').value = idx;
+    const stores = getStoresData();
+    const fileEl = document.getElementById('stMapFile');
+    if (fileEl) fileEl.value = '';
+
+    if (idx >= 0 && stores[idx]) {
+      const s = stores[idx];
+      document.getElementById('storeModalTitle').textContent = '매장 정보 수정';
+      document.getElementById('stNameEn').value = s.name_en || '';
+      document.getElementById('stNameKo').value = s.name_ko || '';
+      document.getElementById('stTag').value = s.tag || '';
+      document.getElementById('stStatus').value = s.status || 'Opening Soon';
+      document.getElementById('stAddress').value = s.address || '';
+      document.getElementById('stPhone').value = s.phone || '';
+      document.getElementById('stHours').value = s.hours || '';
+      const mt = s.mapType === 'image' ? 'image' : 'google';
+      document.querySelector(`input[name="storeMapType"][value="${mt}"]`).checked = true;
+      toggleStoreMapFields();
+      document.getElementById('stMapQuery').value = s.mapQuery || '';
+      document.getElementById('stMapImage').value = s.mapImage || '';
+      document.getElementById('stActive').checked = s.active !== false;
+    } else {
+      document.getElementById('storeModalTitle').textContent = '신규 매장 등록';
+      document.getElementById('stNameEn').value = '';
+      document.getElementById('stNameKo').value = '';
+      document.getElementById('stTag').value = 'Express K-Food';
+      document.getElementById('stStatus').value = 'Opening Soon';
+      document.getElementById('stAddress').value = '';
+      document.getElementById('stPhone').value = '+63 2 8XXX XXXX';
+      document.getElementById('stHours').value = 'Mon–Sun 10:00 AM – 10:00 PM';
+      document.querySelector('input[name="storeMapType"][value="google"]').checked = true;
+      toggleStoreMapFields();
+      document.getElementById('stMapQuery').value = '';
+      document.getElementById('stMapImage').value = '';
+      document.getElementById('stActive').checked = true;
+    }
+    document.getElementById('storeModal').style.display = 'flex';
+  }
+
+  function handleStoreSubmit(e) {
+    e.preventDefault();
+    const idx = parseInt(document.getElementById('editStoreIdx').value, 10);
+    const stores = getStoresData();
+    const mapType = document.querySelector('input[name="storeMapType"]:checked').value;
+    const addr = document.getElementById('stAddress').value.trim();
+
+    const storeObj = {
+      id: idx >= 0 && stores[idx] ? stores[idx].id : 'store-' + Date.now(),
+      active: document.getElementById('stActive').checked,
+      name_en: document.getElementById('stNameEn').value.trim(),
+      name_ko: document.getElementById('stNameKo').value.trim() || document.getElementById('stNameEn').value.trim(),
+      tag: document.getElementById('stTag').value.trim() || 'CHITOPIA Store',
+      status: document.getElementById('stStatus').value,
+      address: addr,
+      phone: document.getElementById('stPhone').value.trim(),
+      hours: document.getElementById('stHours').value.trim(),
+      mapType: mapType,
+      mapQuery: document.getElementById('stMapQuery').value.trim() || addr,
+      mapImage: document.getElementById('stMapImage').value.trim()
+    };
+
+    if (idx >= 0 && stores[idx]) {
+      stores[idx] = storeObj;
+    } else {
+      stores.push(storeObj);
+    }
+    saveStoresData(stores);
+    closeModal('storeModal');
+    alert('[매장 저장 완료] 변경 사항이 홈페이지 Our Stores에 즉시 반영되었습니다.');
+  }
+
   // 초기 실행
   renderInventory();
   renderAttendance();
   renderBannersTable();
   updateLivePreview();
+  renderStoresTable();
+  renderAdminStorePreview();
 </script>
 </body>
 </html>

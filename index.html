@@ -504,18 +504,76 @@
   .eg-deal-media { width: 200px; height: 130px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
   .eg-deal-media img { max-width: 100%; max-height: 100%; object-fit: cover; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5)); border-radius: 12px; }
 
-  /* Our Stores (매장 소개 섹션) */
-  .eg-stores-section { margin-bottom: 56px; }
-  .eg-stores-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .eg-store-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid rgba(0,0,0,0.06); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
-  .eg-store-img-wrap { width: 100%; height: 230px; position: relative; background: #e9ecef; }
-  .eg-store-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-  .eg-store-status { position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.75); color: #ffd43b; font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 20px; backdrop-filter: blur(4px); }
-  .eg-store-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
-  .eg-store-tag { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-  .eg-store-title { font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
-  .eg-store-meta { font-size: 13.5px; color: var(--mid); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-  .eg-store-actions { margin-top: auto; padding-top: 18px; display: flex; gap: 10px; }
+  /* Our Stores (Full-Width Map Card + Progress Bar Motion Slider) */
+  .eg-stores-section { margin-bottom: 56px; width: 100%; }
+  .eg-store-slider-viewport { width: 100%; overflow: hidden; border-radius: 20px; box-shadow: var(--shadow-md); border: 1px solid rgba(0,0,0,0.06); background: var(--white); }
+  .eg-store-slider-track { display: flex; width: 100%; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+  .eg-store-slide { flex: 0 0 100%; width: 100%; min-width: 100%; }
+  .eg-store-map-card { display: grid; grid-template-columns: 35% 65%; width: 100%; min-height: 390px; background: var(--white); }
+  .eg-store-info-panel {
+    background: linear-gradient(155deg, #ffd8be 0%, #f6bc95 100%);
+    color: #1a1917;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .eg-store-brand-row { display: flex; align-items: flex-start; gap: 12px; }
+  .eg-store-icon-box {
+    width: 44px; height: 44px; border-radius: 12px;
+    border: 1.5px solid rgba(26,25,23,0.45);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: #1a1917; background: rgba(255,255,255,0.28);
+  }
+  .eg-store-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px;
+    padding: 3px 9px; border-radius: 99px;
+    background: rgba(26,25,23,0.1); color: #1a1917; margin-bottom: 6px;
+  }
+  .eg-store-title { font-size: 20px; font-weight: 800; color: #1a1917; line-height: 1.25; margin: 0; }
+  .eg-store-details { display: flex; flex-direction: column; gap: 13px; margin-top: auto; }
+  .eg-store-field-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(26,25,23,0.68); margin-bottom: 2px; display: flex; align-items: center; gap: 5px; }
+  .eg-store-field-val { font-size: 13.5px; font-weight: 600; color: #1a1917; line-height: 1.45; }
+  .eg-store-map-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
+    font-size: 12.5px; font-weight: 800; color: #1a1917;
+    padding: 8px 14px; border-radius: 10px;
+    background: rgba(255,255,255,0.55); border: 1px solid rgba(26,25,23,0.15);
+    width: fit-content; transition: 0.2s;
+  }
+  .eg-store-map-link:hover { background: #1a1917; color: #fff; }
+  .eg-store-map-frame { position: relative; width: 100%; min-height: 390px; background: #edeae4; }
+  .eg-store-map-frame iframe, .eg-store-map-frame img { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+
+  /* Progress Bar Motion UI */
+  .eg-store-prog-bar {
+    display: flex; align-items: center; gap: 14px;
+    margin-top: 16px; width: 100%;
+  }
+  .eg-store-nav-btn {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    background: var(--white); border: 1px solid var(--line); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: var(--shadow-sm); transition: 0.2s;
+  }
+  .eg-store-nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .eg-store-prog-track {
+    position: relative; flex: 1; height: 5px; border-radius: 99px;
+    background: var(--line); overflow: hidden; cursor: pointer;
+  }
+  .eg-store-prog-fill {
+    position: absolute; top: 0; left: 0; height: 100%; border-radius: 99px;
+    background: var(--primary);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s ease;
+    will-change: transform;
+  }
+  .eg-store-prog-count {
+    font-size: 12.5px; font-weight: 800; color: var(--ink);
+    font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 48px; text-align: right;
+  }
+  .eg-store-prog-count span { color: var(--soft); font-weight: 600; }
 
   /* Brand Taste Secret (간결한 3대 비법) */
   .eg-secret-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 56px; }
@@ -738,7 +796,15 @@
     #menuGrid .eg-card-price { font-size: 16.5px; color: var(--primary); }
     #menuGrid .eg-card-price small { color: var(--primary); }
     #menuGrid .eg-add-btn { width: 28px; height: 28px; font-size: 15px; box-shadow: none; }
-    .eg-stores-grid { grid-template-columns: 1fr; }
+    /* Our Stores on Mobile: Top Map + Bottom Warm Peach Info Panel (Full 100% Width) */
+    .eg-store-slider-viewport { border-radius: 16px; }
+    .eg-store-map-card { display: flex; flex-direction: column; min-height: auto; }
+    .eg-store-map-frame { order: 1; height: 235px; min-height: 235px; }
+    .eg-store-info-panel { order: 2; padding: 20px 18px; gap: 14px; }
+    .eg-store-title { font-size: 18px; }
+    .eg-store-details { gap: 10px; }
+    .eg-store-field-val { font-size: 13px; }
+    .eg-store-nav-btn { width: 34px; height: 34px; }
     .eg-secret-grid { grid-template-columns: 1fr; }
     .eg-hero-content h1 { font-size: 26px; }
     .eg-top-brand { font-size: 17px; }
@@ -1000,54 +1066,31 @@
       </div>
     </div>
 
-    <!-- Our Stores (매장 소개 섹션 - 사진 & 위치 중심) -->
-    <div class="eg-stores-section">
+    <!-- Our Stores (Full-Width Map Card + Admin Sync + Progress Bar Motion Slider) -->
+    <div class="eg-stores-section" id="homeStoresSection">
       <div class="eg-sec-hdr">
         <div>
           <div class="eyebrow" style="color:var(--primary);margin-bottom:4px" data-ko="치토피아 매장 안내">Our Stores</div>
           <h2 data-ko="치토피아 매장 안내">Our Stores</h2>
         </div>
-        <a href="#stores" data-ko="매장 상세 & 지도 →">Store Map & Details →</a>
+        <a href="#stores" data-ko="매장 상세 & 지도 →">Store Map &amp; Details →</a>
       </div>
 
-      <div class="eg-stores-grid">
-        <!-- Store 1: 4F Food Court -->
-        <div class="eg-store-card">
-          <div class="eg-store-img-wrap">
-            <div class="ph" style="width:100%;height:100%;border:none;border-radius:0;"><span data-ko="매장 사진 (와이어프레임) · 4F 푸드코트">STORE PHOTO · WIREFRAME (4F Food Court)</span></div>
-            <span class="eg-store-status ic-row" style="z-index:3;"><svg class="ic ic-xs"><use href="#ic-tool"/></svg><span data-ko="오픈 준비 중 (공사 진행)">Opening Soon · Under Construction</span></span>
-          </div>
-          <div class="eg-store-body">
-            <span class="eg-store-tag">Express K-Food</span>
-            <div class="eg-store-title" data-ko="마켓! 마켓! 몰 내부 4층 푸드코트">Market! Market! 4F Food Court</div>
-            <div class="eg-store-meta"><svg class="ic ic-sm"><use href="#ic-pin"/></svg><span>4th Level Food Court, Market! Market!, BGC, Taguig</span></div>
-            <div class="eg-store-meta"><svg class="ic ic-sm"><use href="#ic-clock"/></svg><span>Mon–Sun 10:00 AM – 9:00 PM</span></div>
-            <div class="eg-store-meta" style="color:var(--soft)"><svg class="ic ic-sm"><use href="#ic-bulb"/></svg><span data-ko="빠른 픽업, 컵강정, 떡볶이, 쇼핑객 중심의 익스프레스 매장">Fast grab-and-go cup chicken, tteokbokki combos for mall shoppers</span></div>
-            <div class="eg-store-actions">
-              <a href="#stores" class="btn sm pri" data-ko="매장 위치 확인">View Location</a>
-              <a href="#menu" class="btn sm" data-ko="푸드코트 메뉴">Explore Menu</a>
-            </div>
-          </div>
-        </div>
+      <div class="eg-store-slider-viewport" id="homeStoreViewport">
+        <div class="eg-store-slider-track" id="homeStoreTrack"><!-- Populated dynamically from Admin / Default --></div>
+      </div>
 
-        <!-- Store 2: 1F Ground Level -->
-        <div class="eg-store-card">
-          <div class="eg-store-img-wrap">
-            <div class="ph" style="width:100%;height:100%;border:none;border-radius:0;"><span data-ko="매장 사진 (와이어프레임) · 1F 로드샵">STORE PHOTO · WIREFRAME (G/F Outside Mall)</span></div>
-            <span class="eg-store-status ic-row" style="z-index:3;"><svg class="ic ic-xs"><use href="#ic-tool"/></svg><span data-ko="오픈 준비 중 (인테리어 시공)">Opening Soon · Under Construction</span></span>
-          </div>
-          <div class="eg-store-body">
-            <span class="eg-store-tag" style="color:#2b8a3e;">Casual Dining & Chimaek</span>
-            <div class="eg-store-title" data-ko="마켓! 마켓! 1층 로드샵 (몰 외부)">Market! Market! G/F Outside Mall</div>
-            <div class="eg-store-meta"><svg class="ic ic-sm"><use href="#ic-pin"/></svg><span>Ground Floor (Facing Fiesta Market), Market! Market!, BGC</span></div>
-            <div class="eg-store-meta"><svg class="ic ic-sm"><use href="#ic-clock"/></svg><span>Mon–Sun 11:00 AM – 11:00 PM (Late Night Chimaek)</span></div>
-            <div class="eg-store-meta" style="color:var(--soft)"><svg class="ic ic-sm"><use href="#ic-bulb"/></svg><span data-ko="테이블 다이닝, 시원한 생맥주와 치킨, 저녁 모임 특화 매장">Full dine-in seating, fresh draft beer & fried chicken for evening social gatherings</span></div>
-            <div class="eg-store-actions">
-              <a href="#stores" class="btn sm pri" data-ko="매장 위치 확인">View Location</a>
-              <a href="#apply" class="btn sm" data-ko="로드샵 가맹 문의">Franchise Inquiry</a>
-            </div>
-          </div>
+      <div class="eg-store-prog-bar" id="homeStoreProgBar">
+        <button type="button" class="eg-store-nav-btn" aria-label="Previous store" onclick="stepHomeStore(-1)">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="eg-store-prog-track" id="homeStoreProgTrack" onclick="jumpHomeStoreByClick(event)" title="Click to switch store">
+          <div class="eg-store-prog-fill" id="homeStoreProgFill"></div>
         </div>
+        <div class="eg-store-prog-count" id="homeStoreProgCount">01 <span>/ 02</span></div>
+        <button type="button" class="eg-store-nav-btn" aria-label="Next store" onclick="stepHomeStore(1)">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
       </div>
     </div>
 
@@ -2185,7 +2228,177 @@ window.addEventListener('storage', function(e) {
   if (e.key === 'chitopia_promo_banners') {
     renderMainPromoBanner();
   }
+  if (e.key === 'chitopia_stores') {
+    renderHomeStores();
+  }
 });
+
+// ================= DYNAMIC OUR STORES MAP SLIDER (ADMIN SYNC + PROGRESS BAR) =================
+const DEFAULT_HOME_STORES = [
+  {
+    id: 'store-1',
+    active: true,
+    name_en: 'Market! Market! 4F Food Court',
+    name_ko: '마켓! 마켓! 4층 푸드코트점',
+    tag: 'Express K-Food',
+    status: 'Opening Soon',
+    address: '4th Level Food Court, Market! Market!, BGC, Taguig City',
+    phone: '+63 2 8XXX XXXX',
+    hours: 'Mon–Sun 10:00 AM – 9:00 PM',
+    mapType: 'google',
+    mapQuery: 'Market! Market!, Bonifacio Global City, Taguig, Metro Manila, Philippines',
+    mapImage: ''
+  },
+  {
+    id: 'store-2',
+    active: true,
+    name_en: 'Market! Market! G/F Outside Mall',
+    name_ko: '마켓! 마켓! 1층 로드샵 (몰 외부)',
+    tag: 'Casual Dining & Chimaek',
+    status: 'Opening Soon',
+    address: 'Ground Floor (Facing Fiesta Market), Market! Market!, BGC, Taguig City',
+    phone: '+63 2 8XXX XXXX',
+    hours: 'Mon–Sun 11:00 AM – 11:00 PM',
+    mapType: 'google',
+    mapQuery: 'Fiesta Market, Market! Market!, Bonifacio Global City, Taguig, Philippines',
+    mapImage: ''
+  }
+];
+
+let homeStoreIdx = 0;
+let homeStoreCount = 0;
+
+function getHomeStoresList() {
+  try {
+    const raw = localStorage.getItem('chitopia_stores');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed.filter(s => s.active !== false);
+      }
+    }
+  } catch (e) {}
+  return DEFAULT_HOME_STORES;
+}
+
+function updateHomeStoreSliderUI() {
+  const track = document.getElementById('homeStoreTrack');
+  const fill = document.getElementById('homeStoreProgFill');
+  const counter = document.getElementById('homeStoreProgCount');
+  if (!track || !homeStoreCount) return;
+
+  track.style.transform = `translateX(-${homeStoreIdx * 100}%)`;
+  if (fill) {
+    const pct = 100 / homeStoreCount;
+    fill.style.width = pct + '%';
+    fill.style.transform = `translateX(${homeStoreIdx * 100}%)`;
+  }
+  if (counter) {
+    const pad = n => String(n).padStart(2, '0');
+    counter.innerHTML = `${pad(homeStoreIdx + 1)} <span>/ ${pad(homeStoreCount)}</span>`;
+  }
+}
+
+window.stepHomeStore = function(delta) {
+  if (homeStoreCount <= 1) return;
+  homeStoreIdx = ((homeStoreIdx + delta) % homeStoreCount + homeStoreCount) % homeStoreCount;
+  updateHomeStoreSliderUI();
+};
+
+window.jumpHomeStoreByClick = function(e) {
+  if (homeStoreCount <= 1) return;
+  const track = document.getElementById('homeStoreProgTrack');
+  if (!track) return;
+  const rect = track.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+  homeStoreIdx = Math.floor(ratio * homeStoreCount);
+  updateHomeStoreSliderUI();
+};
+
+function renderHomeStores() {
+  const track = document.getElementById('homeStoreTrack');
+  const progBar = document.getElementById('homeStoreProgBar');
+  const section = document.getElementById('homeStoresSection');
+  if (!track) return;
+
+  const stores = getHomeStoresList();
+  homeStoreCount = stores.length;
+  if (homeStoreIdx >= homeStoreCount) homeStoreIdx = 0;
+
+  if (homeStoreCount === 0) {
+    if (section) section.style.display = 'none';
+    return;
+  }
+  if (section) section.style.display = 'block';
+  if (progBar) progBar.style.display = homeStoreCount > 1 ? 'flex' : 'none';
+
+  track.innerHTML = stores.map(s => {
+    const q = encodeURIComponent(s.mapQuery || s.address || 'Market! Market!, BGC, Taguig');
+    const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
+    const mapVisual = (s.mapType === 'image' && s.mapImage)
+      ? `<img src="${s.mapImage}" alt="${s.name_en}" loading="lazy" decoding="async">`
+      : `<iframe src="https://maps.google.com/maps?q=${q}&t=&z=16&ie=UTF8&iwloc=&output=embed" title="${s.name_en} Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+
+    return `
+      <div class="eg-store-slide">
+        <div class="eg-store-map-card">
+          <div class="eg-store-info-panel">
+            <div>
+              <span class="eg-store-pill"><svg class="ic ic-xs"><use href="#ic-store"/></svg><span>${s.status || 'Open'} · ${s.tag || 'CHITOPIA'}</span></span>
+              <div class="eg-store-brand-row">
+                <div class="eg-store-icon-box"><svg class="ic ic-md"><use href="#ic-store"/></svg></div>
+                <div>
+                  <h3 class="eg-store-title" data-ko="${s.name_ko || s.name_en}">${s.name_en}</h3>
+                </div>
+              </div>
+            </div>
+            <div class="eg-store-details">
+              <div>
+                <div class="eg-store-field-lbl"><svg class="ic ic-xs"><use href="#ic-pin"/></svg><span data-ko="주소">Address</span></div>
+                <div class="eg-store-field-val">${s.address || ''}</div>
+              </div>
+              <div>
+                <div class="eg-store-field-lbl"><svg class="ic ic-xs"><use href="#ic-phone"/></svg><span data-ko="전화번호">Telephone</span></div>
+                <div class="eg-store-field-val">${s.phone || ''}</div>
+              </div>
+              <div>
+                <div class="eg-store-field-lbl"><svg class="ic ic-xs"><use href="#ic-clock"/></svg><span data-ko="운영시간">Opening Hours</span></div>
+                <div class="eg-store-field-val">${s.hours || ''}</div>
+              </div>
+              <a href="${gmapUrl}" target="_blank" rel="noopener" class="eg-store-map-link">
+                <svg class="ic ic-sm"><use href="#ic-compass"/></svg>
+                <span data-ko="구글 지도로 길찾기 →">Open in Google Maps →</span>
+              </a>
+            </div>
+          </div>
+          <div class="eg-store-map-frame">
+            ${mapVisual}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  if (typeof setLang === 'function') setLang(document.documentElement.lang || 'en');
+  updateHomeStoreSliderUI();
+}
+
+(function initHomeStoreSwipe() {
+  const vp = document.getElementById('homeStoreViewport');
+  if (!vp) return;
+  let sx = 0;
+  vp.addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; }, { passive: true });
+  vp.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) stepHomeStore(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderHomeStores);
+} else {
+  renderHomeStores();
+}
 
 </script>
 
