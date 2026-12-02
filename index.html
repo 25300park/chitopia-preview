@@ -167,7 +167,7 @@
 
   /* Mobile ≤768 */
   @media (max-width:767px){
-    body{font-size:15px;padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+    body{font-size:15px;padding-bottom:0}
     .wrap{padding:0 16px}
     /* review bar: not sticky on mobile */
     .review{position:static}
@@ -237,7 +237,6 @@
     #map{min-height:260px !important;order:1}
     .store .row .btn{flex:1;text-align:center}
     /* misc */
-    .mbar{display:grid;padding-bottom:env(safe-area-inset-bottom)}
     footer .copy{flex-direction:column}
     .ann{font-size:10px}
   }
@@ -617,113 +616,6 @@
   .eg-sub-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 8px 16px; font-size: 12.5px; font-weight: 700; color: var(--ink); text-decoration: none; transition: 0.2s; }
   .eg-sub-chip:hover { background: var(--white); border-color: var(--primary); color: var(--primary); }
 
-  /* Mobile Bottom App Navigation Bar (Animated Curved-Notch Floating Circle) */
-  .eg-mobile-nav {
-    --nav-idx: 0;
-    display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: calc(76px + env(safe-area-inset-bottom));
-    background: transparent;
-    z-index: 99;
-    padding-bottom: env(safe-area-inset-bottom);
-    pointer-events: none;
-  }
-  .eg-mobile-nav::after {
-    content: '';
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: env(safe-area-inset-bottom);
-    background: var(--white);
-  }
-  .eg-nav-shell {
-    position: relative;
-    width: 100%;
-    height: 76px;
-    pointer-events: auto;
-  }
-  .eg-nav-bg-wrap {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    filter: drop-shadow(0 -3px 10px rgba(26,25,23,0.09));
-    pointer-events: none;
-  }
-  .eg-nav-bg-svg {
-    position: absolute;
-    top: 0;
-    left: calc(10% + var(--nav-idx) * 20%);
-    width: 2400px;
-    height: 76px;
-    transform: translateX(-50%);
-    transition: left 0.42s cubic-bezier(0.32, 1.12, 0.52, 1);
-    display: block;
-  }
-  .eg-nav-fab {
-    position: absolute;
-    top: -12px;
-    left: calc(10% + var(--nav-idx) * 20%);
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: var(--primary);
-    transform: translateX(-50%);
-    box-shadow: 0 6px 16px rgba(232,89,12,0.38);
-    transition: left 0.42s cubic-bezier(0.32, 1.12, 0.52, 1);
-    pointer-events: none;
-    z-index: 2;
-  }
-  .eg-nav-tabs {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 16px;
-    z-index: 4;
-    display: flex;
-    height: 60px;
-    align-items: center;
-    justify-content: space-around;
-  }
-  .eg-nav-tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding-bottom: 7px;
-    gap: 3px;
-    color: var(--soft);
-    font-size: 10px;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    flex: 1;
-    height: 100%;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .eg-nav-ic {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    color: var(--soft);
-    transition: transform 0.38s cubic-bezier(0.34, 1.38, 0.64, 1), color 0.22s ease;
-  }
-  .eg-nav-tab.active .eg-nav-ic {
-    transform: translateY(-26px);
-    color: #ffffff;
-  }
-  .eg-nav-tab .label {
-    line-height: 1.1;
-    transition: color 0.22s ease;
-  }
-  .eg-nav-tab.active .label {
-    color: var(--primary);
-    font-weight: 800;
-  }
-
   /* Quick View Modal */
   .eg-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; }
   .eg-modal-overlay.open { display: flex; }
@@ -752,10 +644,7 @@
     .eg-franchise-inner { grid-template-columns: 1fr; gap: 24px; }
   }
   @media (max-width: 768px) {
-    body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
     .eg-top-bar { display: flex; }
-    .eg-mobile-nav { display: block; }
-    .mbar { display: none !important; }
 
     /* Home Popular Picks on Mobile: Follow PC Vertical Card + Center-Focus Carousel Effect */
     .eg-car-hdr { text-align: center; margin-bottom: 12px; }
@@ -1637,9 +1526,6 @@
   </div>
 </footer>
 
-<!-- ================= MOBILE STICKY BAR ================= -->
-<div class="mbar"><a class="ic-row" style="justify-content:center"><svg class="ic ic-sm"><use href="#ic-chat"/></svg><span>Messenger</span></a><a class="ic-row" style="justify-content:center"><svg class="ic ic-sm"><use href="#ic-phone"/></svg><span data-ko="전화">Call</span></a><a href="#apply" data-ko="가맹 상담 신청">Apply Now</a></div>
-
 <script src="data/menus.js"></script>
 <script>
 // ---------- CTA band injection ----------
@@ -2415,40 +2301,6 @@ if (document.readyState === 'loading') {
 }
 
 </script>
-
-<!-- ================= ANIMATED CURVED-NOTCH MOBILE BOTTOM NAVIGATION ================= -->
-<div class="eg-mobile-nav" id="egMobileNav">
-  <div class="eg-nav-shell">
-    <div class="eg-nav-bg-wrap">
-      <svg class="eg-nav-bg-svg" viewBox="0 0 2400 76" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#ffffff" d="M0,16 L1150,16 C1168,16 1166,50 1200,50 C1234,50 1232,16 1250,16 L2400,16 L2400,76 L0,76 Z"/>
-      </svg>
-    </div>
-    <div class="eg-nav-fab" aria-hidden="true"></div>
-    <div class="eg-nav-tabs">
-      <a href="#home" class="eg-nav-tab active" data-tab="home" onclick="setNavActive('home')">
-        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-home"/></svg></span>
-        <span class="label" data-ko="홈">Home</span>
-      </a>
-      <a href="#menu" class="eg-nav-tab" data-tab="menu" onclick="setNavActive('menu')">
-        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-utensils"/></svg></span>
-        <span class="label" data-ko="메뉴">Menu</span>
-      </a>
-      <a href="#apply" class="eg-nav-tab" data-tab="apply" onclick="setNavActive('apply')">
-        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-briefcase"/></svg></span>
-        <span class="label" data-ko="가맹신청">Franchise</span>
-      </a>
-      <a href="#stores" class="eg-nav-tab" data-tab="stores" onclick="setNavActive('stores')">
-        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-pin"/></svg></span>
-        <span class="label" data-ko="매장">Stores</span>
-      </a>
-      <a href="#proof" class="eg-nav-tab" data-tab="proof" onclick="setNavActive('proof')">
-        <span class="eg-nav-ic"><svg class="ic ic-md"><use href="#ic-factory"/></svg></span>
-        <span class="label" data-ko="본사·공장">Proof</span>
-      </a>
-    </div>
-  </div>
-</div>
 
 <!-- ================= QUICK VIEW MODAL ================= -->
 <div class="eg-modal-overlay" id="egQuickModal" onclick="closeQuickView(event)">
