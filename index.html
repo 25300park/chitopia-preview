@@ -1319,6 +1319,26 @@
         </div>
       </div>
 
+      <!-- Direct B2B Factory Supply Showcase (Otakoball Commercial Packs) -->
+      <div class="av-g2" style="gap:20px;margin-bottom:64px">
+        <div class="av-card" onclick="openCert('img/brand/otakoball_pack_bulk.jpg')" style="display:flex;align-items:center;gap:20px;background:var(--white);padding:18px;border-radius:var(--radius-lg);border:1px solid var(--border)">
+          <div style="width:140px;height:104px;border-radius:var(--radius-md);overflow:hidden;flex-shrink:0;background:var(--cream-dark)"><img src="img/brand/otakoball_pack_bulk.jpg" alt="Korea-Made Automated Otakoball Bulk Pack" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
+          <div>
+            <span class="sec-label" style="margin-bottom:4px;font-size:10.5px">MADE IN KOREA · B2B SUPPLY</span>
+            <h4 style="font-size:16px;font-weight:700;margin-bottom:4px" data-ko="국내 직영 생산 오타코볼 (대용량 팩)">In-House Otakoball Commercial Pack</h4>
+            <p style="font-size:13px;color:var(--muted);line-height:1.55" data-ko="LFL 자동화 라인에서 직접 생산·급속냉동해 가맹점 어디서나 동일한 겉바속촉 식감을 유지합니다.">Baked on LFL’s automated Korean line and flash-frozen for uniform crispy-outside, tender-inside quality.</p>
+          </div>
+        </div>
+        <div class="av-card" onclick="openCert('img/brand/otakoball_tray_b2b.jpg')" style="display:flex;align-items:center;gap:20px;background:var(--white);padding:18px;border-radius:var(--radius-lg);border:1px solid var(--border)">
+          <div style="width:140px;height:104px;border-radius:var(--radius-md);overflow:hidden;flex-shrink:0;background:var(--cream-dark)"><img src="img/brand/otakoball_tray_b2b.jpg" alt="Otakoball Standardized 40pc Commercial Tray" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
+          <div>
+            <span class="sec-label" style="margin-bottom:4px;font-size:10.5px">OEM / FRANCHISE LOGISTICS</span>
+            <h4 style="font-size:16px;font-weight:700;margin-bottom:4px" data-ko="가맹·B2B 표준 규격 40알 트레이">Standardized 40-pc Franchise Tray</h4>
+            <p style="font-size:13px;color:var(--muted);line-height:1.55" data-ko="매장 재고 관리와 3분 간편조리에 최적화된 위생 규격 패키징으로 안정적 원가 경쟁력을 확보합니다.">Portion-controlled hygiene packaging built for 3-minute kitchen prep and reliable B2B/OEM supply.</p>
+          </div>
+        </div>
+      </div>
+
       <!-- Official Awards & Certifications (4 Upright Verified Assets) -->
       <h3 style="font-size:20px;font-weight:700;margin-bottom:20px" data-ko="국제 수상 및 공식 인증서 (클릭하여 확대)">Official Awards &amp; Certifications (Click to enlarge)</h3>
       <div class="av-g4" style="margin-bottom:64px">
@@ -2091,21 +2111,50 @@ window.scrollBestSlider = function(dir) {
 };
 
 const CHITOPIA_PLUS_ITEMS = [
-  // Group 1: K-Meals & 5th Draft Menu Board Expansion (6)
+  // Group 1: K-Meals & 5th Draft Menu Board Expansion (14)
   { id: 'P1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Korean Pork Bulgogi & Kimchi Rice', nameKo: '삼겹·불고기 덮밥 & 김치라이스', descEn: 'Savory glazed Korean pork bowl served with kimchi rice.', descKo: '불향 가득한 한국식 돼지불고기·삼겹 덮밥과 김치라이스', img: 'img/plus/pork_bulgogi.jpg' },
   { id: 'G1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Tangsuyuk & Kimchi Rice', nameKo: '바삭 탕수육 & 김치라이스', descEn: 'Golden crispy Korean sweet & sour pork paired with kimchi rice.', descKo: '겉바속촉 한국식 탕수육과 새콤달콤 특제 소스 세트', img: 'img/plus/tangsuyuk.jpg' },
-  { id: 'K3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Kimchi Jjigae Soup & Rice', nameKo: '얼큰 김치찌개 정식', descEn: 'Deep-simmered traditional Korean aged kimchi stew with steamed rice.', descKo: '잘 익은 김치로 깊게 끓여낸 한국 정통 김치찌개와 공깃밥', img: 'img/plus/kimchi_jjigae.jpg' },
+  { id: 'K1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Kimchi Bokkeumbap Set', nameKo: '김치볶음밥 정식', descEn: 'Wok-fried tangy Korean kimchi rice served with pickled radish & soup.', descKo: '고슬고슬 볶아낸 한국 정통 김치볶음밥 한 상 정식', img: 'img/plus/kimchi_rice_set.jpg' },
   { id: 'K2', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Kimchijeon (Kimchi Pancake)', nameKo: '바삭 김치전', descEn: 'Pan-crisped savory Korean kimchi pancake with dipping soy sauce.', descKo: '노릇하고 바삭하게 부쳐낸 한국 정통 김치전', img: 'img/plus/kimchi_jeon.jpg' },
+  { id: 'K3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Kimchi Jjigae Soup & Rice', nameKo: '얼큰 김치찌개 정식', descEn: 'Deep-simmered traditional Korean aged kimchi stew with steamed rice.', descKo: '잘 익은 김치로 깊게 끓여낸 한국 정통 김치찌개와 공깃밥', img: 'img/plus/kimchi_jjigae.jpg' },
+  { id: 'K4', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Korean Bibimbap', nameKo: '전주 스타일 비빔밥', descEn: 'Colorful seasoned vegetables, fried egg & warm rice with gochujang sauce.', descKo: '신선한 나물과 계란, 특제 고추장이 어우러진 한국 대표 비빔밥', img: 'img/plus/bibimbap.jpg' },
+  { id: 'L2', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Gim-Jumeokbap (Seaweed Rice Balls)', nameKo: '김 주먹밥', descEn: 'Savory bite-sized Korean rice balls coated in roasted seasoned seaweed.', descKo: '고소한 참기름과 바삭한 김가루로 뭉친 인기 사이드 김주먹밥', img: 'img/plus/jumeokbap.jpg' },
+  { id: 'L3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Korean Japchae Bowl', nameKo: '한식 잡채 볼', descEn: 'Chewy sweet-potato glass noodles stir-fried with colorful vegetables.', descKo: '쫄깃한 당면과 아삭한 채소를 간장 양념으로 볶아낸 한식 잡채', img: 'img/plus/japchae_bowl.jpg' },
   { id: 'M1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Mandu & Kimchi Rice', nameKo: '바삭 군만두 & 김치라이스', descEn: 'Golden fried Korean dumplings served with signature kimchi fried rice.', descKo: '바삭한 한국식 군만두와 김치볶음밥 콤보', img: 'img/plus/mandu_gyoza.jpg' },
+  { id: 'M3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Jumbo Shrimp Tempura', nameKo: '왕새우 튀김', descEn: 'Plump jumbo prawns in light, shattering-crisp golden tempura batter.', descKo: '통통한 왕새우를 바삭하게 튀겨낸 프리미엄 새우튀김', img: 'img/plus/shrimp_tempura.jpg' },
+  { id: 'M4', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Busan Fish Cake Soup (Dine-In)', nameKo: '부산 어묵탕 (다이닝)', descEn: 'Warm, savory anchovy-kelp broth with skewered Busan-style fish cakes.', descKo: '깊고 시원한 국물에 부산 어묵 꼬치를 듬뿍 담은 다이닝 어묵탕', img: 'img/plus/busan_odeng.jpg' },
+  { id: 'M5', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Gimmari (Seaweed Rolls)', nameKo: '바삭 김말이 튀김', descEn: 'Classic Korean deep-fried seaweed glass-noodle rolls, ideal with tteokbokki.', descKo: '떡볶이 소스와 찰떡궁합인 겉바속촉 한국 정통 김말이 튀김', img: 'img/plus/gimmari.jpg' },
+  { id: 'M6', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Assorted K-Twigim Platter', nameKo: '모듬 튀김 플래터', descEn: 'Shareable crispy basket of shrimp, dumplings, gimmari & veggie tempura.', descKo: '새우·만두·김말이·야채튀김을 한 번에 즐기는 모듬 튀김', img: 'img/plus/twigim_platter.jpg' },
   { id: 'R2', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Hangang & Egg Kimchi Ramyeon', nameKo: '한강 · 계란 김치라면', descEn: 'Piping hot Korean instant ramyeon topped with kimchi and soft egg.', descKo: '즉석 조리기로 끓여내는 한강라면 & 얼큰 김치라면', img: 'img/plus/hangang_ramyeon.jpg' },
-  // Group 2: K-Grill & Full-Dining Signatures (6)
-  { id: 'D1', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '직화 · 을지로 시그니처', nameEn: 'Charcoal-Grilled Dakgalbi', nameKo: '을지로 숯불닭갈비', descEn: 'Our Seoul Euljiro flagship star — flame-kissed charcoal boneless dakgalbi.', descKo: '서울 을지로 본점 시그니처 · 숯불 직화로 구워낸 순살 닭갈비', img: 'img/plus/charcoal_dakgalbi.jpg' },
-  { id: 'D2', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '직화 · 을지로 시그니처', nameEn: 'Sizzling Cheese Buldak', nameKo: '철판 치즈불닭', descEn: 'Fiery Korean glazed chicken served on a sizzling molten cheese skillet.', descKo: '매콤한 직화 불닭과 진한 모짜렐라 치즈의 환상 궁합', img: 'img/plus/cheese_buldak.jpg' },
-  { id: 'D3', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '직화 · 을지로 시그니처', nameEn: 'Oven-Baked Whole Chicken', nameKo: '웰빙 오븐 베이크드 치킨', descEn: 'Oil-free oven-baked crispy chicken with tender, juicy meat inside.', descKo: '기름기를 쏙 뺀 담백하고 건강한 오븐 로스트 통치킨', img: 'img/plus/baked_chicken.jpg' },
-  { id: 'D4', group: 'grill', groupEn: 'K-Grill · Dining', groupKo: '다이닝 확장 메뉴', nameEn: 'Korean Crispy Pork Tonkatsu', nameKo: '수제 등심 돈까스', descEn: 'Golden panko-crusted pork cutlet finished with house demiglace sauce.', descKo: '바삭한 국내산 등심 돈까스와 특제 데미글라스 소스', img: 'img/plus/tonkatsu.jpg' },
-  { id: 'D5', group: 'grill', groupEn: 'K-Grill · Dining', groupKo: '다이닝 확장 메뉴', nameEn: 'Premium Korean Kimbap', nameKo: '프리미엄 참치김밥', descEn: 'Hand-rolled Korean seaweed rice rolls packed with savory tuna & veggies.', descKo: '속이 꽉 찬 한국 정통 참치김밥 및 스페셜 마리', img: 'img/plus/kimbap_tuna.jpg' },
-  { id: 'D6', group: 'grill', groupEn: 'K-Street · Dining', groupKo: 'K-스트리트 확장', nameEn: 'Warm Korean Bungeoppang', nameKo: 'K-붕어빵 (스윗 스낵)', descEn: 'Crispy golden fish-shaped Korean pastry filled with sweet red bean or custard.', descKo: '겉은 바삭하고 속은 달콤한 한국 대표 길거리 간식 붕어빵', img: 'img/plus/bungeoppang.jpg' },
-  // Group 3: K-Dessert · Milk Snow Bingsu (4)
+
+  // Group 2: Hotpot, Specialty Tteokbokki & Soba (7)
+  { id: 'H1', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Tabletop Jeukseok Tteokbokki Pot', nameKo: '즉석 떡볶이 전골', descEn: 'Shareable tabletop hotpot with chewy rice cakes, ramen, egg & crispy sides.', descKo: '테이블에서 보글보글 끓여 먹는 라면·튀김·계란 가득 즉석 떡볶이 전골', img: 'img/plus/jeukseok_tteokbokki.jpg' },
+  { id: 'H2', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Budae Army-Style Tteokbokki Pot', nameKo: '부대 떡볶이 전골', descEn: 'Hearty Korean army-stew style tteokbokki loaded with sausages, ham & noodles.', descKo: '소시지·햄·라면 사리가 풍성하게 어우러진 프리미엄 부대 떡볶이 전골', img: 'img/plus/budae_tteokbokki.jpg' },
+  { id: 'H3', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Beef Brisket (Chadol) Tteokbokki', nameKo: '차돌박이 떡볶이', descEn: 'Savory grilled beef brisket slices layered over rich spiced tteokbokki.', descKo: '고소한 우삼겹·차돌박이와 깻잎 향이 어우러진 고급 다이닝 떡볶이', img: 'img/plus/chadol_tteokbokki.jpg' },
+  { id: 'H4', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Carbonara Cream Tteokbokki', nameKo: '까르보나라 크림 떡볶이', descEn: 'Velvety, savory Italian-Korean cream sauce with bacon and chewy rice cakes.', descKo: '진하고 부드러운 크림 소스와 베이컨이 어우러진 까르보나라 떡볶이', img: 'img/plus/carbonara_tteokbokki.jpg' },
+  { id: 'H5', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Jjajang Cheese Tteokbokki', nameKo: '짜장 치즈 떡볶이', descEn: 'Non-spicy savory Korean black-bean tteokbokki swirled with melted cheese.', descKo: '매운맛을 못 먹는 고객과 어린이도 즐기는 고소한 짜장 치즈 떡볶이', img: 'img/plus/jjajang_tteokbokki.jpg' },
+  { id: 'H6', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Sizzling Mozzarella Fried Rice', nameKo: '철판 치즈 볶음밥', descEn: 'Pan-seared kimchi fried rice blanketed with gooey stretched mozzarella.', descKo: '전골 식사 마무리 또는 단품으로 인기 높은 모짜렐라 철판 치즈 볶음밥', img: 'img/plus/cheese_fried_rice_pot.jpg' },
+  { id: 'H7', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 시즌 별미', nameEn: 'Chilled Buckwheat Soba', nameKo: '시원한 냉모밀 소바', descEn: 'Refreshing ice-cold buckwheat noodles with dipping broth — ideal for tropical heat.', descKo: '무더운 필리핀 날씨에 완벽한 살얼음 육수 냉모밀 소바', img: 'img/plus/cold_soba.jpg' },
+
+  // Group 3: Euljiro Grill, Chimaek & Platters (16)
+  { id: 'D1', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '을지로 직화 · 치맥', nameEn: 'Charcoal-Grilled Dakgalbi', nameKo: '을지로 숯불닭갈비', descEn: 'Our Seoul Euljiro flagship star — flame-kissed charcoal boneless dakgalbi.', descKo: '서울 을지로 본점 시그니처 · 숯불 직화로 구워낸 순살 닭갈비', img: 'img/plus/charcoal_dakgalbi.jpg' },
+  { id: 'D2', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '을지로 직화 · 치맥', nameEn: 'Salt-Grilled Dakgalbi Plate', nameKo: '을지로 소금 숯불닭갈비 플레이트', descEn: 'Juicy salt-seasoned charcoal chicken served with grilled mushrooms & scallions.', descKo: '담백한 소금구이 닭갈비와 구운 새송이버섯·대파 다이닝 플레이트', img: 'img/plus/salt_dakgalbi_plate.jpg' },
+  { id: 'D3', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '을지로 직화 · 치맥', nameEn: 'Spicy Charcoal Dakgalbi Plate', nameKo: '을지로 양념 숯불닭갈비 플레이트', descEn: 'Smoky red-glazed charcoal dakgalbi plated with Korean dipping sauces.', descKo: '매콤달콤 특제 양념으로 구워낸 을지로 숯불닭갈비 플레이트', img: 'img/plus/spicy_dakgalbi_plate.jpg' },
+  { id: 'D4', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '을지로 직화 · 치맥', nameEn: 'Euljiro Grill & Steamed Egg Platter', nameKo: '을지로 치킨·꼬치·계란찜 한상', descEn: 'Full-dining feast pairing charcoal chicken, skewers & fluffy volcanic steamed egg.', descKo: '숯불닭갈비, 파닭꼬치, 폭탄 계란찜을 한 상에 담은 대표 다이닝 플래터', img: 'img/plus/euljiro_platter.jpg' },
+  { id: 'D5', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '을지로 직화 · 치맥', nameEn: 'Charcoal Chicken & Scallion Skewers', nameKo: '숯불 파닭꼬치 (소금 & 양념)', descEn: 'Dual-flavor flame-grilled chicken & sweet scallion skewers.', descKo: '소금구이와 특제 양념 두 가지 맛으로 즐기는 직화 파닭꼬치', img: 'img/plus/padak_skewers.jpg' },
+  { id: 'D6', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '을지로 직화 · 치맥', nameEn: 'Sizzling Cheese Buldak', nameKo: '철판 치즈불닭', descEn: 'Fiery Korean glazed chicken served on a sizzling molten cheese skillet.', descKo: '매콤한 직화 불닭과 진한 모짜렐라 치즈의 환상 궁합', img: 'img/plus/cheese_buldak.jpg' },
+  { id: 'D7', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '을지로 직화 · 치맥', nameEn: 'Spicy Boneless Chicken Feet', nameKo: '직화 매콤 무뼈닭발', descEn: 'Chewy, smoky Korean pub-style spicy boneless dakbal for chimaek nights.', descKo: '불향 가득한 쫄깃하고 화끈한 한국식 치맥·호프 인기 안주 무뼈닭발', img: 'img/plus/boneless_dakbal.jpg' },
+  { id: 'D8', group: 'grill', groupEn: 'K-Grill · Euljiro', groupKo: '을지로 직화 · 치맥', nameEn: 'Oven-Baked Whole Chicken', nameKo: '웰빙 오븐 베이크드 치킨', descEn: 'Oil-free oven-baked crispy chicken with tender, juicy meat inside.', descKo: '기름기를 쏙 뺀 담백하고 건강한 오븐 로스트 통치킨', img: 'img/plus/baked_chicken.jpg' },
+  { id: 'D9', group: 'grill', groupEn: 'K-Chicken · PLUS+', groupKo: '치킨 · 치맥 확장', nameEn: 'Snowing Cheese Chicken Bites', nameKo: '눈꽃 치즈 시즈닝 닭강정', descEn: 'Crispy boneless chicken generously dusted in sweet & savory cheddar snow.', descKo: '필리핀 현지에서 인기 높은 달콤 짭짤 눈꽃 치즈 시즈닝 순살 치킨', img: 'img/plus/snowing_cheese_chicken.jpg' },
+  { id: 'D10', group: 'grill', groupEn: 'K-Chicken · PLUS+', groupKo: '치킨 · 치맥 확장', nameEn: 'Crispy Garlic Herb Boneless Chicken', nameKo: '크리스피 갈릭 허브 순살치킨', descEn: 'Golden double-fried boneless bites infused with fragrant roasted garlic.', descKo: '향긋한 마늘·허브 풍미가 살아 있는 바삭한 프리미엄 순살치킨', img: 'img/plus/garlic_herb_chicken.jpg' },
+  { id: 'D11', group: 'grill', groupEn: 'K-Combo · PLUS+', groupKo: '다이닝 · 파티 콤보', nameEn: 'Crispy Chicken & Otakoball Combo', nameKo: '치킨 & 오타코볼 스페셜 콤보', descEn: 'Signature shareable platter uniting crispy Korean chicken & Otakoball takoyaki.', descKo: '바삭한 치킨과 직영 오타코볼 타코야키를 한 번에 즐기는 스페셜 콤보', img: 'img/plus/chicken_otakoball_combo.jpg' },
+  { id: 'D12', group: 'grill', groupEn: 'K-Dining · PLUS+', groupKo: '다이닝 확장 메뉴', nameEn: 'Tteokbokki & Tonkatsu Combo', nameKo: '떡볶이 & 등심돈까스 세트', descEn: 'Crispy pork cutlet served side-by-side with sweet & spicy tteokbokki.', descKo: '바삭한 등심 돈까스와 매콤달콤 떡볶이를 한 접시에 담은 인기 세트', img: 'img/plus/tteokbokki_tonkatsu.jpg' },
+  { id: 'D13', group: 'grill', groupEn: 'K-Dining · PLUS+', groupKo: '다이닝 확장 메뉴', nameEn: 'Korean Crispy Pork Tonkatsu', nameKo: '수제 등심 돈까스', descEn: 'Golden panko-crusted pork cutlet finished with house demiglace sauce.', descKo: '바삭한 국내산 등심 돈까스와 특제 데미글라스 소스', img: 'img/plus/tonkatsu.jpg' },
+  { id: 'D14', group: 'grill', groupEn: 'K-Dining · PLUS+', groupKo: '다이닝 확장 메뉴', nameEn: 'Premium Korean Kimbap', nameKo: '프리미엄 참치김밥', descEn: 'Hand-rolled Korean seaweed rice rolls packed with savory tuna & veggies.', descKo: '속이 꽉 찬 한국 정통 참치김밥 및 스페셜 마리', img: 'img/plus/kimbap_tuna.jpg' },
+  { id: 'D15', group: 'grill', groupEn: 'K-Pub · Side', groupKo: '치맥 사이드', nameEn: 'Snowing Cheese Cajun Fries', nameKo: '눈꽃 치즈 케이준 감자튀김', descEn: 'Crispy seasoned Cajun potato fries showered with savory cheese powder.', descKo: '바삭한 케이준 감자튀김 위 진한 치즈 시즈닝을 듬뿍 올린 인기 사이드', img: 'img/plus/cheese_cajun_fries.jpg' },
+  { id: 'D16', group: 'grill', groupEn: 'K-Street · Sweet', groupKo: 'K-스트리트 스낵', nameEn: 'Warm Korean Bungeoppang', nameKo: 'K-붕어빵 (스윗 스낵)', descEn: 'Crispy golden fish-shaped Korean pastry filled with sweet red bean or custard.', descKo: '겉은 바삭하고 속은 달콤한 한국 대표 길거리 간식 붕어빵', img: 'img/plus/bungeoppang.jpg' },
+
+  // Group 4: K-Dessert · Milk Snow Bingsu (4)
   { id: 'S1', group: 'bingsu', groupEn: 'K-Dessert · Snow Bingsu', groupKo: 'K-디저트 · 우유 눈꽃빙수', nameEn: 'Injeolmi Red Bean Snow Bingsu', nameKo: '인절미 팥 눈꽃빙수', descEn: 'Silky milk snow ice layered with roasted soybean powder, rice cakes & red bean.', descKo: '부드러운 우유 눈꽃 얼음 위 쫄깃한 인절미와 달콤한 통팥', img: 'img/plus/bingsu_injeolmi.jpg' },
   { id: 'S2', group: 'bingsu', groupEn: 'K-Dessert · Snow Bingsu', groupKo: 'K-디저트 · 우유 눈꽃빙수', nameEn: 'Sweet Mango Snow Bingsu', nameKo: '망고 눈꽃빙수', descEn: 'Tropical ripe mango cubes over fluffy Korean milk snow shaved ice.', descKo: '필리핀 현지에서 가장 사랑받는 달콤한 망고 우유 눈꽃빙수', img: 'img/plus/bingsu_mango.jpg' },
   { id: 'S3', group: 'bingsu', groupEn: 'K-Dessert · Snow Bingsu', groupKo: 'K-디저트 · 우유 눈꽃빙수', nameEn: 'Fresh Strawberry Snow Bingsu', nameKo: '딸기 눈꽃빙수', descEn: 'Vibrant strawberries paired with velvety milk snow and sweet drizzle.', descKo: '상큼한 딸기와 부드러운 우유 눈꽃이 어우러진 시그니처 디저트', img: 'img/plus/bingsu_strawberry.jpg' },
@@ -2121,9 +2170,10 @@ function renderChitopiaPlusSection() {
     : CHITOPIA_PLUS_ITEMS.filter(x => x.group === activePlusSub);
 
   const subBtns = [
-    { k: 'all', en: 'All PLUS+ (16)', ko: '전체 PLUS+ (16)' },
-    { k: 'meals', en: 'K-Meals · 5th Board (6)', ko: '한식 · 5차 확장메뉴 (6)' },
-    { k: 'grill', en: 'K-Grill & Dining (6)', ko: '을지로 직화 · 다이닝 (6)' },
+    { k: 'all', en: 'All PLUS+ (41)', ko: '전체 PLUS+ (41)' },
+    { k: 'meals', en: 'K-Meals · 5th Board (14)', ko: '한식 · 5차 확장 (14)' },
+    { k: 'hotpot', en: 'Hotpot & Specialty Bunsik (7)', ko: '전골 · 스페셜 떡볶이 (7)' },
+    { k: 'grill', en: 'Euljiro Grill & Chimaek (16)', ko: '을지로 직화 · 치맥 (16)' },
     { k: 'bingsu', en: 'Milk Snow Bingsu (4)', ko: '우유 눈꽃빙수 (4)' }
   ].map(t => `<button type="button" class="av-pill${activePlusSub === t.k ? ' on' : ''}" style="padding:7px 16px;font-size:12.5px" onclick="filterPlusGroup('${t.k}')" data-ko="${t.ko}">${t.en}</button>`).join('');
 
@@ -2149,7 +2199,7 @@ function renderChitopiaPlusSection() {
           <div style="max-width:680px">
             <span class="sec-label sec-label--accent" style="margin-bottom:8px">FULL-STORE &amp; FLAGSHIP EXPANSION</span>
             <h2 style="font-family:var(--font-display);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;margin-bottom:10px">CHITOPIA PLUS+</h2>
-            <p style="font-size:14.5px;color:var(--muted);line-height:1.75" data-ko="현재 BGC 마켓! 마켓! 푸드코트에서는 가장 인기 있는 핵심 시그니처 메뉴를 빠르게 선보이고 있습니다. 넓은 규모의 다이닝 매장이나 플래그십 가맹 컨셉에서는 5차 확장 메뉴보드(삼겹덮밥·탕수육·김치찌개·한강라면)부터 을지로 숯불닭갈비, 한국식 우유 눈꽃빙수까지 한층 다채로운 K-푸드 풀 라인업을 함께 제공하실 수 있습니다.">At our current BGC mall food-court booth, we focus on our fastest, most-loved core dishes. For larger full-dining spaces and franchise formats, <strong>CHITOPIA PLUS+</strong> unlocks an expanded K-Food &amp; Dessert collection — from 5th-board Korean rice bowls and Euljiro charcoal dakgalbi to milk snow bingsu.</p>
+            <p style="font-size:14.5px;color:var(--muted);line-height:1.75" data-ko="현재 BGC 마켓! 마켓! 푸드코트에서는 가장 인기 있는 핵심 시그니처 메뉴를 빠르게 선보이고 있습니다. 넓은 규모의 다이닝 매장이나 플래그십 가맹 컨셉에서는 5차 확장 한식, 테이블 즉석·부대·차돌·크림 떡볶이 전골, 을지로 숯불닭갈비·파닭꼬치·계란찜 한상, 한국식 우유 눈꽃빙수까지 41종 이상의 다채로운 K-푸드 풀 라인업을 함께 제공하실 수 있습니다.">At our current BGC mall food-court booth, we focus on our fastest, most-loved core dishes. For larger full-dining spaces and franchise formats, <strong>CHITOPIA PLUS+</strong> unlocks 41+ expanded K-Food &amp; Dessert dishes — from 5th-board Korean meals and tabletop tteokbokki hotpots to Euljiro charcoal grill platters and milk snow bingsu.</p>
           </div>
           <a href="#franchise/inquiry" class="btn-solid" style="flex-shrink:0" data-ko="PLUS+ 대형 매장 가맹 문의">Inquire About PLUS+ Store</a>
         </div>
@@ -2162,8 +2212,8 @@ function renderChitopiaPlusSection() {
           </div>
           <div style="background:var(--white);padding:18px 20px;border-radius:var(--radius-md);border:1px solid rgba(232,89,12,0.35)">
             <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:0.12em;color:var(--accent);text-transform:uppercase;margin-bottom:4px">FORMAT 02 · EXPANDED DINING &amp; ROADSHOP</div>
-            <strong style="font-size:15px;display:block;margin-bottom:4px" data-ko="CHITOPIA PLUS+ 풀 다이닝 (확장형 16종+)">CHITOPIA PLUS+ Full Dining &amp; Flagship</strong>
-            <span style="font-size:13px;color:var(--muted)" data-ko="5차 확장 한식 · 을지로 숯불그릴 · 우유 눈꽃빙수까지 아우르는 대형·가맹 확장 모델">Unlocks Korean Rice Bowls, Charcoal Grill, Tonkatsu &amp; Milk Snow Bingsu for full-size stores.</span>
+            <strong style="font-size:15px;display:block;margin-bottom:4px" data-ko="CHITOPIA PLUS+ 풀 다이닝 (확장형 41종)">CHITOPIA PLUS+ Full Dining &amp; Flagship (41+ Dishes)</strong>
+            <span style="font-size:13px;color:var(--muted)" data-ko="5차 확장 한식 · 전골 떡볶이 · 을지로 직화 플래터 · 우유 눈꽃빙수까지 아우르는 대형·가맹 확장 모델">Unlocks Korean Rice Bowls, Tabletop Tteokbokki Hotpots, Euljiro Charcoal Platters &amp; Milk Snow Bingsu.</span>
           </div>
         </div>
       </div>
