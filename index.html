@@ -471,24 +471,38 @@
   }
 
   /* =====================================================================
-     HOMEPAGE — SECTION 3: BEST PRODUCTS (EDGE-BLEED HORIZONTAL SLIDER)
+     HOMEPAGE — SECTION 3: BEST PRODUCTS (CENTER-FOCUS INFINITE MARQUEE)
   ===================================================================== */
-  .av-prod-hdr { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; }
+  .av-prod-hdr { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; }
   .av-prod-bleed {
-    padding-left: max(5%, calc((100% - 1280px) / 2));
-    padding-right: 5%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    display: flex;
-    gap: 24px;
-    padding-bottom: 10px;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 36px 0 28px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   }
-  .av-prod-bleed::-webkit-scrollbar { display: none; }
+  .av-prod-track {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: max-content;
+    will-change: transform;
+  }
   .av-prod-slide {
-    flex: 0 0 286px;
-    scroll-snap-align: start;
+    flex: 0 0 284px;
     cursor: pointer;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .av-prod-slide .av-card-img {
+    transition: box-shadow 0.35s ease;
+  }
+  .av-prod-slide.is-center .av-card-img {
+    box-shadow: 0 20px 44px rgba(62, 58, 57, 0.18);
+  }
+  .av-prod-slide.is-center .av-card-name {
+    color: var(--ink);
   }
   /* Avant Borderless Product Card */
   .av-card { cursor: pointer; display: flex; flex-direction: column; }
@@ -2085,29 +2099,128 @@ function productCardHTML(m, isSlide) {
   return isSlide ? `<div class="av-prod-slide">${inner}</div>` : inner;
 }
 
+let bestMarquee = {
+  offset: 0,
+  nudge: 0,
+  singleWidth: 0,
+  paused: false,
+  rafId: null,
+  lastTs: 0,
+  track: null,
+  slides: [],
+  wrap: null,
+  drag: null
+};
+
 function renderHomeBestSlider() {
   const data = window.CHITOPIA_MENU_DATA;
   const wrap = document.getElementById('homeBestSlider');
   if (!data || !wrap) return;
   const active = data.items.filter(m => m.active);
-  // Featured home picks first, then remaining active items for rich Avant-style slider
   const ordered = [...active.filter(m => m.homePick), ...active.filter(m => !m.homePick)];
-  wrap.innerHTML = ordered.map(m => productCardHTML(m, true)).join('');
+  const doubled = [...ordered, ...ordered];
 
+  wrap.innerHTML = `<div class="av-prod-track" id="homeBestTrack">${doubled.map(m => productCardHTML(m, true)).join('')}</div>`;
+  const track = document.getElementById('homeBestTrack');
+  const slides = Array.from(track.querySelectorAll('.av-prod-slide'));
   const drag = document.getElementById('bestProgDrag');
-  wrap.addEventListener('scroll', () => {
-    if (!drag) return;
-    const max = wrap.scrollWidth - wrap.clientWidth;
-    if (max <= 0) return;
-    const ratio = wrap.scrollLeft / max;
-    drag.style.transform = `translateX(${ratio * 300}%)`;
+
+  bestMarquee.wrap = wrap;
+  bestMarquee.track = track;
+  bestMarquee.slides = slides;
+  bestMarquee.drag = drag;
+  bestMarquee.offset = 0;
+  bestMarquee.nudge = 0;
+
+  const measure = () => {
+    // Half of doubled track width (+ half gap) equals exact loop length
+    const firstHalfEnd = slides[ordered.length];
+    if (firstHalfEnd) {
+      bestMarquee.singleWidth = firstHalfEnd.offsetLeft - slides[0].offsetLeft;
+    } else {
+      bestMarquee.singleWidth = track.scrollWidth / 2;
+    }
+  };
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+
+  // Pause smoothly on hover or touch interaction
+  wrap.addEventListener('mouseenter', () => { bestMarquee.paused = true; });
+  wrap.addEventListener('mouseleave', () => { bestMarquee.paused = false; });
+  wrap.addEventListener('touchstart', () => { bestMarquee.paused = true; }, { passive: true });
+  wrap.addEventListener('touchend', () => {
+    setTimeout(() => { bestMarquee.paused = false; }, 1200);
   }, { passive: true });
+
+  const SPEED_PX_PER_SEC = 42; // Gentle right-to-left continuous glide
+
+  function tick(ts) {
+    if (!bestMarquee.lastTs) bestMarquee.lastTs = ts;
+    const dt = Math.min(0.05, (ts - bestMarquee.lastTs) / 1000);
+    bestMarquee.lastTs = ts;
+
+    if (currentPageId === 'home') {
+      if (bestMarquee.singleWidth <= 0) measure();
+      if (bestMarquee.singleWidth > 0) {
+        // Right-to-left automatic drift (increasing offset translates track left)
+        if (!bestMarquee.paused) {
+          bestMarquee.offset += SPEED_PX_PER_SEC * dt;
+        }
+        // Smoothly ease any manual left/right arrow nudge
+        if (Math.abs(bestMarquee.nudge) > 0.25) {
+          const step = bestMarquee.nudge * Math.min(1, dt * 8.5);
+          bestMarquee.offset += step;
+          bestMarquee.nudge -= step;
+        } else {
+          bestMarquee.nudge = 0;
+        }
+
+        // Seamless infinite modulo wrap
+        const sw = bestMarquee.singleWidth;
+        bestMarquee.offset = ((bestMarquee.offset % sw) + sw) % sw;
+
+        track.style.transform = `translate3d(${-bestMarquee.offset}px, 0, 0)`;
+
+        // Dynamic center-focus scale & lift curve
+        const wrapW = wrap.clientWidth;
+        const centerX = wrapW / 2;
+        const focusRadius = Math.max(320, Math.min(540, wrapW * 0.42));
+
+        for (let i = 0; i < slides.length; i++) {
+          const sl = slides[i];
+          const cardCenter = (sl.offsetLeft + sl.offsetWidth / 2) - bestMarquee.offset;
+          const dist = Math.abs(cardCenter - centerX);
+          if (cardCenter < -360 || cardCenter > wrapW + 360) continue;
+
+          const norm = Math.min(1, dist / focusRadius);
+          const focus = Math.cos(norm * Math.PI * 0.5);
+          const scale = 0.85 + focus * 0.29;      // 0.85 at sides -> 1.14 at center
+          const liftY = -focus * 10;              // Subtle -10px lift at center
+          const opacity = 0.72 + focus * 0.28;    // 0.72 at edges -> 1.0 at center
+
+          sl.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          sl.style.opacity = opacity.toFixed(3);
+          sl.style.zIndex = String(Math.round(1 + focus * 10));
+          sl.classList.toggle('is-center', focus > 0.72);
+        }
+
+        if (drag) {
+          const ratio = bestMarquee.offset / sw;
+          drag.style.transform = `translateX(${ratio * 300}%)`;
+        }
+      }
+    }
+
+    bestMarquee.rafId = requestAnimationFrame(tick);
+  }
+
+  if (bestMarquee.rafId) cancelAnimationFrame(bestMarquee.rafId);
+  bestMarquee.lastTs = 0;
+  bestMarquee.rafId = requestAnimationFrame(tick);
 }
 
 window.scrollBestSlider = function(dir) {
-  const wrap = document.getElementById('homeBestSlider');
-  if (!wrap) return;
-  wrap.scrollBy({ left: dir * 320, behavior: 'smooth' });
+  bestMarquee.nudge += dir * 312;
 };
 
 const CHITOPIA_PLUS_ITEMS = [
