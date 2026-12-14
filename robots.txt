@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /checklist.html
+Disallow: /preview.html
+Disallow: /update_certs.py
+Disallow: /update_wireframe.py
+
+Sitemap: https://chitopia.co/sitemap.xml
