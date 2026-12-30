@@ -1,4 +1,4 @@
-// Auto-generated from wireframe/data/menu_input.csv by build_menus.py
+﻿// Auto-generated from wireframe/data/menu_input.csv by build_menus.py
 // Edit menu_input.csv and run `python wireframe/data/build_menus.py` to update.
 window.CHITOPIA_MENU_DATA = {
   "categories": [
@@ -57,8 +57,8 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": true,
       "active": true,
-      "img": "img/menu/chicken/C1.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/C1.jpg",
+      "imgFit": "contain",
       "options": [
         {
           "code": "C1",
@@ -117,8 +117,8 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": false,
       "active": true,
-      "img": "img/menu/chicken/C5.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/C3.jpg",
+      "imgFit": "contain",
       "options": [
         {
           "code": "C5",
@@ -159,8 +159,8 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": true,
       "active": true,
-      "img": "img/menu/chicken/C7.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/C2.jpg",
+      "imgFit": "contain",
       "options": [],
       "codeRange": "C7"
     },
@@ -182,8 +182,8 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": true,
       "active": true,
-      "img": "img/menu/chicken/O1.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/O1.jpg",
+      "imgFit": "contain",
       "options": [
         {
           "code": "O1",
@@ -242,8 +242,8 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": true,
       "active": true,
-      "img": "img/menu/chicken/O5.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/O5.jpg",
+      "imgFit": "contain",
       "options": [],
       "codeRange": "O5"
     },
@@ -265,8 +265,8 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": true,
       "active": true,
-      "img": "img/menu/takoyaki/K1.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/Y1.jpg",
+      "imgFit": "contain",
       "options": [
         {
           "code": "K1",
@@ -316,8 +316,8 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": false,
       "active": true,
-      "img": "img/menu/takoyaki/K5.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/Y4.jpg",
+      "imgFit": "contain",
       "options": [
         {
           "code": "K4",
@@ -358,7 +358,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 2,
       "homePick": true,
       "active": true,
-      "img": "img/menu/bunsik/T1.jpg",
+      "img": "img/menu/ph_final/B1.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "T1"
@@ -381,7 +381,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 1,
       "homePick": true,
       "active": true,
-      "img": "img/menu/bunsik/T2.jpg",
+      "img": "img/menu/ph_final/B2.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "T2"
@@ -404,7 +404,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 2,
       "homePick": false,
       "active": true,
-      "img": "img/menu/bunsik/T3.jpg",
+      "img": "img/menu/ph_final/B3.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "T3"
@@ -427,7 +427,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": false,
       "active": true,
-      "img": "img/menu/bunsik/M1.jpg",
+      "img": "img/menu/ph_final/M4.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "M1"
@@ -450,7 +450,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 1,
       "homePick": true,
       "active": true,
-      "img": "img/menu/bunsik/M2.jpg",
+      "img": "img/menu/ph_final/M2.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "M2"
@@ -473,7 +473,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": false,
       "active": true,
-      "img": "img/menu/bunsik/M3.jpg",
+      "img": "img/menu/ph_final/M1.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "M3"
@@ -496,7 +496,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": false,
       "active": true,
-      "img": "img/menu/bunsik/M4.jpg",
+      "img": "img/menu/ph_final/M3.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "M4"
@@ -519,7 +519,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 1,
       "homePick": false,
       "active": true,
-      "img": "img/menu/bunsik/R1.jpg",
+      "img": "img/menu/ph_final/L1.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "R1"
@@ -542,7 +542,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 3,
       "homePick": false,
       "active": true,
-      "img": "img/menu/bunsik/R2.jpg",
+      "img": "img/menu/ph_final/R1.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "R2"
@@ -565,7 +565,7 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 2,
       "homePick": false,
       "active": true,
-      "img": "img/menu/bunsik/R3.jpg",
+      "img": "img/menu/ph_final/R2.jpg",
       "imgFit": "contain",
       "options": [],
       "codeRange": "R3"
@@ -588,8 +588,8 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": false,
       "active": false,
-      "img": "img/menu/extra/E1.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/L2.jpg",
+      "imgFit": "contain",
       "options": [],
       "codeRange": "E1"
     },
@@ -611,8 +611,8 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 0,
       "homePick": false,
       "active": false,
-      "img": "img/menu/extra/E2.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/L3.jpg",
+      "imgFit": "contain",
       "options": [],
       "codeRange": "E2"
     },
@@ -634,10 +634,11 @@ window.CHITOPIA_MENU_DATA = {
       "spice": 1,
       "homePick": false,
       "active": false,
-      "img": "img/menu/extra/E3.jpg",
-      "imgFit": "cover",
+      "img": "img/menu/ph_final/E_kimchi_rice.jpg",
+      "imgFit": "contain",
       "options": [],
       "codeRange": "E3"
     }
   ]
 };
+

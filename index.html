@@ -68,6 +68,9 @@
     --accent: #E8590C;
     --accent-dark: #D9480F;
     --accent-soft: #FFF4EC;
+    --chi-red: #D62828;
+    --chi-blue: #144A9B;
+    --chi-yellow: #F2B705;
     --dark: #1A1A1A;
     --dark-hover: #292929;
     --border: #F0ECE5;
@@ -789,6 +792,42 @@
   }
   .av-f input:focus, .av-f select:focus, .av-f textarea:focus { border-color: var(--brand); }
 
+  /* CHITOPIA 3-Color Identity (Red / Blue / Yellow) & Client Gallery Grids */
+  .av-num-badge { background: var(--chi-red) !important; color: #fff !important; font-weight: 700; }
+  .av-g3 > .av-num-card:nth-child(3n+2) .av-num-badge { background: var(--chi-blue) !important; color: #fff !important; }
+  .av-g3 > .av-num-card:nth-child(3n+3) .av-num-badge { background: var(--chi-yellow) !important; color: var(--ink) !important; }
+  .tri-bar { display: inline-flex; height: 5px; width: 72px; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .tri-bar i { flex: 1; display: block; }
+  .tri-bar i:nth-child(1) { background: var(--chi-red); }
+  .tri-bar i:nth-child(2) { background: var(--chi-blue); }
+  .tri-bar i:nth-child(3) { background: var(--chi-yellow); }
+  .tri-title-wrap { display: inline-flex; align-items: center; gap: 14px; }
+  .tri-vbar { display: inline-flex; width: 12px; height: 34px; border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+  .tri-vbar i { flex: 1; display: block; }
+  .tri-vbar i:nth-child(1) { background: var(--chi-red); }
+  .tri-vbar i:nth-child(2) { background: var(--chi-blue); }
+  .tri-vbar i:nth-child(3) { background: var(--chi-yellow); }
+  .brand-mini-grid { display: grid; gap: 8px; margin-top: 16px; }
+  .brand-mini-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .brand-mini-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .brand-mini-thumb { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; background: var(--cream-dark); cursor: pointer; position: relative; border: 1px solid var(--border); }
+  .brand-mini-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s var(--ease); }
+  .brand-mini-thumb:hover img { transform: scale(1.05); }
+  .brand-mini-cap { position: absolute; left: 6px; bottom: 6px; background: rgba(25,25,25,0.76); color: #fff; font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+  .tl-photos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .tl-photo { width: 142px; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; background: var(--cream-dark); border: 1px solid var(--border); cursor: pointer; }
+  .tl-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s var(--ease); }
+  .tl-photo:hover img { transform: scale(1.05); }
+  .menu-boards-wrap { background: var(--cream); border: 1px solid var(--border-mid); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 44px; }
+  .menu-boards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+  .menu-pop-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .board-thumb { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--white); cursor: pointer; aspect-ratio: 16/11; }
+  .pop-thumb { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--white); cursor: pointer; aspect-ratio: 3/4; }
+  .board-thumb img, .pop-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s var(--ease); }
+  .board-thumb:hover img, .pop-thumb:hover img { transform: scale(1.04); }
+  @media (max-width: 900px) { .menu-boards-grid { grid-template-columns: 1fr; } .menu-pop-grid { grid-template-columns: repeat(3, 1fr); } .brand-char-split { grid-template-columns: 1fr !important; } }
+  @media (max-width: 520px) { .menu-pop-grid { grid-template-columns: repeat(2, 1fr); } }
+
   /* Lightbox for Certs */
   .av-lightbox {
     position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.82);
@@ -1132,6 +1171,7 @@
   <section class="sec-pad bg-cream">
     <div class="c7 av-story-grid sr">
       <div>
+        <div class="tri-bar"><i></i><i></i><i></i></div>
         <span class="sec-label">BEYOND KOREAN FLAVOR · EST. 1999 LFL</span>
         <h2 class="sec-title">Brand Story</h2>
         <p class="av-story-ko">
@@ -1212,18 +1252,42 @@
     </div>
   </div>
 
-  <!-- 1. Heritage + Chairman's Message + 3-Photo Strip -->
+  <!-- 1. Top 3-Photo Strip (1,2,3) + Character (4) + Heritage + Chairman's Message -->
   <section class="sec-pad bg-white">
     <div class="c7">
-      <div style="max-width:780px;margin:0 auto;text-align:center">
-        <span class="sec-label sec-label--accent">CHICKEN + UTOPIA = CHITOPIA</span>
-        <h2 class="sec-title" style="margin-bottom:24px" data-ko="맛을 넘어, 새로운 K-푸드의 세계로">A World Beyond Flavor.</h2>
-        <p class="lead-copy" style="margin-bottom:16px" data-ko="치토피아(CHITOPIA)는 한국에서 다수의 외식 브랜드와 직영 소스·파우더·타코야키 공장을 운영해 온 모회사 (주)엘에프엘(LFL Co., Ltd., 1999년 설립)의 전문성과 탄탄한 사업 기반 위에서 탄생했습니다.">CHITOPIA was born on the proven foundation of LFL Co., Ltd. (established in Korea in 1999) — an integrated food R&amp;D, manufacturing, and franchise group operating multiple Korean culinary brands and HACCP-certified direct ingredient facilities.</p>
-        <p style="font-size:15px;color:var(--brand-light);line-height:1.8" data-ko="오븐구이·후라이드·숯불 3가지 조리 공법과 한국 직송 시그니처 소스, 자체 생산 오타코볼 타코야키까지 — 서울 을지로 한옥 본점에서 검증된 맛을 필리핀 일상으로 전합니다.">Combining three Korean chicken methods (Oven-Roast, Crispy Fried, Charcoal Grill), factory-direct signature sauces, and in-house Otakoball takoyaki — bringing Seoul’s celebrated taste to the Philippines.</p>
+      <!-- Requested Top 3 Photos: 1 (External), 2 (Internal), 3 (Award/Wall) -->
+      <div class="av-g3" style="margin-bottom:52px">
+        <div class="brand-mini-thumb" style="aspect-ratio:4/3;border-radius:var(--radius-lg)" onclick="openCert('img/brand/v2/brand_01_ext.jpg')">
+          <img src="img/brand/v2/brand_01_ext.jpg" alt="CHITOPIA Exterior" loading="lazy">
+          <span class="brand-mini-cap" data-ko="매장 외부">Exterior</span>
+        </div>
+        <div class="brand-mini-thumb" style="aspect-ratio:4/3;border-radius:var(--radius-lg)" onclick="openCert('img/brand/v2/brand_02_int.jpg')">
+          <img src="img/brand/v2/brand_02_int.jpg" alt="CHITOPIA Interior" loading="lazy">
+          <span class="brand-mini-cap" data-ko="매장 내부">Interior</span>
+        </div>
+        <div class="brand-mini-thumb" style="aspect-ratio:4/3;border-radius:var(--radius-lg)" onclick="openCert('img/brand/v2/brand_03_medal.jpg')">
+          <img src="img/brand/v2/brand_03_medal.jpg" alt="2025 Best of Gastronomie Gold Award" loading="lazy">
+          <span class="brand-mini-cap" data-ko="2025 국제 미식 금상">2025 Gold Award</span>
+        </div>
+      </div>
+
+      <!-- Character Photo (4) Left + A World Beyond Flavor Right -->
+      <div style="display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:40px;align-items:center;max-width:960px;margin:0 auto" class="brand-char-split">
+        <div class="brand-mini-thumb" style="aspect-ratio:3/4;border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow-md)" onclick="openCert('img/brand/v2/brand_04_char.jpg')">
+          <img src="img/brand/v2/brand_04_char.jpg" alt="CHITOPIA Official Character & 3-Color Identity" style="object-fit:contain;padding:8px" loading="lazy">
+        </div>
+        <div>
+          <div class="tri-bar"><i></i><i></i><i></i></div>
+          <span class="sec-label sec-label--accent">CHICKEN + UTOPIA = CHITOPIA</span>
+          <h2 class="sec-title" style="margin-bottom:20px" data-ko="맛을 초월한 세계.">A World Beyond Flavor.</h2>
+          <p class="lead-copy" style="margin-bottom:14px" data-ko="치토피아(CHITOPIA)는 1999년 한국에서 설립된 통합 식품 연구 개발, 제조 및 프랜차이즈 그룹인 (주)엘에프엘(LFL Co., Ltd.)의 검증된 기반 위에 탄생했습니다. LFL은 다수의 한국 음식 브랜드를 운영하고 있으며, HACCP 인증을 받은 원료 직송 생산 시설을 보유하고 있습니다.">CHITOPIA was born on the proven foundation of LFL Co., Ltd. (established in Korea in 1999) — an integrated food R&amp;D, manufacturing, and franchise group operating multiple Korean culinary brands and HACCP-certified direct ingredient facilities.</p>
+          <p style="font-size:15px;color:var(--brand-light);line-height:1.8" data-ko="오븐구이·후라이드·숯불 3가지 조리 공법과 한국 직송 시그니처 소스, 자체 생산 오타코볼 타코야키까지 — 서울 을지로 한옥 본점에서 검증된 맛을 필리핀 일상으로 전합니다.">Combining three Korean chicken methods (Oven-Roast, Crispy Fried, Charcoal Grill), factory-direct signature sauces, and in-house Otakoball takoyaki — bringing Seoul’s celebrated taste to the Philippines.</p>
+        </div>
       </div>
 
       <!-- Chairman's Official Message Card -->
-      <div style="max-width:880px;margin:44px auto 0;background:var(--cream);border:1px solid var(--border-mid);border-radius:var(--radius-lg);padding:38px 40px;position:relative">
+      <div style="max-width:960px;margin:48px auto 0;background:var(--cream);border:1px solid var(--border-mid);border-radius:var(--radius-lg);padding:38px 40px;position:relative">
+        <div class="tri-bar"><i></i><i></i><i></i></div>
         <span class="sec-label" style="margin-bottom:14px" data-ko="LFL 대표 인사말 · CHAIRMAN'S MESSAGE">CHAIRMAN'S MESSAGE</span>
         <p style="font-size:16.5px;line-height:1.85;color:var(--ink);margin-bottom:14px" data-ko="“우리의 경쟁력은 단순히 훌륭한 레시피에만 있지 않습니다. 풍부한 현장 운영 경험과 식품 제조 전문성, 그리고 품질과 일관된 맛을 향한 변함없는 신념에서 비롯됩니다.”">“Our strength comes from more than great recipes. It comes from hands-on experience, manufacturing expertise, and an unwavering commitment to quality and consistency.”</p>
         <p style="font-size:15px;line-height:1.8;color:var(--muted);margin-bottom:20px" data-ko="이러한 기반을 바탕으로 CHITOPIA를 필리핀에 선보입니다. 한국 음식의 생동감 넘치는 매력을 전하고, 기억에 남는 특별한 경험을 만들며, 맛을 통해 사람과 사람을 연결하고자 합니다. 우리의 약속은 분명합니다 — 신뢰할 수 있는 품질, 한국의 진정한 맛, 그리고 국경을 넘어 함께 나누는 행복입니다.">With this foundation, we proudly bring CHITOPIA to the Philippines — sharing the vibrant spirit of Korean food, creating memorable experiences, and bringing people together through flavor. Our promise is simple: <strong>Trusted Quality. Authentic Flavor. Happiness Beyond Borders.</strong></p>
@@ -1232,14 +1296,8 @@
             <strong style="font-family:var(--font-display);font-size:15px;color:var(--ink)">Geunchun Lee (Alex)</strong>
             <span style="font-size:13px;color:var(--brand-light);margin-left:8px" data-ko="(주)엘에프엘 회장 · Chairman, LFL Co., Ltd.">Chairman, LFL Co., Ltd.</span>
           </div>
-          <span style="font-family:var(--font-display);font-size:12.5px;font-weight:700;letter-spacing:0.1em;color:var(--accent)">BEYOND KOREAN FLAVOR</span>
+          <span style="font-family:var(--font-display);font-size:12.5px;font-weight:700;letter-spacing:0.1em;color:var(--chi-red)">BEYOND KOREAN FLAVOR</span>
         </div>
-      </div>
-
-      <div class="av-g3" style="margin-top:48px">
-        <div style="aspect-ratio:4/3;border-radius:var(--radius-lg);overflow:hidden;background:var(--cream-dark)"><img src="img/brand/euljiro_flagship.jpg" alt="CHITOPIA Seoul Euljiro Hanok Flagship" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
-        <div style="aspect-ratio:4/3;border-radius:var(--radius-lg);overflow:hidden;background:var(--cream-dark)"><img src="img/factory.jpg" alt="LFL Korea Automated Factory" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
-        <div style="aspect-ratio:4/3;border-radius:var(--radius-lg);overflow:hidden;background:var(--cream-dark)"><img src="img/brand/uniform_bi.jpg" alt="CHITOPIA Uniform & Saekdong Color Identity" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -1247,69 +1305,108 @@
   <!-- 2. LFL GROUP 3 SISTER BRANDS & HISTORY TIMELINE (#brand-history) -->
   <section class="sec-pad bg-cream" id="brand-history">
     <div class="c7">
-      <div style="text-align:center;max-width:740px;margin:0 auto 48px">
-        <span class="sec-label">LFL GROUP · SISTER BRANDS</span>
-        <h2 class="sec-title" style="margin-bottom:14px" data-ko="한국 본사 LFL과 3대 자매 브랜드">One Korean Group, Three Proven Brands</h2>
-        <p class="lead-copy" style="font-size:15.5px" data-ko="치토피아는 신생 브랜드가 아닙니다. 1999년 설립된 (주)엘에프엘(LFL)이 한국에서 검증한 자매 브랜드들의 레시피·제조·운영 역량을 한데 모아 탄생시킨 글로벌 플래그십 브랜드입니다.">CHITOPIA is not a newcomer. It unites 25+ years of recipes, direct manufacturing, and store operations across LFL Co., Ltd.’s three core Korean brands.</p>
+      <div style="text-align:center;max-width:780px;margin:0 auto 48px">
+        <div class="tri-title-wrap" style="justify-content:center;margin-bottom:14px">
+          <span class="tri-vbar"><i></i><i></i><i></i></span>
+          <span class="sec-label" style="margin:0;color:var(--ink);font-size:13px" data-ko="브랜드 히스토리 · LFL 그룹 자매 브랜드">BRAND HISTORY · LFL GROUP SISTER BRANDS</span>
+        </div>
+        <h2 class="sec-title" style="margin-bottom:14px" data-ko="한국 그룹, 검증된 <span style='font-size:1.3em;color:var(--chi-red)'>3</span>가지 브랜드">Korean Group, <span style="font-size:1.25em;color:var(--chi-red)">3</span> Proven Brands</h2>
+        <p class="lead-copy" style="font-size:15.5px" data-ko="치토피아는 신생 브랜드가 아닙니다. LFL Co., Ltd.의 <strong style='font-size:1.2em;color:var(--chi-blue)'>3</strong>가지 핵심 한국 브랜드에 걸쳐 25년 이상의 레시피, 직접 제조 및 프랜차이즈 운영 경험을 통합했습니다.">CHITOPIA is not a newcomer. It unites 25+ years of recipes, direct manufacturing, and franchise operations across LFL Co., Ltd.’s <strong style="font-size:1.2em;color:var(--chi-blue)">3</strong> core Korean brands.</p>
       </div>
 
-      <!-- 3 Sister Brands Grid -->
+      <!-- 3 Sister Brands Grid (01 Red, 02 Blue, 03 Yellow + Bottom Photo Strips 5~11) -->
       <div class="av-g3" style="margin-bottom:72px">
-        <div class="av-num-card" style="background:var(--white)">
+        <div class="av-num-card" style="background:var(--white);border-top:4px solid var(--chi-red)">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-            <div class="av-num-badge" style="margin:0">01</div>
+            <div class="av-num-badge" style="margin:0;background:var(--chi-red);color:#fff">01</div>
             <span class="tbd-pill" data-ko="한국 운영 중">Active in Korea</span>
           </div>
           <h3 data-ko="빠사시 (BBASASI)">BBASASI</h3>
-          <div style="font-size:12.5px;font-weight:700;color:var(--brand-light);margin-bottom:10px">K-Tteokbokki &amp; Dakgangjeong</div>
-          <p data-ko="한국 공정거래위원회 가맹점 평균매출 1위 기록 및 이마트 단독 입점을 달성하며 누적 300개 이상의 가맹점을 출점한 LFL의 대표 K-분식·닭강정 자매 브랜드입니다. (과거 중국 200+ 매장 진출 경험 보유, 현재 한국 집중 운영)">LFL’s signature K-bunsik &amp; dakgangjeong sister brand with 300+ cumulative Korean stores launched, exclusive E-Mart entry, and #1 KFTC average franchise sales record — forming the foundation of CHITOPIA’s bunsik &amp; glaze recipes.</p>
+          <div style="font-size:12.5px;font-weight:700;color:var(--chi-red);margin-bottom:10px">K-Tteokbokki &amp; Dakgangjeong</div>
+          <p data-ko="한국 공정거래위원회 가맹점 평균매출 1위 기록 및 이마트 단독 입점을 달성하며 누적 300개 이상의 가맹점을 출점한 LFL의 대표 K-분식·닭강정 자매 브랜드입니다.">LFL’s signature K-bunsik &amp; dakgangjeong sister brand with 300+ cumulative Korean stores launched, exclusive E-Mart entry, and #1 KFTC average franchise sales record.</p>
+          <div class="brand-mini-grid cols-2">
+            <div class="brand-mini-thumb" onclick="openCert('img/brand/v2/sis_05_bbasasi_ext.jpg')"><img src="img/brand/v2/sis_05_bbasasi_ext.jpg" alt="BBASASI Exterior" loading="lazy"><span class="brand-mini-cap" data-ko="외부">Ext</span></div>
+            <div class="brand-mini-thumb" onclick="openCert('img/brand/v2/sis_06_bbasasi_int.jpg')"><img src="img/brand/v2/sis_06_bbasasi_int.jpg" alt="BBASASI Interior" loading="lazy"><span class="brand-mini-cap" data-ko="내부">Int</span></div>
+          </div>
         </div>
-        <div class="av-num-card" style="background:var(--white)">
+        <div class="av-num-card" style="background:var(--white);border-top:4px solid var(--chi-blue)">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-            <div class="av-num-badge" style="margin:0">02</div>
+            <div class="av-num-badge" style="margin:0;background:var(--chi-blue);color:#fff">02</div>
             <span class="tbd-pill" data-ko="한국 운영 중">Active in Korea</span>
           </div>
           <h3 data-ko="타코잉닭 (TAKOINGDAK)">TAKOINGDAK</h3>
-          <div style="font-size:12.5px;font-weight:700;color:var(--brand-light);margin-bottom:10px">Otakoball Takoyaki &amp; Chicken</div>
-          <p data-ko="국내 직영 자동화 타코야키('오타코볼') 생산라인과 3분 간편조리, 3-Way(홀·포장·배달) 시스템을 구축한 자매 브랜드로 치토피아의 타코야키 직영 공급 및 주방 효율화 기술의 원천입니다.">Powered by LFL’s in-house automated Otakoball takoyaki production line and 3-minute simple kitchen — supplying CHITOPIA’s signature takoyaki and 3-Way (Dine-in, Takeaway, Delivery) operational model.</p>
+          <div style="font-size:12.5px;font-weight:700;color:var(--chi-blue);margin-bottom:10px">Otakoball Takoyaki &amp; Chicken</div>
+          <p data-ko="국내 직영 자동화 타코야키('오타코볼') 생산라인과 3분 간편조리, 3-Way(홀·포장·배달) 시스템을 구축한 자매 브랜드로 치토피아의 타코야키 직영 공급 및 주방 효율화 기술의 원천입니다.">Powered by LFL’s in-house automated Otakoball takoyaki production line and 3-minute simple kitchen — supplying CHITOPIA’s signature takoyaki and 3-Way (Dine-in, Takeaway, Delivery) model.</p>
+          <div class="brand-mini-grid cols-2">
+            <div class="brand-mini-thumb" onclick="openCert('img/brand/v2/sis_07_tako_logo.jpg')"><img src="img/brand/v2/sis_07_tako_logo.jpg" alt="TAKOINGDAK Brand" loading="lazy"><span class="brand-mini-cap" data-ko="브랜드">Brand</span></div>
+            <div class="brand-mini-thumb" onclick="openCert('img/brand/v2/sis_08_tako_int.jpg')"><img src="img/brand/v2/sis_08_tako_int.jpg" alt="TAKOINGDAK Interior" loading="lazy"><span class="brand-mini-cap" data-ko="내부">Int</span></div>
+          </div>
         </div>
-        <div class="av-num-card" style="background:var(--white);border-color:rgba(232,89,12,0.35)">
+        <div class="av-num-card" style="background:var(--white);border-top:4px solid var(--chi-yellow)">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-            <div class="av-num-badge" style="margin:0;background:var(--accent);color:#fff">03</div>
-            <span class="tbd-pill" style="background:var(--accent-soft);color:var(--accent);border-color:rgba(232,89,12,0.25)" data-ko="글로벌 플래그십">Global Flagship</span>
+            <div class="av-num-badge" style="margin:0;background:var(--chi-yellow);color:var(--ink)">03</div>
+            <span class="tbd-pill" style="background:var(--accent-soft);color:var(--chi-red);border-color:rgba(214,40,40,0.25)" data-ko="글로벌 플래그십">Global Flagship</span>
           </div>
           <h3 data-ko="치토피아 (CHITOPIA)">CHITOPIA</h3>
           <div style="font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:10px">Korean Chicken &amp; K-Food Global</div>
-          <p data-ko="LFL의 3가지 치킨 공법(오븐·후라이드·숯불)과 자매 브랜드의 검증된 베스트 메뉴를 집대성한 글로벌 브랜드. 2025 프랑스 Best of Gastronomie 금상 수상 및 필리핀 IPO 상표등록 완료.">LFL’s global flagship uniting Korean chicken, Otakoball takoyaki, and K-bunsik. Winner of the 2025 Best of Gastronomie Gold Award (France) and officially registered with IPO Philippines.</p>
+          <p data-ko="LFL의 글로벌 플래그십 레스토랑으로 한국식 치킨, 오타코볼 타코야키, K-분식을 한데 모았습니다. 2025년 프랑스 베스트 오브 가스트로노미 금상을 수상했으며, 필리핀 특허청에 공식 등록되었습니다.">LFL’s global flagship uniting Korean chicken, Otakoball takoyaki, and K-bunsik. Winner of the 2025 Best of Gastronomie Gold Award (France) and officially registered with IPO Philippines.</p>
+          <div class="brand-mini-grid cols-3">
+            <div class="brand-mini-thumb" onclick="openCert('img/brand/v2/sis_09_bgc_ext.jpg')"><img src="img/brand/v2/sis_09_bgc_ext.jpg" alt="CHITOPIA BGC Exterior" loading="lazy"><span class="brand-mini-cap" data-ko="외부">Ext</span></div>
+            <div class="brand-mini-thumb" onclick="openCert('img/brand/v2/sis_10_bgc_int1.jpg')"><img src="img/brand/v2/sis_10_bgc_int1.jpg" alt="CHITOPIA BGC Interior 1" loading="lazy"><span class="brand-mini-cap" data-ko="내부">Int 1</span></div>
+            <div class="brand-mini-thumb" onclick="openCert('img/brand/v2/sis_11_bgc_int2.jpg')"><img src="img/brand/v2/sis_11_bgc_int2.jpg" alt="CHITOPIA BGC Interior 2" loading="lazy"><span class="brand-mini-cap" data-ko="내부 2">Int 2</span></div>
+          </div>
         </div>
       </div>
 
-      <!-- Brand History Timeline (Korea · China · Philippines) -->
-      <div style="max-width:880px;margin:0 auto">
+      <!-- Brand History Timeline (Korea · China · Philippines + Photos 49, 40-1~5, 41~43, 50~51) -->
+      <div style="max-width:920px;margin:0 auto">
         <div style="text-align:center;margin-bottom:44px">
-          <span class="sec-label sec-label--accent">BRAND HISTORY</span>
-          <h2 class="sec-title" data-ko="한국 · 중국 · 필리핀으로 이어진 발자취">Our Journey: Korea, China &amp; the Philippines</h2>
+          <div class="tri-title-wrap" style="justify-content:center;margin-bottom:12px">
+            <span class="tri-vbar"><i></i><i></i><i></i></span>
+            <span class="sec-label sec-label--accent" style="margin:0">BRAND HISTORY</span>
+          </div>
+          <h2 class="sec-title" data-ko="우리의 여정: 한국, 중국 그리고 필리핀">Our Journey: Korea, China &amp; the Philippines</h2>
         </div>
         <div class="av-timeline">
           <div class="av-tl-step">
-            <div class="av-tl-num">1999</div>
-            <h3 style="font-size:18px;margin-bottom:5px" data-ko="(주)엘에프엘 (LFL Co., Ltd.) 한국 설립">LFL Co., Ltd. Founded in Korea (Aug 28, 1999)</h3>
-            <p style="font-size:14.5px;color:var(--muted)" data-ko="외식 R&amp;D, 자체 소스·파우더 개발 및 주요 외식 브랜드 컨설팅 전문 기업으로 출발하여 원다이렉트 시스템(R&amp;D → Factory → Service)의 토대를 구축했습니다.">Founded as a Korean culinary R&amp;D, proprietary sauce/powder manufacturing, and F&amp;B franchise consulting group — establishing LFL’s One-Direct System (R&amp;D → Factory → Service).</p>
+            <div class="av-tl-num" style="background:var(--chi-red)">1999</div>
+            <h3 style="font-size:18px;margin-bottom:5px" data-ko="(주)엘에프엘 (LFL Co., Ltd.) 1999년 8월 28일 한국 설립">LFL Co., Ltd. Founded in Korea (Aug 28, 1999)</h3>
+            <p style="font-size:14.5px;color:var(--muted)" data-ko="한국 요리 연구 개발, 자체 소스/분말 제조 및 외식 프랜차이즈 컨설팅 그룹으로 설립되어 LFL의 수직계열화 시스템(연구 개발 → 공장생산 → 프랜차이즈)을 구축했습니다.">Founded as a Korean culinary R&amp;D, proprietary sauce/powder manufacturing, and F&amp;B franchise consulting group — establishing LFL’s Vertical Integration System (R&amp;D → Factory Production → Franchise).</p>
+            <div class="tl-photos">
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_49_hq.jpg')"><img src="img/brand/v2/hist_49_hq.jpg" alt="LFL Korea HQ Building" loading="lazy"></div>
+            </div>
           </div>
           <div class="av-tl-step">
-            <div class="av-tl-num">2009</div>
-            <h3 style="font-size:18px;margin-bottom:5px" data-ko="한국 전국 확장 · 자매 브랜드 '빠사시(BBASASI)' 성공">Nationwide Korea Expansion · BBASASI (2009–2016)</h3>
-            <p style="font-size:14.5px;color:var(--muted)" data-ko="이마트(E-Mart) 단독 입점 및 한국 공정거래위원회 가맹점 평균매출 1위 기록과 함께 국내 누적 300개 이상 가맹점을 출점하며 K-분식·닭강정 운영 시스템을 검증했습니다. (현재 한국 매장 운영 중)">Achieved exclusive E-Mart entry, #1 Korea Fair Trade Commission average franchise sales, and 300+ cumulative Korean store launches — currently continuing active operations in Korea.</p>
+            <div class="av-tl-num" style="background:var(--chi-blue)">2009</div>
+            <h3 style="font-size:18px;margin-bottom:5px" data-ko="한국의 전국적인 확장 · BBASASI (2009–2026)">Nationwide Expansion in Korea · BBASASI (2009–2026)</h3>
+            <p style="font-size:14.5px;color:var(--muted)" data-ko="이마트 독점 입점, 한국 공정거래위원회 기준 가맹점 평균 매출 1위, 한국 내 누적 300개 이상 매장 오픈 달성 — 현재 한국에서 사업 운영 중.">Achieved exclusive E-Mart entry, #1 Korea Fair Trade Commission average franchise sales, and 300+ cumulative Korean store launches — continuing operations in Korea.</p>
+            <div class="tl-photos">
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_40_1.jpg')"><img src="img/brand/v2/hist_40_1.jpg" alt="Sister Brands Collage" loading="lazy"></div>
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_40_2.jpg')"><img src="img/brand/v2/hist_40_2.jpg" alt="E-Mart Flagship Entry" loading="lazy"></div>
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_40_3.jpg')"><img src="img/brand/v2/hist_40_3.jpg" alt="BBASASI Brand" style="object-fit:contain;background:#fff;padding:6px" loading="lazy"></div>
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_40_4.jpg')"><img src="img/brand/v2/hist_40_4.jpg" alt="TAKOINGDAK Brand" loading="lazy"></div>
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_40_5.jpg')"><img src="img/brand/v2/hist_40_5.jpg" alt="CHITOPIA 3D Character Sign" loading="lazy"></div>
+            </div>
           </div>
           <div class="av-tl-step">
-            <div class="av-tl-num">2015</div>
-            <h3 style="font-size:18px;margin-bottom:5px" data-ko="중국 시장 진출 마일스톤 · 상하이 1호점 및 200+ 매장 전개 (철수 완료)">Global Milestone · China Expansion (Past Operations — Concluded)</h3>
-            <p style="font-size:14.5px;color:var(--muted)" data-ko="상하이 1호점(홍취안루점)을 시작으로 현지 파트너십을 통해 중국 전역 200여 개 매장을 전개하며 대규모 해외 현지화 및 물류 노하우를 축적했습니다. 현재 중국 매장은 모두 정리(Exit) 완료하고 한국 본사 사업과 필리핀·동남아 시장에 역량을 집중하고 있습니다.">Expanded into China starting with Shanghai’s 1st branch (Hongquan Rd.) and grew across 200+ locations with local partners, gaining deep overseas localization experience. All China stores have since been concluded as LFL focuses exclusively on active Korean operations and Southeast Asia / Philippines growth.</p>
+            <div class="av-tl-num" style="background:var(--chi-yellow);color:var(--ink)">2015</div>
+            <h3 style="font-size:18px;margin-bottom:5px" data-ko="글로벌 이정표 · 중국 시장 확장">Global Milestone · China Market Expansion</h3>
+            <p style="font-size:14.5px;color:var(--muted)" data-ko="상하이 홍취안로에 첫 번째 매장을 오픈하며 중국 시장으로 진출했고, 현지 파트너와 협력하여 367개의 매장을 운영하며 해외 현지화 경험을 쌓았습니다. 현재는 한국 사업과 동남아시아/필리핀 시장 성장에 집중하고 있으며, 중국 사업은 협력사에 매각하였습니다.">Expanded into China starting with Shanghai’s 1st branch (Hongquan Rd.) and operated 367 stores with local partners, gaining deep overseas localization experience. LFL subsequently divested its China operations to its local partner to focus on Korea and Southeast Asia / Philippines growth.</p>
+            <div class="tl-photos">
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_41_cn_sign.jpg')"><img src="img/brand/v2/hist_41_cn_sign.jpg" alt="China Partner Signing" loading="lazy"></div>
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_42_cn_ext.jpg')"><img src="img/brand/v2/hist_42_cn_ext.jpg" alt="China Flagship Exterior" loading="lazy"></div>
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_43_cn_int.jpg')"><img src="img/brand/v2/hist_43_cn_int.jpg" alt="China Branch Interior" loading="lazy"></div>
+            </div>
           </div>
           <div class="av-tl-step">
-            <div class="av-tl-num">2020</div>
-            <h3 style="font-size:18px;margin-bottom:5px" data-ko="'타코잉닭' &amp; 직영 자동화 타코야키 공장 구축">Automated Takoyaki Production &amp; TAKOINGDAK (2020–Present)</h3>
-            <p style="font-size:14.5px;color:var(--muted)" data-ko="국내 직영 자동화 타코야키('오타코볼') 생산라인을 가동하고 3분 간편조리 기반 3-Way(홀·포장·배달) 모델을 완성해 현재 한국에서 안정적으로 운영 중입니다.">Launched LFL’s in-house automated Otakoball takoyaki manufacturing line and 3-minute 3-Way (Dine-in, Takeaway, Delivery) kitchen model — actively operating in Korea today.</p>
+            <div class="av-tl-num" style="background:var(--chi-red)">2020</div>
+            <h3 style="font-size:18px;margin-bottom:5px" data-ko="타코야끼 자동화 생산 및 타코잉닭 (2020~현재)">Automated Takoyaki Production &amp; TAKOINGDAK (2020–Present)</h3>
+            <p style="font-size:14.5px;color:var(--muted)" data-ko="LFL은 자체 개발한 자동화 오타코볼 타코야키 제조 라인과 3분 만에 3가지 방식(매장 식사, 포장, 배달)을 제공하는 주방 모델을 한국에서 활발히 운영하고 있습니다.">Launched LFL’s in-house automated Otakoball takoyaki manufacturing line and 3-minute 3-Way (Dine-in, Takeaway, Delivery) kitchen model — actively operating in Korea today.</p>
+            <div class="tl-photos">
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_50_otako_box.jpg')"><img src="img/brand/v2/hist_50_otako_box.jpg" alt="LFL Otakoball HACCP Production Box" loading="lazy"></div>
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_51_factory.jpg')"><img src="img/brand/v2/hist_51_factory.jpg" alt="LFL Automated Sauce & Powder Facility" loading="lazy"></div>
+              <div class="tl-photo" onclick="openCert('img/brand/v2/hist_12_chicken_plant.jpg')"><img src="img/brand/v2/hist_12_chicken_plant.jpg" alt="HACCP Chicken Processing Plant" loading="lazy"></div>
+            </div>
           </div>
           <div class="av-tl-step">
             <div class="av-tl-num">2025</div>
@@ -1635,9 +1732,10 @@
   <div class="av-sub-cream-hero">
     <div class="c7 av-g2" style="align-items:center">
       <div>
+        <div class="tri-bar"><i></i><i></i><i></i></div>
         <span class="sec-label sec-label--accent">FRANCHISE PARTNERSHIP</span>
-        <h1 class="sub-h1" style="margin-bottom:16px" data-ko="검증된 한국 치킨 브랜드와&#10;함께 성장하세요">Grow with a Proven&#10;Korean Chicken Brand</h1>
-        <p class="lead-copy" style="margin-bottom:28px" data-ko="한국 본사 직영 소스 공급, 3단계 표준 조리, 체계적인 오픈 교육으로 필리핀 K-Food 창업의 성공을 함께합니다.">Factory-direct Korean sauces, simple 3-step kitchen operations, and end-to-end opening support across the Philippines.</p>
+        <h1 class="sub-h1" style="margin-bottom:16px" data-ko="검증된 한국 치킨 · 떡볶이 · 타코야끼&#10;브랜드와 함께 성장하세요">Grow with a Proven Korean&#10;Chicken, Tteokbokki &amp; Takoyaki Brand</h1>
+        <p class="lead-copy" style="margin-bottom:28px" data-ko="필리핀 공장에서 직접 공급하는 한국산 소스, 간편한 원팩소스 조리 시스템, 그리고 필리핀 전역에 걸친 완벽한 개점 지원 서비스를 제공합니다.">Korean sauces supplied directly from our Philippines factory, a simple one-pack sauce cooking system, and end-to-end opening support across the Philippines.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
           <a href="#franchise/inquiry" class="btn-accent" data-ko="가맹 문의하기">Apply for Franchise</a>
           <a href="#franchise/process" class="btn-outline" data-ko="진행 절차 보기">View Process</a>
@@ -1668,12 +1766,12 @@
         <h2 class="sec-title" data-ko="치토피아 가맹의 6가지 경쟁력">Why Partner with Us</h2>
       </div>
       <div class="av-g3">
-        <div class="av-num-card"><div class="av-num-badge">01</div><h3 data-ko="본사 직영 제조 · 원다이렉트">One-Direct Factory Supply</h3><p data-ko="1999년 설립된 한국 LFL HACCP 직영 공장에서 특제 소스와 오타코볼 타코야키를 직접 공급합니다.">Direct supply of signature sauces, powders, and automated Otakoball takoyaki from LFL Korea’s HACCP facility.</p></div>
-        <div class="av-num-card"><div class="av-num-badge">02</div><h3 data-ko="초보자도 가능한 3분 간편조리">Simple Standardized Kitchen</h3><p data-ko="표준화된 레시피와 효율적 주방 동선으로 외식업 경험이 없어도 안정적으로 매장을 운영할 수 있습니다.">Standardized recipes and streamlined kitchen workflow keep training fast and quality consistent.</p></div>
-        <div class="av-num-card"><div class="av-num-badge">03</div><h3 data-ko="3-Way 매출 극대화 구조">3-Way Sales System</h3><p data-ko="홀 다이닝 + 테이크아웃 + 배달(Grab/Foodpanda) 3개 채널을 동시에 공략해 안정적인 매출을 창출합니다.">Maximizes revenue across Dine-in, Takeaway, and Delivery (Grab / Foodpanda) for every daypart.</p></div>
-        <div class="av-num-card"><div class="av-num-badge">04</div><h3 data-ko="푸드코트 → CHITOPIA PLUS+ 확장">Food Court &amp; PLUS+ Formats</h3><p data-ko="쇼핑몰 푸드코트 익스프레스부터 숯불닭갈비·한식 정식·우유 눈꽃빙수까지 제공하는 대형 CHITOPIA PLUS+ 모델까지 선택 가능합니다.">Choose between compact Mall Food-Court Express or full-dining CHITOPIA PLUS+ formats with expanded K-food &amp; bingsu.</p></div>
-        <div class="av-num-card"><div class="av-num-badge">05</div><h3 data-ko="필리핀 현지 제조 &amp; OEM/ODM 비전">PH Local Factory &amp; OEM/ODM</h3><p data-ko="향후 필리핀 현지 소스·파우더 생산시설 설립을 통해 가맹점 원가를 더욱 낮추고 외부 브랜드 OEM/ODM 공급망으로 확장합니다.">Planned Philippine sauce &amp; powder production facility to lower franchisee ingredient costs and enable B2B OEM/ODM partnerships.</p></div>
-        <div class="av-num-card"><div class="av-num-badge">06</div><h3 data-ko="검증된 본사 · 국제 수상 공신력">Proven Track Record &amp; Awards</h3><p data-ko="한국 자매 브랜드(빠사시·타코잉닭) 누적 300+ 출점 경험, 2025 프랑스 Best of Gastronomie 금상, 필리핀 IPO 상표등록으로 신뢰를 보장합니다.">Backed by LFL Korea’s 300+ cumulative sister-brand store heritage, 2025 Best of Gastronomie Gold Award, and registered PH trademark.</p></div>
+        <div class="av-num-card"><div class="av-num-badge">01</div><h3 data-ko="본사 직영 제조 · 원다이렉트">One-Direct Factory Supply</h3><p data-ko="LFL 코리아의 HACCP 인증 시설에서 생산된 특제 소스, 원료 및 오타코볼 자동 타코야키를 직접 공급합니다.">Direct supply of signature sauces, core ingredients, and automated Otakoball takoyaki from LFL Korea’s HACCP facility.</p></div>
+        <div class="av-num-card"><div class="av-num-badge">02</div><h3 data-ko="심플 표준화 주방">Simple Standardized Kitchen</h3><p data-ko="표준화된 레시피와 원팩소스 조리 흐름 덕분에 교육 속도는 빠르고 품질은 일관되게 유지됩니다.">Standardized one-pack sauce recipes and streamlined kitchen workflow keep training fast and quality consistent.</p></div>
+        <div class="av-num-card"><div class="av-num-badge">03</div><h3 data-ko="3-Way 매출 극대화 구조">3-Way Sales System</h3><p data-ko="매장 식사, 포장 및 배달(Grab/Foodpanda)을 포함한 모든 시간대의 매출을 극대화합니다.">Maximizes revenue across Dine-in, Takeaway, and Delivery (Grab / Foodpanda) for every daypart.</p></div>
+        <div class="av-num-card"><div class="av-num-badge">04</div><h3 data-ko="푸드코트 및 Chitopia+ 형식">Food Court &amp; Chitopia+ Formats</h3><p data-ko="간편한 몰 푸드코트 익스프레스 또는 더욱 다양한 한국 음식과 빙수를 제공하는 정식 다이닝 공간인 Chitopia+ 중에서 선택하세요.">Choose between compact Mall Food-Court Express or full-dining Chitopia+ formats with expanded K-food &amp; snow bingsu.</p></div>
+        <div class="av-num-card"><div class="av-num-badge">05</div><h3 data-ko="필리핀 현지 공장 및 OEM/ODM">PH Local Factory &amp; OEM/ODM</h3><p data-ko="필리핀에 소스 및 분말 생산 시설을 설립하여 가맹점의 원재료 비용을 절감하고 B2B OEM/ODM 파트너십을 가능하게 할 계획입니다.">Planned Philippine sauce &amp; powder production facility to lower franchisee ingredient costs and enable B2B OEM/ODM partnerships.</p></div>
+        <div class="av-num-card"><div class="av-num-badge">06</div><h3 data-ko="검증된 실적 및 수상 경력">Proven Track Record &amp; Awards</h3><p data-ko="LFL 코리아의 300개 이상의 누적 자매 브랜드 매장 운영 경험, 2025년 베스트 오브 가스트로노미 금상 수상, 그리고 필리핀 등록 상표를 바탕으로 탄생했습니다.">Backed by LFL Korea’s 300+ cumulative sister-brand store heritage, 2025 Best of Gastronomie Gold Award, and registered PH trademark.</p></div>
       </div>
     </div>
   </section>
@@ -1697,6 +1795,27 @@
         <div style="background:var(--white);padding:16px 20px;border-radius:var(--radius-md);border:1px solid var(--border);display:flex;gap:12px;align-items:center"><svg class="ic ic-sm" style="color:var(--accent)"><use href="#ic-check"/></svg><span data-ko="그랜드 오픈 프로모션 및 디지털·SNS 마케팅 지원">Grand opening campaign &amp; social media marketing</span></div>
         <div style="background:var(--white);padding:16px 20px;border-radius:var(--radius-md);border:1px solid var(--border);display:flex;gap:12px;align-items:center"><svg class="ic ic-sm" style="color:var(--accent)"><use href="#ic-check"/></svg><span data-ko="오픈 후 정기 슈퍼바이징 및 품질(QSC) 관리">Ongoing post-opening QSC store supervision</span></div>
         <div style="background:var(--white);padding:16px 20px;border-radius:var(--radius-md);border:1px solid var(--border);display:flex;gap:12px;align-items:center"><svg class="ic ic-sm" style="color:var(--accent)"><use href="#ic-check"/></svg><span data-ko="시즌 신메뉴 R&amp;D 및 메뉴판·배너 디자인 지원">Seasonal R&amp;D &amp; promotional menu design updates</span></div>
+      </div>
+    </div>
+    <!-- HQ Logistics, Training, Tasting & Uniform Visual Strip (35, 36, 37, 20-1) -->
+    <div class="c7" style="margin-top:36px">
+      <div class="av-g4">
+        <div class="av-card" onclick="openCert('img/brand/v2/support_35_coldchain.jpg')">
+          <div class="av-card-img" style="aspect-ratio:4/3"><img src="img/brand/v2/support_35_coldchain.jpg" alt="Cold-Chain Logistics Fleet" loading="lazy"></div>
+          <div class="av-card-name" style="font-size:14.5px" data-ko="콜드체인 물류 시스템">Cold-Chain Logistics</div>
+        </div>
+        <div class="av-card" onclick="openCert('img/brand/v2/support_36_training.jpg')">
+          <div class="av-card-img" style="aspect-ratio:4/3"><img src="img/brand/v2/support_36_training.jpg" alt="Franchisee Hands-on Training" loading="lazy"></div>
+          <div class="av-card-name" style="font-size:14.5px" data-ko="본사 점주 실습 교육">Hands-On Store Training</div>
+        </div>
+        <div class="av-card" onclick="openCert('img/brand/v2/support_37_tasting.jpg')">
+          <div class="av-card-img" style="aspect-ratio:4/3"><img src="img/brand/v2/support_37_tasting.jpg" alt="Grand Opening Free Tasting Event" loading="lazy"></div>
+          <div class="av-card-name" style="font-size:14.5px" data-ko="오픈 무료 시식 프로모션">Opening Tasting Promo</div>
+        </div>
+        <div class="av-card" onclick="openCert('img/brand/v2/uniform_20_1.jpg')">
+          <div class="av-card-img" style="aspect-ratio:4/3"><img src="img/brand/v2/uniform_20_1.jpg" alt="CHITOPIA 3-Color Crew Uniform" loading="lazy"></div>
+          <div class="av-card-name" style="font-size:14.5px" data-ko="치토피아 3색 공식 유니폼">Official 3-Color Uniform</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1850,14 +1969,14 @@ const DEFAULT_STORES = [
     name_en: 'Market! Market! 4F Food Court',
     name_ko: '마켓! 마켓! 4층 푸드코트점',
     tag: 'Express K-Food',
-    status: 'Opening Soon',
+    status: 'Open Now (영업중)',
     address: '4th Level Food Court, Market! Market!, BGC, Taguig City',
-    phone: '준비중 (Coming Soon)',
-    hours: 'Mon–Sun 10:00 AM – 9:00 PM',
+    phone: '0917 501 0023',
+    hours: 'Mon–Sun 10:00 AM – 10:00 PM',
     mapType: 'google',
     mapQuery: 'Market! Market!, Bonifacio Global City, Taguig, Metro Manila, Philippines',
     mapImage: '',
-    photo: 'img/brand/bgc_booth_1.jpg'
+    photo: 'img/brand/v2/sis_09_bgc_ext.jpg'
   },
   {
     id: 'store-2',
@@ -1872,7 +1991,7 @@ const DEFAULT_STORES = [
     mapType: 'google',
     mapQuery: 'Fiesta Market, Market! Market!, Bonifacio Global City, Taguig, Philippines',
     mapImage: '',
-    photo: 'img/brand/bgc_booth_2.jpg'
+    photo: 'img/brand/v2/news_29_1f_ext.jpg'
   }
 ];
 
@@ -1880,16 +1999,21 @@ const NEWS_DATA = [
   {
     id: 'bgc-launch',
     type: 'notice',
-    date: '2026.12',
+    date: '2026.01',
     badgeEn: 'NOTICE',
     badgeKo: '공지',
-    titleEn: 'CHITOPIA Flagship Opening at BGC Market! Market! (4F & G/F)',
-    titleKo: '치토피아 필리핀 BGC 마켓! 마켓! 4F · G/F 2개 매장 오픈 준비 안내',
-    descEn: 'Two distinct formats — Express Food Court (4F) and Casual Dining Roadshop (G/F) — are currently in final fit-out.',
-    descKo: '쇼핑객을 위한 4층 익스프레스 푸드코트점과 저녁 치맥·다이닝을 위한 1층 로드샵 2개 매장이 오픈을 준비 중입니다.',
-    bodyEn: 'We are thrilled to introduce CHITOPIA to the Philippines with two flagship formats inside and outside Market! Market!, Bonifacio Global City, Taguig. Exact grand opening dates and launch perks will be announced here shortly. (일부 일정 준비중)',
-    bodyKo: '필리핀 BGC 마켓! 마켓! 몰 내부 4층 푸드코트점과 몰 외부 1층 로드샵 2개 매장이 동시에 오픈을 준비하고 있습니다. 정확한 그랜드 오픈 일자 및 오픈 프로모션은 확정 즉시 공지해 드리겠습니다.',
-    img: 'img/brand/bgc_booth_1.jpg'
+    titleEn: 'CHITOPIA Flagship Opens at BGC Market! Market! (4F Open · 1F Coming Soon)',
+    titleKo: '치토피아 플래그십 스토어 BGC 마켓!마켓! 4층 오픈! (1층 예정)',
+    descEn: 'Our 4F Food Court Express branch is now open daily 10 AM – 10 PM, with our G/F flagship store following soon.',
+    descKo: 'BGC 마켓!마켓! 4층 푸드코트점이 매일 오전 10시~오후 10시 영업 중이며, 1층 로드샵 매장도 곧 선보입니다.',
+    bodyEn: 'CHITOPIA has officially opened at Market! Market! 4F Food Court, Bonifacio Global City, Taguig (Tel: 0917 501 0023 · Open daily 10:00 AM – 10:00 PM). Below you can preview our live 4F branch alongside our upcoming 1F flagship exterior & interior concepts.',
+    bodyKo: '필리핀 BGC 마켓!마켓! 4층 푸드코트점이 정식 오픈하여 영업 중입니다. (전화: 0917 501 0023 · 매일 오전 10시~오후 10시) 아래에서 현재 영업 중인 4층 매장 실사와 곧 오픈할 1층 매장의 외부·내부 시안을 함께 확인하세요.',
+    img: 'img/brand/v2/sis_09_bgc_ext.jpg',
+    gallery: [
+      { src: 'img/brand/v2/sis_09_bgc_ext.jpg', capEn: '4F Food Court · Live Exterior (Open Now)', capKo: '4층 푸드코트 · 영업중 외부 실사' },
+      { src: 'img/brand/v2/news_29_1f_ext.jpg', capEn: '1F Flagship · Exterior Concept', capKo: '1층 매장 · 외부 시안' },
+      { src: 'img/brand/v2/news_30_1f_int.jpg', capEn: '1F Flagship · Interior Concept', capKo: '1층 매장 · 내부 시안' }
+    ]
   },
   {
     id: 'gastronomie-2025',
@@ -1898,12 +2022,16 @@ const NEWS_DATA = [
     badgeEn: 'AWARD',
     badgeKo: '수상',
     titleEn: 'CHITOPIA Wins 2025 Best of Gastronomie Gold Award (France)',
-    titleKo: '치토피아, 2025 프랑스 Best of Gastronomie 골드 어워드 수상',
+    titleKo: '치토피아, 2025년 프랑스 최고의 미식상 금상 수상',
     descEn: 'Recognized with the Maison de Qualité 2025 Gold Medal from the prestigious international gastronomic organization founded in France.',
-    descKo: '1984년 프랑스에서 설립된 국제 미식 평가기구 Best of Gastronomie로부터 2025 골드 메달과 현판을 수상했습니다.',
+    descKo: '1984년 프랑스에서 설립된 국제 미식 평가기구 Best of Gastronomie로부터 2025 골드 메달과 공식 현판을 수상했습니다.',
     bodyEn: 'CHITOPIA was honored with the 2025 Best of Gastronomie Gold Award (Maison de Qualité), recognizing our authentic Korean chicken craft, proprietary sauces, and quality standards validated at our Seoul Euljiro flagship.',
     bodyKo: '치토피아(CHITOPIA)가 서울 을지로 본점의 독창적인 K-치킨 레시피와 LFL 직영 제조 품질을 인정받아 2025 프랑스 Best of Gastronomie 골드 어워드(Maison de Qualité)를 수상했습니다.',
-    img: 'img/brand/award_medal.jpg'
+    img: 'img/brand/v2/brand_03_medal.jpg',
+    gallery: [
+      { src: 'img/brand/v2/brand_01_ext.jpg', capEn: 'Seoul Flagship & Gold Award Banner', capKo: '서울 본점 외관 · 금상 배너' },
+      { src: 'img/brand/v2/brand_03_medal.jpg', capEn: '2025 Gold Award Plaque & Korean Press Coverage', capKo: '2025 금상 현판 & 공식 언론 보도 기사' }
+    ]
   },
   {
     id: 'grand-opening-event',
@@ -1953,18 +2081,18 @@ function getPromoPopups() {
       title_ko: '코리안 치킨 듀오 (2종)',
       desc: 'Two signature Korean chicken styles in one plate with Rice & Drink · ₱199',
       desc_ko: '소스 치킨 + BBQ 치킨 두 가지 스타일을 한 접시에 · ₱199',
-      img: 'img/menu/chicken/C7.jpg',
+      img: 'img/menu/ph_final/C2.jpg',
       btn_link: '#product/C7'
     },
     {
-      sub: 'NEW LAUNCH',
-      sub_ko: '오픈 안내',
-      title: 'BGC Market! Market! Opening Soon',
-      title_ko: 'BGC 마켓! 마켓! 2개 매장 오픈 예정',
-      desc: '4F Food Court Express & G/F Casual Dining — Check our Google Maps locations.',
-      desc_ko: '4층 푸드코트점 & 1층 로드샵 — 매장 위치와 지도를 확인하세요.',
-      img: 'img/brand/bgc_booth_1.jpg',
-      btn_link: '#stores'
+      sub: 'NOW OPEN · BGC 4F',
+      sub_ko: 'BGC 4층 영업중',
+      title: 'BGC Market! Market! 4F Now Open',
+      title_ko: 'BGC 마켓! 마켓! 4층 푸드코트 영업중',
+      desc: 'Open daily 10:00 AM – 10:00 PM · Tel: 0917 501 0023 (1F Flagship Coming Soon)',
+      desc_ko: '매일 오전 10시~오후 10시 영업 · 전화 0917 501 0023 (1층 로드샵 오픈 예정)',
+      img: 'img/brand/v2/sis_09_bgc_ext.jpg',
+      btn_link: '#store/store-1'
     }
   ];
 }
@@ -2266,25 +2394,25 @@ window.scrollBestSlider = function(dir) {
 };
 
 const CHITOPIA_PLUS_ITEMS = [
-  // Group 1: K-Meals & 5th Draft Menu Board Expansion (14)
-  { id: 'P1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Korean Pork Bulgogi & Kimchi Rice', nameKo: '삼겹·불고기 덮밥 & 김치라이스', descEn: 'Savory glazed Korean pork bowl served with kimchi rice.', descKo: '불향 가득한 한국식 돼지불고기·삼겹 덮밥과 김치라이스', img: 'img/plus/pork_bulgogi.jpg' },
-  { id: 'G1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Tangsuyuk & Kimchi Rice', nameKo: '바삭 탕수육 & 김치라이스', descEn: 'Golden crispy Korean sweet & sour pork paired with kimchi rice.', descKo: '겉바속촉 한국식 탕수육과 새콤달콤 특제 소스 세트', img: 'img/plus/tangsuyuk.jpg' },
-  { id: 'K1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Kimchi Bokkeumbap Set', nameKo: '김치볶음밥 정식', descEn: 'Wok-fried tangy Korean kimchi rice served with pickled radish & soup.', descKo: '고슬고슬 볶아낸 한국 정통 김치볶음밥 한 상 정식', img: 'img/plus/kimchi_rice_set.jpg' },
-  { id: 'K2', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Kimchijeon (Kimchi Pancake)', nameKo: '바삭 김치전', descEn: 'Pan-crisped savory Korean kimchi pancake with dipping soy sauce.', descKo: '노릇하고 바삭하게 부쳐낸 한국 정통 김치전', img: 'img/plus/kimchi_jeon.jpg' },
-  { id: 'K3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Kimchi Jjigae Soup & Rice', nameKo: '얼큰 김치찌개 정식', descEn: 'Deep-simmered traditional Korean aged kimchi stew with steamed rice.', descKo: '잘 익은 김치로 깊게 끓여낸 한국 정통 김치찌개와 공깃밥', img: 'img/plus/kimchi_jjigae.jpg' },
-  { id: 'K4', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Korean Bibimbap', nameKo: '전주 스타일 비빔밥', descEn: 'Colorful seasoned vegetables, fried egg & warm rice with gochujang sauce.', descKo: '신선한 나물과 계란, 특제 고추장이 어우러진 한국 대표 비빔밥', img: 'img/plus/bibimbap.jpg' },
-  { id: 'L2', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Gim-Jumeokbap (Seaweed Rice Balls)', nameKo: '김 주먹밥', descEn: 'Savory bite-sized Korean rice balls coated in roasted seasoned seaweed.', descKo: '고소한 참기름과 바삭한 김가루로 뭉친 인기 사이드 김주먹밥', img: 'img/plus/jumeokbap.jpg' },
-  { id: 'L3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Korean Japchae Bowl', nameKo: '한식 잡채 볼', descEn: 'Chewy sweet-potato glass noodles stir-fried with colorful vegetables.', descKo: '쫄깃한 당면과 아삭한 채소를 간장 양념으로 볶아낸 한식 잡채', img: 'img/plus/japchae_bowl.jpg' },
-  { id: 'M1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Mandu & Kimchi Rice', nameKo: '바삭 군만두 & 김치라이스', descEn: 'Golden fried Korean dumplings served with signature kimchi fried rice.', descKo: '바삭한 한국식 군만두와 김치볶음밥 콤보', img: 'img/plus/mandu_gyoza.jpg' },
-  { id: 'M3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Jumbo Shrimp Tempura', nameKo: '왕새우 튀김', descEn: 'Plump jumbo prawns in light, shattering-crisp golden tempura batter.', descKo: '통통한 왕새우를 바삭하게 튀겨낸 프리미엄 새우튀김', img: 'img/plus/shrimp_tempura.jpg' },
-  { id: 'M4', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Busan Fish Cake Soup (Dine-In)', nameKo: '부산 어묵탕 (다이닝)', descEn: 'Warm, savory anchovy-kelp broth with skewered Busan-style fish cakes.', descKo: '깊고 시원한 국물에 부산 어묵 꼬치를 듬뿍 담은 다이닝 어묵탕', img: 'img/plus/busan_odeng.jpg' },
+  // Group 1: K-Meals & 5th Draft Menu Board Expansion (14 — Upgraded with PH Final Studio Cuts)
+  { id: 'P1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Korean Pork Bulgogi & Kimchi Rice', nameKo: '삼겹·불고기 덮밥 & 김치라이스', descEn: 'Savory glazed Korean pork bowl served with kimchi rice.', descKo: '불향 가득한 한국식 돼지불고기·삼겹 덮밥과 김치라이스', img: 'img/menu/ph_final/S1.jpg' },
+  { id: 'G1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Tangsuyuk & Kimchi Rice', nameKo: '바삭 탕수육 & 김치라이스', descEn: 'Golden crispy Korean sweet & sour pork paired with kimchi rice.', descKo: '겉바속촉 한국식 탕수육과 새콤달콤 특제 소스 세트', img: 'img/menu/ph_final/G1.jpg' },
+  { id: 'K1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Kimchi Bokkeumbap Set', nameKo: '김치볶음밥 정식', descEn: 'Wok-fried tangy Korean kimchi rice topped with a sunny-side egg.', descKo: '고슬고슬 볶아낸 한국 정통 김치볶음밥 한 상 정식', img: 'img/menu/ph_final/K1.jpg' },
+  { id: 'K2', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Kimchijeon (Kimchi Pancake)', nameKo: '바삭 김치전', descEn: 'Pan-crisped savory Korean kimchi pancake with dipping soy sauce.', descKo: '노릇하고 바삭하게 부쳐낸 한국 정통 김치전', img: 'img/menu/ph_final/K3.jpg' },
+  { id: 'K3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Kimchi Jjigae Soup & Rice', nameKo: '얼큰 김치찌개 정식', descEn: 'Deep-simmered traditional Korean aged kimchi stew with steamed rice.', descKo: '잘 익은 김치로 깊게 끓여낸 한국 정통 김치찌개와 공깃밥', img: 'img/menu/ph_final/K2.jpg' },
+  { id: 'K4', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Korean Bibimbap', nameKo: '전주 스타일 비빔밥', descEn: 'Colorful seasoned vegetables, fried egg & warm rice with gochujang sauce.', descKo: '신선한 나물과 계란, 특제 고추장이 어우러진 한국 대표 비빔밥', img: 'img/menu/ph_final/K4.jpg' },
+  { id: 'L2', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Gim-Jumeokbap (Seaweed Rice Balls)', nameKo: '김 주먹밥', descEn: 'Savory bite-sized Korean rice balls coated in roasted seasoned seaweed.', descKo: '고소한 참기름과 바삭한 김가루로 뭉친 인기 사이드 김주먹밥', img: 'img/menu/ph_final/L2.jpg' },
+  { id: 'L3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Korean Japchae Bowl', nameKo: '한식 잡채 볼', descEn: 'Chewy sweet-potato glass noodles stir-fried with colorful vegetables.', descKo: '쫄깃한 당면과 아삭한 채소를 간장 양념으로 볶아낸 한식 잡채', img: 'img/menu/ph_final/L3.jpg' },
+  { id: 'M1', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Mandu & Kimchi Rice', nameKo: '바삭 군만두 & 김치라이스', descEn: 'Golden fried Korean dumplings served with signature kimchi fried rice.', descKo: '바삭한 한국식 군만두와 김치볶음밥 콤보', img: 'img/menu/ph_final/M1.jpg' },
+  { id: 'M3', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Jumbo Shrimp Tempura', nameKo: '왕새우 튀김', descEn: 'Plump jumbo prawns in light, shattering-crisp golden tempura batter.', descKo: '통통한 왕새우를 바삭하게 튀겨낸 프리미엄 새우튀김', img: 'img/menu/ph_final/M3.jpg' },
+  { id: 'M4', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Busan Fish Cake Soup (Dine-In)', nameKo: '부산 어묵탕 (다이닝)', descEn: 'Warm, savory anchovy-kelp broth with skewered Busan-style fish cakes.', descKo: '깊고 시원한 국물에 부산 어묵 꼬치를 듬뿍 담은 다이닝 어묵탕', img: 'img/menu/ph_final/M4.jpg' },
   { id: 'M5', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Crispy Gimmari (Seaweed Rolls)', nameKo: '바삭 김말이 튀김', descEn: 'Classic Korean deep-fried seaweed glass-noodle rolls, ideal with tteokbokki.', descKo: '떡볶이 소스와 찰떡궁합인 겉바속촉 한국 정통 김말이 튀김', img: 'img/plus/gimmari.jpg' },
   { id: 'M6', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Assorted K-Twigim Platter', nameKo: '모듬 튀김 플래터', descEn: 'Shareable crispy basket of shrimp, dumplings, gimmari & veggie tempura.', descKo: '새우·만두·김말이·야채튀김을 한 번에 즐기는 모듬 튀김', img: 'img/plus/twigim_platter.jpg' },
-  { id: 'R2', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Hangang & Egg Kimchi Ramyeon', nameKo: '한강 · 계란 김치라면', descEn: 'Piping hot Korean instant ramyeon topped with kimchi and soft egg.', descKo: '즉석 조리기로 끓여내는 한강라면 & 얼큰 김치라면', img: 'img/plus/hangang_ramyeon.jpg' },
+  { id: 'R2', group: 'meals', groupEn: 'K-Meals · 5th Board', groupKo: '한식 · 5차 확장메뉴', nameEn: 'Hangang & Egg Kimchi Ramyeon', nameKo: '한강 · 계란 김치라면', descEn: 'Piping hot Korean instant ramyeon topped with kimchi and soft egg.', descKo: '즉석 조리기로 끓여내는 한강라면 & 얼큰 김치라면', img: 'img/menu/ph_final/R2.jpg' },
 
-  // Group 2: Hotpot, Specialty Tteokbokki & Soba (7)
-  { id: 'H1', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Tabletop Jeukseok Tteokbokki Pot', nameKo: '즉석 떡볶이 전골', descEn: 'Shareable tabletop hotpot with chewy rice cakes, ramen, egg & crispy sides.', descKo: '테이블에서 보글보글 끓여 먹는 라면·튀김·계란 가득 즉석 떡볶이 전골', img: 'img/plus/jeukseok_tteokbokki.jpg' },
-  { id: 'H2', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Budae Army-Style Tteokbokki Pot', nameKo: '부대 떡볶이 전골', descEn: 'Hearty Korean army-stew style tteokbokki loaded with sausages, ham & noodles.', descKo: '소시지·햄·라면 사리가 풍성하게 어우러진 프리미엄 부대 떡볶이 전골', img: 'img/plus/budae_tteokbokki.jpg' },
+  // Group 2: Famous Korean Bunsik & Specialty Tteokbokki (7)
+  { id: 'H1', group: 'hotpot', groupEn: 'Famous K-Bunsik · Specialty', groupKo: '한국의 유명한 분식', nameEn: 'Jeukseok Tteokbokki Pot', nameKo: '즉석떡볶이냄비', descEn: 'Shareable hotpot with chewy rice cakes, ramen, egg & crispy sides.', descKo: '라면·튀김·계란이 가득한 한국 대표 즉석떡볶이냄비', img: 'img/plus/jeukseok_tteokbokki.jpg' },
+  { id: 'H2', group: 'hotpot', groupEn: 'Famous K-Bunsik · Specialty', groupKo: '한국의 유명한 분식', nameEn: 'Budae Tteokbokki Pot', nameKo: '부대 떡볶이 냄비', descEn: 'Hearty Korean budae-style tteokbokki loaded with sausages, ham & noodles.', descKo: '소시지·햄·라면 사리가 풍성하게 어우러진 부대 떡볶이 냄비', img: 'img/plus/budae_tteokbokki.jpg' },
   { id: 'H3', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Beef Brisket (Chadol) Tteokbokki', nameKo: '차돌박이 떡볶이', descEn: 'Savory grilled beef brisket slices layered over rich spiced tteokbokki.', descKo: '고소한 우삼겹·차돌박이와 깻잎 향이 어우러진 고급 다이닝 떡볶이', img: 'img/plus/chadol_tteokbokki.jpg' },
   { id: 'H4', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Carbonara Cream Tteokbokki', nameKo: '까르보나라 크림 떡볶이', descEn: 'Velvety, savory Italian-Korean cream sauce with bacon and chewy rice cakes.', descKo: '진하고 부드러운 크림 소스와 베이컨이 어우러진 까르보나라 떡볶이', img: 'img/plus/carbonara_tteokbokki.jpg' },
   { id: 'H5', group: 'hotpot', groupEn: 'Hotpot · Specialty', groupKo: '전골 · 스페셜 떡볶이', nameEn: 'Jjajang Cheese Tteokbokki', nameKo: '짜장 치즈 떡볶이', descEn: 'Non-spicy savory Korean black-bean tteokbokki swirled with melted cheese.', descKo: '매운맛을 못 먹는 고객과 어린이도 즐기는 고소한 짜장 치즈 떡볶이', img: 'img/plus/jjajang_tteokbokki.jpg' },
@@ -2313,7 +2441,12 @@ const CHITOPIA_PLUS_ITEMS = [
   { id: 'S1', group: 'bingsu', groupEn: 'K-Dessert · Snow Bingsu', groupKo: 'K-디저트 · 우유 눈꽃빙수', nameEn: 'Injeolmi Red Bean Snow Bingsu', nameKo: '인절미 팥 눈꽃빙수', descEn: 'Silky milk snow ice layered with roasted soybean powder, rice cakes & red bean.', descKo: '부드러운 우유 눈꽃 얼음 위 쫄깃한 인절미와 달콤한 통팥', img: 'img/plus/bingsu_injeolmi.jpg' },
   { id: 'S2', group: 'bingsu', groupEn: 'K-Dessert · Snow Bingsu', groupKo: 'K-디저트 · 우유 눈꽃빙수', nameEn: 'Sweet Mango Snow Bingsu', nameKo: '망고 눈꽃빙수', descEn: 'Tropical ripe mango cubes over fluffy Korean milk snow shaved ice.', descKo: '필리핀 현지에서 가장 사랑받는 달콤한 망고 우유 눈꽃빙수', img: 'img/plus/bingsu_mango.jpg' },
   { id: 'S3', group: 'bingsu', groupEn: 'K-Dessert · Snow Bingsu', groupKo: 'K-디저트 · 우유 눈꽃빙수', nameEn: 'Fresh Strawberry Snow Bingsu', nameKo: '딸기 눈꽃빙수', descEn: 'Vibrant strawberries paired with velvety milk snow and sweet drizzle.', descKo: '상큼한 딸기와 부드러운 우유 눈꽃이 어우러진 시그니처 디저트', img: 'img/plus/bingsu_strawberry.jpg' },
-  { id: 'S4', group: 'bingsu', groupEn: 'K-Dessert · Snow Bingsu', groupKo: 'K-디저트 · 우유 눈꽃빙수', nameEn: 'Oreo Choco Snow Bingsu', nameKo: '오레오 초코 눈꽃빙수', descEn: 'Rich crushed Oreo cookies and chocolate over creamy Korean snow ice.', descKo: '바삭한 오레오 쿠키와 진한 초코가 어우러진 인기 눈꽃빙수', img: 'img/plus/bingsu_oreo.jpg' }
+  { id: 'S4', group: 'bingsu', groupEn: 'K-Dessert · Snow Bingsu', groupKo: 'K-디저트 · 우유 눈꽃빙수', nameEn: 'Oreo Choco Snow Bingsu', nameKo: '오레오 초코 눈꽃빙수', descEn: 'Rich crushed Oreo cookies and chocolate over creamy Korean snow ice.', descKo: '바삭한 오레오 쿠키와 진한 초코가 어우러진 인기 눈꽃빙수', img: 'img/plus/bingsu_oreo.jpg' },
+
+  // Group 5: Takeout & Party Packages (26, 27, 28 — fills S4 row cleanly!)
+  { id: 'PK1', group: 'bingsu', groupEn: 'Takeout · K-Street Cup', groupKo: '테이크아웃 · 컵닭강정', nameEn: 'Signature Korean Cup Dakgangjeong', nameKo: '시그니처 컵닭강정', descEn: 'Grab-and-go glazed Korean crispy chicken cup perfect for mall strolling.', descKo: '쇼핑몰에서 간편하게 즐기는 시그니처 컵닭강정', img: 'img/menu/pkg/pkg_26_cup.jpg' },
+  { id: 'PK2', group: 'bingsu', groupEn: 'Takeout · Signature Box', groupKo: '테이크아웃 · 3단 패키지', nameEn: 'CHITOPIA 3-Tier Takeout Package', nameKo: '치토피아 3단 프리미엄 패키지', descEn: 'Signature multi-tier Korean chicken & bunsik gift box built for delivery & takeout.', descKo: '치킨·떡볶이·사이드가 깔끔하게 담긴 전용 3단 배달·포장 패키지', img: 'img/menu/pkg/pkg_27_box3tier.jpg' },
+  { id: 'PK3', group: 'bingsu', groupEn: 'Catering · Party Tray', groupKo: '파티 · 단체 트레이', nameEn: 'Chicken & Otakoball Party Platter', nameKo: '치킨 & 오타코볼 파티 트레이', descEn: 'All-in-one shareable party tray featuring crispy chicken bites & Otakoball takoyaki.', descKo: '바삭한 순살 치킨과 오타코볼 타코야끼를 한 번에 즐기는 파티 트레이', img: 'img/menu/pkg/pkg_28_party_tray.jpg' }
 ];
 
 let activeMenuFilter = 'all';
@@ -2325,11 +2458,11 @@ function renderChitopiaPlusSection() {
     : CHITOPIA_PLUS_ITEMS.filter(x => x.group === activePlusSub);
 
   const subBtns = [
-    { k: 'all', en: 'All PLUS+ (41)', ko: '전체 PLUS+ (41)' },
+    { k: 'all', en: 'All PLUS+ (44)', ko: '전체 PLUS+ (44)' },
     { k: 'meals', en: 'K-Meals · 5th Board (14)', ko: '한식 · 5차 확장 (14)' },
-    { k: 'hotpot', en: 'Hotpot & Specialty Bunsik (7)', ko: '전골 · 스페셜 떡볶이 (7)' },
-    { k: 'grill', en: 'Euljiro Grill & Chimaek (16)', ko: '을지로 직화 · 치맥 (16)' },
-    { k: 'bingsu', en: 'Milk Snow Bingsu (4)', ko: '우유 눈꽃빙수 (4)' }
+    { k: 'hotpot', en: 'Famous Korean Bunsik (7)', ko: '한국의 유명한 분식 (7)' },
+    { k: 'grill', en: 'Charcoal Grill & Chimac (16)', ko: '참숯 (Charcoal) & 치맥 (16)' },
+    { k: 'bingsu', en: 'Snow Bingsu & Packages (7)', ko: '우유 눈꽃빙수 · 패키지 (7)' }
   ].map(t => `<button type="button" class="av-pill${activePlusSub === t.k ? ' on' : ''}" style="padding:7px 16px;font-size:12.5px" onclick="filterPlusGroup('${t.k}')" data-ko="${t.ko}">${t.en}</button>`).join('');
 
   const cardsHtml = list.map(m => `
@@ -2403,6 +2536,32 @@ function renderMenuPage(catFilter) {
   pillsEl.innerHTML = pills.join('');
 
   let html = '';
+  if (activeMenuFilter === 'all') {
+    const boards = [
+      { src: 'img/menu/board/board_1.jpg', alt: 'CHITOPIA Menu Board 1 — Classic Chicken & Flavors' },
+      { src: 'img/menu/board/board_2.jpg', alt: 'CHITOPIA Menu Board 2 — BBQ Chicken & Pork' },
+      { src: 'img/menu/board/board_3.jpg', alt: 'CHITOPIA Menu Board 3 — Bunsik & Otakoball Takoyaki' }
+    ];
+    const pops = [1, 2, 3, 4, 5, 6].map(i => `img/menu/board/pop_${i}.jpg`);
+    html += `
+      <div class="menu-boards-wrap">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div class="tri-title-wrap">
+            <span class="tri-vbar" style="height:24px;width:9px"><i></i><i></i><i></i></span>
+            <strong style="font-family:var(--font-display);font-size:15px;letter-spacing:0.06em" data-ko="MENU BOARD · 매장 메뉴판 (클릭하여 확대)">MENU BOARD (Click to enlarge)</strong>
+          </div>
+          <span style="font-size:12px;color:var(--muted)" data-ko="전체 메뉴 구성 및 POP 포스터">Full Store Boards &amp; POP Posters</span>
+        </div>
+        <div class="menu-boards-grid">
+          ${boards.map(b => `<div class="board-thumb" onclick="openCert('${b.src}')"><img src="${b.src}" alt="${b.alt}" loading="lazy"></div>`).join('')}
+        </div>
+        <div style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:0.1em;color:var(--brand-light);margin-bottom:10px">POP POSTERS</div>
+        <div class="menu-pop-grid">
+          ${pops.map((src, idx) => `<div class="pop-thumb" onclick="openCert('${src}')"><img src="${src}" alt="CHITOPIA POP ${idx + 1}" loading="lazy"></div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
   const catsToShow = activeMenuFilter === 'all'
     ? coreCats
     : (activeMenuFilter === 'plus' ? [] : coreCats.filter(c => c.key === activeMenuFilter));
@@ -2653,11 +2812,18 @@ function renderNewsDetail(id) {
   const root = document.getElementById('newsDetailRoot');
   if (!n || !root) return;
   const isKo = currentLang === 'ko';
+  const galleryHtml = Array.isArray(n.gallery) && n.gallery.length
+    ? `<div class="${n.gallery.length >= 3 ? 'av-g3' : 'av-g2'}" style="gap:16px;margin-bottom:32px">${n.gallery.map(g => `
+        <div class="av-card" onclick="openCert('${g.src}')">
+          <div class="av-card-img" style="aspect-ratio:4/3"><img src="${g.src}" alt="${g.capEn}" loading="lazy"></div>
+          <div style="font-size:13.5px;font-weight:700;margin-top:8px">${isKo ? g.capKo : g.capEn}</div>
+        </div>`).join('')}</div>`
+    : (n.img ? `<div style="border-radius:var(--radius-lg);overflow:hidden;margin-bottom:28px;aspect-ratio:16/9"><img src="${n.img}" alt="${n.titleEn}" style="width:100%;height:100%;object-fit:cover"></div>` : '');
   root.innerHTML = `
     <div class="av-crumb"><a href="#news" data-ko="소식">Notice</a> <span>/</span> <span>${isKo ? n.badgeKo : n.badgeEn}</span></div>
     <span class="sec-label">${isKo ? n.badgeKo : n.badgeEn} · ${n.date}</span>
     <h1 class="sub-h1" style="font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:28px">${isKo ? n.titleKo : n.titleEn}</h1>
-    ${n.img ? `<div style="border-radius:var(--radius-lg);overflow:hidden;margin-bottom:28px;aspect-ratio:16/9"><img src="${n.img}" alt="${n.titleEn}" style="width:100%;height:100%;object-fit:cover"></div>` : ''}
+    ${galleryHtml}
     <p class="lead-copy" style="margin-bottom:40px">${isKo ? n.bodyKo : n.bodyEn}</p>
     <a href="#news" class="btn-outline" data-ko="목록으로 돌아가기">Back to Notice List</a>
   `;
